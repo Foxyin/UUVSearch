@@ -157,3 +157,33 @@ Ocean Engineering / IEEE Journal of Oceanic Engineering / JMSE / Applied Ocean R
 4. **回合数口径确认**：25 回合/方法（=每 (map,seed) 1 回合，共 150）是正确解读，不重跑 3750。
 5. **提案文件放 `协作/提案/` 可接受**，已采纳。
 6. **连带决定**：Gate 2 评估规模上调为 **≥20 seeds/图（100 ep/run）**，并在 Gate 2 表中报 CI；写进计划 v3.4 §6。
+
+## 17. 第九轮：Gate 1 正式跑的三项裁决（2026-12-01，计划 v3.4 → v3.5）
+
+experimenter T-G1-04…07 交付：`results/gate1_100_20261130/`，6 方法 × 5 图 × 100 seeds = 3000 回合 + 500 回合覆盖口径；总判定 **FAIL（1a PASS、1b FAIL、2a PASS、2b FAIL）**。owner 复核了 `coverage_summary.json`、`meta.json`、`gate1_verdict.json`，数字与其汇报一致。三项裁决：
+
+### 17.1 判据 1b：并列按 McNemar 口径剔除（判据 bug，改判据）
+
+- 证据：`coverage_oracle` 380/500（剔除并列 0.839，n=453）、`online_lawnmower` 0.805（n=447）、`bayes_myopic` 0.829（n=455）、`info_gain` 0.631（n=387）、`greedy_prob` **0.576（n=370，p=2.1e-3）**；并列数 47/53/45/113/**130**。
+- v3.4 写的“删失记 +∞”把“双方都删失”算作未胜。greedy 的 130 个并列（双方都在 `max_steps` 前未找到）确实不含方向信息；字面口径 3/5 FAIL，剔除并列 4/5 PASS，**同一个判据因并列定义翻转**——说明定义错，不是 greedy 的问题。
+- **裁决**：1b 主口径 = 剔除并列（n = discordant），`k/n≥0.60` 门槛保留在 discordant 上，不降门槛；字面口径作 sensitivity 一并报。结果 **4/5 PASS**；`greedy_prob` 0.576 判“与 random 不可区分”，记为发现（M5 上 greedy/info_gain 对 random 的胜率仅 0.19/0.29，是短视概率贪心在迷宫上的真实失败）。
+
+### 17.2 判据 2b：分母换成 `L_ach`，并新增 `coverage_greedy` 基线（真问题，改基线）
+
+- 证据：M1 覆盖模式中位 **89 步**覆盖 178 格（≈2 格/步），`mean_wasted_steps=32`；`L_plan=72` 而 `L_cov=35.67`——**规划器自己的计划已是几何下界的 2 倍**，此前的 `path/L_plan=1.15` 是拿被测方法的输出当分母，循环论证。
+- 换算：`L_ach(M1)=178/7+6+8≈39.4`，实测 83（覆盖口径中位 path）⇒ **≈2.1×L_ach**，即 `coverage_oracle` 的覆盖执行浪费约一半步数（段间摆渡 + 掉头）。
+- **裁决**：不放宽阈值、不要求把开销压进 1.15；改为
+  (2a) `coverage_oracle` 与 `coverage_greedy` 均需 100% 覆盖；
+  (2b) `min(median_path)` ≤ **1.3 × L_ach**，`L_ach = free/(2R+1) + 2·lanes + 4·(lanes−1)`（地图工厂算、进 `meta.json`），分母不含任何被测方法输出。
+- 新增 `coverage_greedy`（全图已知，每步 A* 去最近未覆盖格）：它是“会算覆盖但不会规划大范围蛇形”的执行者，用来区分“规划差”与“控制器差”。若两者都到不了 1.3×，则把 1 格/步 + 45° + 1 步滞后的物理开销**按实测标定**进 `L_ach` 并写 limitations——标定可以，猜不行。
+
+### 17.3 是否带保留进 Gate 2：否
+
+覆盖基线是全文的比较物；Gate 1 存在的意义就是把它验到位。带着 2× 偏差的覆盖基线训练 48 个 run，等于用错误的分母产出一篇不可辩护的论文。**Gate 1 不过就不开 Gate 2**；修正后重判 ≤1 天。
+
+### 17.4 连带
+
+- 计划 v3.5：7 方法、3500 回合；Gate 1 判据按 17.1/17.2 更新；变更日志加 v3.5 行。
+- 流程修正：上一份 brief 说“本轮不写 `协作/记录/`”与规则 §3 冲突——**以规则为准**，每轮必须写记录；今后 brief 不再豁免。
+- 重跑纪律：`--force` 覆盖同 tag 的中间产物不可接受；重跑必须用新 tag，旧 tag 不动。
+- experimenter 另报两处边界（同一步“找到目标 + 超预算”被记 censored、`--force` 覆盖中间产物），均接受其说明；前者已在 `run_episode` 修为“成功优先”，该行不重跑，记入结果注记。

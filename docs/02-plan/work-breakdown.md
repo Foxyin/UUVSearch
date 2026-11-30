@@ -36,13 +36,17 @@
 
 **Phase 0 验收**：一条命令产出 `results/gate1/`；`beliefs ≡ 1−coverage` 自检通过；C0 vs C0c 差异在噪声内。
 
-## 2. G1 评估可信（`experimenter` 跑，`owner` 判，0.5 天）
+## 2. G1 评估可信（`experimenter` 跑，`owner` 判，0.5 天 + v3.5 返工 0.5–1 天）
 
 | ID | 工作 | 产出 | 验收 |
 |---|---|---|---|
-| T-G1-01 | 6 经典方法 × 5 图 × 100 seeds（3000 回合） | `results/gate1_*/` | 无缺失 run；CSV 完整 |
-| T-G1-02 | 排名稳定性 + 覆盖基线可信 | 表 + 每图 `L_cov` | 符号一致性 ≥4/5 图、Kendall τ ≥0.7；`coverage_oracle` 成功率 ≥99% 且 path ≤1.5×L_cov |
+| T-G1-01 | 6 经典方法 × 5 图 × 100 seeds（3000 回合） | `results/gate1_100_*/` | 无缺失 run；CSV 完整。**已完成** |
+| T-G1-02 | 排名稳定性 + 覆盖基线可信 | 表 + 每图 `L_plan`/`L_cov` | 1a 分半 τ≥0.7；1b 检出限；2a 全覆盖；2b（v3.4 口径）。**已判：1a PASS、1b FAIL、2a PASS、2b FAIL** |
 | T-G1-03 | Gate 1 判定 | `docs/STATUS.md` 一行 + decisions | 过 = 进 G2；不过 = 修协议（≤1 天）再判 |
+| **T-G1-08** | `algorithms/coverage_greedy.py`（全图已知、每步 A* 去最近未覆盖格）+ 单测 | 新基线 + `tests` | 3×3 空图可清空、步数有上界；不读 target |
+| **T-G1-09** | 地图工厂算 `L_ach = free/(2R+1)+2·lanes+4·(lanes−1)` 写 `meta.json` | meta 字段 | 5 图都有；公式可复核 |
+| **T-G1-10** | `check_gate1.py` v35：1b 剔除并列 + 字面口径作 sensitivity；2b 用 `L_ach`、两覆盖方法取 min | `gate1_verdict.json` | 每条判据有数值与 PASS/FAIL |
+| **T-G1-11** | 重跑 Gate 1 v3.5（3500 回合，新 tag） | `results/gate1_100b_*/` | 不覆盖旧 tag；表由 `make_tables.py` 生成 |
 
 ## 3. G2 主矩阵（`experimenter` 跑，1 天机时 + 1 天分析）
 

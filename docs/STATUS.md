@@ -5,7 +5,7 @@
 
 ## 一句话
 
-计划 **v3.4**（Phase 0 校准版）已定稿；**Phase 0 已在 `feat/gate1-protocol` 交付**（T-P0-01…11，19 commits，7/7 单测，M1–M5 地图导出）；Gate 1 首轮判据 2 PASS、判据 1 FAIL（跨图 τ 不可达），口径已按实测改掉，**等 experimenter 用 100 seeds/图 重判**。未训练、无论文。
+计划 **v3.5**（Gate 1 二次校准）已定稿；**Phase 0 已在 `feat/gate1-protocol` 交付**（T-P0-01…11，19 commits，7/7 单测）；Gate 1 正式 3000 回合已跑：**1a PASS、2a PASS、1b FAIL、2b FAIL**。裁决（decisions §17）：1b 是判据 bug（并列改 McNemar 剔除）、2b 是真问题（`coverage_oracle` 覆盖 178 格要 89 步 ≈2.1×`L_ach`，基线弱）。**下一步 = experimenter 加 `coverage_greedy`、换 2b 分母、重判**。未训练、无论文。
 
 ## 现在在哪
 
@@ -13,12 +13,12 @@
 |---|---|---|
 | 侦察与旧结论复核 | ✅ 完成 | `docs/01-review/2026-11-27-audit.md` |
 | 问题清单（44 条） | ✅ 完成 | `docs/01-review/2026-11-28-issues-checklist.md` |
-| 计划 | ✅ v3.4（Phase 0 校准） | `docs/02-plan/plan-2026-11-28.md` |
-| 决策记录 | ✅ 至 §16 | `docs/03-decisions/2026-11-28-decisions.md` |
+| 计划 | ✅ v3.5（Gate 1 二次校准） | `docs/02-plan/plan-2026-11-28.md` |
+| 决策记录 | ✅ 至 §17 | `docs/03-decisions/2026-11-28-decisions.md` |
 | 文档重组 + 根入口 | ✅ 完成 | `README.md`、`CLAUDE.md`、`docs/README.md` |
 | 协作四角色 | ✅ 骨架完成 | `协作/` |
 | Phase 0（协议实现） | ✅ 完成（`feat/gate1-protocol`，19 commits） | `docs/04-maps/`、`results/gate1_20261130_r2/` |
-| Gate 1 | ⚠️ 判据 2 PASS、判据 1 FAIL；口径改后重判中 | `协作/提案/gate1-criterion1-stability-20261130.md` |
+| Gate 1 | ⚠️ 正式 3000 回合：1a PASS、2a PASS、1b FAIL、2b FAIL；裁决后重判中 | `results/gate1_100_20261130/`、decisions §17 |
 | Gate 2 / 3 | ⬜ 未排期 | — |
 | 论文 | ⬜ 未开始（用户要求等实验做完） | — |
 
@@ -36,14 +36,13 @@
 - 期刊/署名：候选后定；署名最后定；写作等 Gate 3。
 - 旧数字（DQN 95% / SAC 94%）**已撤回**，不得再当证据。
 
-## 下一步（Gate 1 重判，不训练）
+## 下一步（Gate 1 v3.5 重判，不训练）
 
-> 口径见计划 v3.4 §6；任务清单见 `docs/02-plan/work-breakdown.md` §2（T-G1-01…03）。
+> 口径见计划 v3.5 §6；任务清单见 `docs/02-plan/work-breakdown.md` §2（T-G1-08…11）。
 
-1. `experimenter` 按新 suite 跑 100 seeds/图（6 方法 × 5 图 × 100 = 3000 回合，8 进程约 10–20 min）。
-2. 判据 1a 分半复现（Kendall τ ≥0.7、中位比值 ∈[0.8,1.25]）；1b 五个“方法 vs random”成对 CRN 符号检验（k/n ≥0.60、单侧二项 p<0.05、Holm 后 ≥4/5）。
-3. 判据 2a 全覆盖 100%；2b `path_length ≤ 1.15 × L_plan`（A* 沿 lane 段下界）。
-4. 通过 → 开 `reviewer`（新上下文）审 Phase 0 代码与 Gate 1 数值；不通过 → 修协议，不加模型，不训练。
+1. `experimenter` 新增 `coverage_greedy`（全图已知、每步 A* 去最近未覆盖格），地图工厂算 `L_ach = free/(2R+1)+2·lanes+4·(lanes−1)` 写入 meta。
+2. 重判（新 tag `gate1_100b_20261201`，7 方法 × 5 图 × 100 seeds = 3500 回合）：1a 不变；1b **剔除并列**（n=discordant，k/n≥0.60，Holm 后 ≥4/5，字面口径作 sensitivity）；2a 两个覆盖方法都 100%；2b `min(两覆盖方法中位 path) ≤ 1.3×L_ach`（分母不含被测方法输出）。
+3. 通过 → 开 `reviewer`（新上下文）审 Phase 0 代码与 Gate 1 数值；不通过 → 若差距可归因于“1 格/步 + 45° + 1 步滞后”的物理开销，则**实测标定**进 `L_ach` 并写 limitations，仍不过则修控制器，**不进 Gate 2**。
 
 验收：`scripts/check_gate1.py` 输出正式结论文件；`results/<tag>/` 有 episodes/summary/meta；表由 `make_tables.py` 生成。
 
