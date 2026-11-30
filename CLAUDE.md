@@ -93,11 +93,11 @@ Phase 0 之后统一入口：`& $py scripts\run_suite.py --suite gate1 --config 
 | train/alpha | SAC 熵温度 | 稳定在 [0.01, 10] |
 | train/loss_critic | SAC critic MSE | <100，找到目标时尖峰 |
 
-## 下一步（截至 2026-11-28）
+## 下一步（截至 2026-11-30）
 
-计划已到 **v3.3**（正式评审收口：4 必改全修、11 建议按 §15 处置）；§11 五个设计点已拍板。下一步 = 开 `experimenter` 做 Phase 0。
+计划已到 **v3.4**（Phase 0 校准版）；§11 五个设计点已拍板。**Phase 0 已交付**（`feat/gate1-protocol`，19 commits）。下一步 = Gate 1 按新口径重判（100 seeds/图），通过后开 `reviewer` 审 Phase 0。
 
-1. Phase 0：地图工厂 M1–M5 + 检测层（Pd/Pfa）+ odds-Bayes（确定性档精确更新）+ 能量（按 free_cells 归一化）+ `info_gain` / `online_lawnmower` 基线 + `run_suite.py` / `make_tables.py`。
+1. Phase 0 ✅：地图工厂 M1–M5 + 检测层（Pd/Pfa）+ odds-Bayes（确定性档精确更新）+ 能量（按 free_cells 归一化）+ `info_gain` / `online_lawnmower` 基线 + `run_suite.py` / `make_tables.py`。首轮 Gate 1：判据 2 PASS、判据 1 FAIL（跨图 τ 不可达）。
 2. Gate 1：6 个经典方法 × 5 图 × 100 seeds（不训练，3000 回合），判据 = 分半复现（Kendall τ≥0.7）+ 对 random 的 CRN 符号检验（Holm 后 ≥4/5）+ 覆盖执行质量（全覆盖 100%、path ≤1.15×L_plan）。
 3. Gate 1 通过后再进 Gate 2 训练（48 run：C0/C0c/C1/C2/C3/C3c/C4）。
 
