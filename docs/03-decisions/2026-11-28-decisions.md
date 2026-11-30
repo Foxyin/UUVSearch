@@ -111,3 +111,34 @@ Ocean Engineering / IEEE Journal of Oceanic Engineering / JMSE / Applied Ocean R
 2. **`experimenter` 自主预算**：**Gate 1 及以内自主**（Phase 0、经典方法评估、冒烟）；**Gate 2 起训练/重训练前必须 `owner` 批**（条件、seed、步数、预计机时）；任何 >2 小时的批量运行先报批。已写入 `协作/协作规则.md` §7。
 3. 记录机制：每角色完成任务写 `协作/记录/<role>-*.md`（规则 §5.1），不写视为未完成。
 4. 工作分解：`docs/02-plan/work-breakdown.md`（34 项，P0/G1/G2/G3/W/E），随计划升级同步改。
+
+## 15. 第七轮：正式评审收口（2026-11-30，计划 v3.2 → v3.3）
+
+评审文件：`协作/评审/review-2026-11-29-plan-coverage.md`（效力=正式）。覆盖矩阵 44 条：39 已吸纳、4 部分吸纳、1 冲突，无漏、无不当吸纳；结论“修完 4 必改可进 Phase 0”。
+
+**4 条必改（全部已修，理由入档）**
+
+1. **Gate 1 标准 2 数值不可达**：原判据 `coverage_oracle TTF ≤ 1.3 × oracle_TTF`。评审的推演成立——oracle_TTF 随图**线性**增长（≈2·rows/3），覆盖成本随**面积**增长（≈⌈rows/2R⌉·rows），比值结构性地从 ≈1.6–2.3（14×14）升到 ≈3（20×20），1.3× 永远打不到。**处置**：改为“vs 覆盖路径下界”：`success ≥99%` 且 `path_length ≤ 1.5 × L_cov`，`L_cov = free_cells/(2R) + 2·lanes`；`oracle_TTF` 比值只作描述、不设阈值。
+2. **Pd 档语义冲突**（曲线 vs 标量）：**处置**：矩阵里的 Pd 定义为 `pd_max`，写死 `linear: pd(d)=pd_max(1−0.45d/R)`、`steep: pd_max(1−0.80(d/R)²)`；**Pfa=0 特判**：blip 时后验置该格点质量（不做 `Pd/Pfa`、不用 eps 近似）。
+3. **Gate 1 未指定检测/能量档**：**处置**：固定 `deterministic` + `2.5×`（与 C0 对齐），否则无法与 Gate 2 对比。
+4. **results 路径口径冲突**：**处置**：全项目统一 `results/<tag>/`（tag 自带日期），Phase 0 在 `run_suite.py` 里落成 `RESULT_ROOT` 常量。
+
+**11 条建议的处置**
+
+| # | 建议 | 处置 |
+|---|---|---|
+| 1 | 补 pure pursuit 说明 | 采纳（§4 注：A* + lookahead=2 前瞻纯追踪 + 1 步运动学预判） |
+| 2 | “报全部 seed 均值”改“逐 seed 全报+均值” | 采纳 |
+| 3 | 补 limitations（5 航向/无速度） | 采纳（§2.5） |
+| 4 | 补 border 计 free 标注 | 采纳（§3） |
+| 5 | §6 补 4–6 周写作排期 | 采纳（Gate 3 后，writer 启用） |
+| 6 | Gate 3 补 Pd×能量交互 | 采纳（S1：Pd .5 × 1.5×，6 run） |
+| 7 | 写明信念更新范围（FOV∩free，障碍恒 0） | 采纳（§2.2） |
+| 8 | 明确检测默认值 | 采纳（默认 `deterministic`） |
+| 9 | Gate 2 “显著改变排名”给统计程序 | 采纳（6 对预设比较 + log-rank + Holm + bootstrap CI + ≥20% 门槛） |
+| 10 | Phase 0 工期统一 | 采纳（统一 2–3 天；STATUS/WBS/README 同步） |
+| 11 | sampled 终止与信念更新顺序自洽（仅记录） | 不改，Phase 0 实现时保持“先判终止、后更新信念” |
+
+**5 条可忽略**：不改（`max_steps` 冗余、20×20 自由格示意值、run_ablation 废止未明说、Pfa .05 未纳入、§6:159 措辞）——其中 §6:159 措辞顺手改为“旧 checkpoint ↔ 旧表对应关系”。
+
+**评审的机制反馈（3 条）**：① 44 条×行号核对耗上下文 → 接受，但不要求清单里维护行号（会随修订漂移），改由评审每次重核；② 计划行号漂移 → 接受，v3.3 后旧评审的 `§:行` 引用仅作历史，不再刷新；③ 两个事实源口径不一致 → 接受，Phase 0 落地 `RESULT_ROOT` 常量，工期数字只在 STATUS 出现一次。

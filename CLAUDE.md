@@ -95,7 +95,7 @@ Phase 0 之后统一入口：`& $py scripts\run_suite.py --suite gate1 --config 
 
 ## 下一步（截至 2026-11-28）
 
-计划已到 **v3.2**，§11 五个设计点全部拍板（虚警走 A、C0c/C3c 加、先 M1、先做管线+礁石、写作暂缓）。
+计划已到 **v3.3**（正式评审收口：4 必改全修、11 建议按 §15 处置）；§11 五个设计点已拍板。下一步 = 开 `experimenter` 做 Phase 0。
 
 1. Phase 0：地图工厂 M1–M5 + 检测层（Pd/Pfa）+ odds-Bayes（确定性档精确更新）+ 能量（按 free_cells 归一化）+ `info_gain` / `online_lawnmower` 基线 + `run_suite.py` / `make_tables.py`。
 2. Gate 1：6 个经典方法 × 5 图 × 5 seeds（不训练，25 ep/方法），判据 = 排名稳定 + 每图覆盖基线接近 oracle 下界。

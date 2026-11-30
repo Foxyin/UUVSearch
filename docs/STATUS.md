@@ -5,7 +5,7 @@
 
 ## 一句话
 
-计划 v3.2 已闭环、协作四角色已建立，**Phase 0 未开工、没有任何新实验数据、没有论文**。下一步是从 `main` 开 `feat/gate1-protocol` 做协议实现（先不训练），然后 Gate 1。
+计划 v3.3 已闭环（正式评审收口）、协作四角色已建立，**Phase 0 未开工、没有任何新实验数据、没有论文**。下一步是从 `main` 开 `feat/gate1-protocol` 做协议实现（先不训练），然后 Gate 1。
 
 ## 现在在哪
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | 侦察与旧结论复核 | ✅ 完成 | `docs/01-review/2026-11-27-audit.md` |
 | 问题清单（44 条） | ✅ 完成 | `docs/01-review/2026-11-28-issues-checklist.md` |
-| 计划 | ✅ v3.2（草案闭环） | `docs/02-plan/plan-2026-11-28.md` |
+| 计划 | ✅ v3.3（评审收口） | `docs/02-plan/plan-2026-11-28.md` |
 | 决策记录 | ✅ 至 §12-5 | `docs/03-decisions/2026-11-28-decisions.md` |
 | 文档重组 + 根入口 | ✅ 完成 | `README.md`、`CLAUDE.md`、`docs/README.md` |
 | 协作四角色 | ✅ 骨架完成 | `协作/` |
@@ -36,7 +36,7 @@
 - 期刊/署名：候选后定；署名最后定；写作等 Gate 3。
 - 旧数字（DQN 95% / SAC 94%）**已撤回**，不得再当证据。
 
-## 下一步（Phase 0，1–1.5 天，不训练）
+## 下一步（Phase 0，2–3 天，不训练）
 
 > 完整任务清单、验收与依赖见 [`docs/02-plan/work-breakdown.md`](02-plan/work-breakdown.md) §1（T-P0-01…T-P0-11）。
 
@@ -67,7 +67,7 @@
 - 四角色：`owner`（总讨论/PM，本会话）、`reviewer`（按需，新上下文）、`experimenter`（按需）、`writer`（idle，Gate 3 后）。
 - 规则：`协作/协作规则.md`；注册表：`协作/角色注册表.md`；首次启动协议：`协作/入职与首个任务.md`。
 - 任务记录：每个角色完成后写 `协作/记录/<role>-YYYYMMDD-主题.md`（规则 §5.1，不写视为未完成）。
-- 当前动作：等用户新开 `reviewer` 会话 → 审计划 v3.2 覆盖性 → 一起收口 → 开 `experimenter` 做 Phase 0。
+- 当前动作：审查已完成（`协作/评审/review-2026-11-29-plan-coverage.md`，正式）；4 必改已修入 v3.3，等用户一句“开实验角色”。
 
 ## 环境与运行（踩过的坑）
 
@@ -86,7 +86,7 @@ CLAUDE.md                    工程备忘录（事实 + 纪律）
 docs/STATUS.md               本页（唯一事实源）
 docs/00-handoff/             TAOLUN 交接（只读）
 docs/01-review/              审计 + 44 条问题清单
-docs/02-plan/                计划 v3.2
+docs/02-plan/                计划 v3.3 + WBS
 docs/03-decisions/           用户决策
 docs/04-maps/                地图导出（Phase 0 后）
 协作/                        四角色协作
