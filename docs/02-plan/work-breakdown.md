@@ -40,7 +40,7 @@
 
 | ID | 工作 | 产出 | 验收 |
 |---|---|---|---|
-| T-G1-01 | 6 经典方法 × 5 图 × 25 ep | `results/gate1/` | 无缺失 run；CSV 完整 |
+| T-G1-01 | 6 经典方法 × 5 图 × 100 seeds（3000 回合） | `results/gate1_*/` | 无缺失 run；CSV 完整 |
 | T-G1-02 | 排名稳定性 + 覆盖基线可信 | 表 + 每图 `L_cov` | 符号一致性 ≥4/5 图、Kendall τ ≥0.7；`coverage_oracle` 成功率 ≥99% 且 path ≤1.5×L_cov |
 | T-G1-03 | Gate 1 判定 | `docs/STATUS.md` 一行 + decisions | 过 = 进 G2；不过 = 修协议（≤1 天）再判 |
 

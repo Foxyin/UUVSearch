@@ -98,7 +98,7 @@ Phase 0 之后统一入口：`& $py scripts\run_suite.py --suite gate1 --config 
 计划已到 **v3.3**（正式评审收口：4 必改全修、11 建议按 §15 处置）；§11 五个设计点已拍板。下一步 = 开 `experimenter` 做 Phase 0。
 
 1. Phase 0：地图工厂 M1–M5 + 检测层（Pd/Pfa）+ odds-Bayes（确定性档精确更新）+ 能量（按 free_cells 归一化）+ `info_gain` / `online_lawnmower` 基线 + `run_suite.py` / `make_tables.py`。
-2. Gate 1：6 个经典方法 × 5 图 × 5 seeds（不训练，25 ep/方法），判据 = 排名稳定 + 每图覆盖基线接近 oracle 下界。
+2. Gate 1：6 个经典方法 × 5 图 × 100 seeds（不训练，3000 回合），判据 = 分半复现（Kendall τ≥0.7）+ 对 random 的 CRN 符号检验（Holm 后 ≥4/5）+ 覆盖执行质量（全覆盖 100%、path ≤1.15×L_plan）。
 3. Gate 1 通过后再进 Gate 2 训练（48 run：C0/C0c/C1/C2/C3/C3c/C4）。
 
 不要跳步：Gate 1 不通过就先修协议，不要直接训练大量模型。

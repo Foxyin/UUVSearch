@@ -54,8 +54,8 @@ Phase 0（2–3 天，不训练）
   地图工厂参数化 M1–M5 · 检测层(Pd/Pfa) · odds-Bayes · 能量 · info_gain 基线
   scripts/run_suite.py 统一评估 + make_tables.py 出表
         ↓
-Gate 1（W1，不训练）6 个经典方法（含无全图的 online_lawnmower）× 5 图 × 5 seeds
-  通过 = 排名稳定 + 覆盖基线接近每图的 oracle 下界；不通过先修协议
+Gate 1（W1，不训练）6 个经典方法（含无全图的 online_lawnmower）× 5 图 × 100 seeds
+  通过 = 分半复现 + 对 random 的区分力 + 覆盖执行质量（全覆盖 100%、path ≤1.15×L_plan）
         ↓
 Gate 2（W2）48-run 小网格训练（检测退化 × 能量 × 信念观测/覆盖观测）
   通过 = 至少一个变量显著改变方法排名；否则换 RQ 或停

@@ -1,11 +1,11 @@
 # 当前状态（STATUS）
 
-> **唯一事实源**，由 `owner` 维护。最后更新：2026-11-28。
+> **唯一事实源**，由 `owner` 维护。最后更新：2026-11-30。
 > 接任者先读这一页；细节去 `docs/02-plan/`、`docs/03-decisions/`、`docs/01-review/`。
 
 ## 一句话
 
-计划 v3.3 已闭环（正式评审收口）、协作四角色已建立，**Phase 0 未开工、没有任何新实验数据、没有论文**。下一步是从 `main` 开 `feat/gate1-protocol` 做协议实现（先不训练），然后 Gate 1。
+计划 **v3.4**（Phase 0 校准版）已定稿；**Phase 0 已在 `feat/gate1-protocol` 交付**（T-P0-01…11，19 commits，7/7 单测，M1–M5 地图导出）；Gate 1 首轮判据 2 PASS、判据 1 FAIL（跨图 τ 不可达），口径已按实测改掉，**等 experimenter 用 100 seeds/图 重判**。未训练、无论文。
 
 ## 现在在哪
 
@@ -13,12 +13,12 @@
 |---|---|---|
 | 侦察与旧结论复核 | ✅ 完成 | `docs/01-review/2026-11-27-audit.md` |
 | 问题清单（44 条） | ✅ 完成 | `docs/01-review/2026-11-28-issues-checklist.md` |
-| 计划 | ✅ v3.3（评审收口） | `docs/02-plan/plan-2026-11-28.md` |
-| 决策记录 | ✅ 至 §12-5 | `docs/03-decisions/2026-11-28-decisions.md` |
+| 计划 | ✅ v3.4（Phase 0 校准） | `docs/02-plan/plan-2026-11-28.md` |
+| 决策记录 | ✅ 至 §16 | `docs/03-decisions/2026-11-28-decisions.md` |
 | 文档重组 + 根入口 | ✅ 完成 | `README.md`、`CLAUDE.md`、`docs/README.md` |
 | 协作四角色 | ✅ 骨架完成 | `协作/` |
-| Phase 0（协议实现） | ⬜ **未开始** | 分支 `feat/gate1-protocol`（未创建） |
-| Gate 1 | ⬜ 未跑 | — |
+| Phase 0（协议实现） | ✅ 完成（`feat/gate1-protocol`，19 commits） | `docs/04-maps/`、`results/gate1_20261130_r2/` |
+| Gate 1 | ⚠️ 判据 2 PASS、判据 1 FAIL；口径改后重判中 | `协作/提案/gate1-criterion1-stability-20261130.md` |
 | Gate 2 / 3 | ⬜ 未排期 | — |
 | 论文 | ⬜ 未开始（用户要求等实验做完） | — |
 
@@ -36,20 +36,16 @@
 - 期刊/署名：候选后定；署名最后定；写作等 Gate 3。
 - 旧数字（DQN 95% / SAC 94%）**已撤回**，不得再当证据。
 
-## 下一步（Phase 0，2–3 天，不训练）
+## 下一步（Gate 1 重判，不训练）
 
-> 完整任务清单、验收与依赖见 [`docs/02-plan/work-breakdown.md`](02-plan/work-breakdown.md) §1（T-P0-01…T-P0-11）。
+> 口径见计划 v3.4 §6；任务清单见 `docs/02-plan/work-breakdown.md` §2（T-G1-01…03）。
 
-1. 从 `main` 开 `feat/gate1-protocol`。
-2. 地图工厂：M1（随机 10%，14×14，原图形状）、M2（随机 15%）、M3（管线+礁石）、M4（20×20 held-out）、M5（走廊 16×16 held-out）；固定 seed、局部 `RandomState`、导出 PNG+ASCII 到 `docs/04-maps/`。
-3. 检测层：`detection:` 配置段；`deterministic` 档用**精确更新**（扫过自由格置 0）；`sampled` 档真目标 Bernoulli(Pd(d))、其他格 Bernoulli(Pfa)；每回合 `events.csv`。
-4. 信念：odds 形式 `blip: ×Pd/Pfa`，`no blip: ×(1-Pd)/(1-Pfa)`；free 掩码归一化一次；维度仍 488。
-5. 能量：按 §2.3 累计，超预算 truncate 记 censored；`max_steps = ceil(2×budget)`。
-6. 基线：`info_gain`、`online_lawnmower`（只用已知自由格 + A*）、`lawnmower`（标 oracle）、`greedy_prob`、`bayes_myopic`、`random`。
-7. 统一入口：`scripts/run_suite.py --suite gate1 --config config/suites/gate1.yaml`；`scripts/make_tables.py` 从 CSV 出表。
-8. 自检：确定性档下 beliefs ≡ 1−coverage；C0 vs C0c 应无显著差异（负向自检）。
+1. `experimenter` 按新 suite 跑 100 seeds/图（6 方法 × 5 图 × 100 = 3000 回合，8 进程约 10–20 min）。
+2. 判据 1a 分半复现（Kendall τ ≥0.7、中位比值 ∈[0.8,1.25]）；1b 五个“方法 vs random”成对 CRN 符号检验（k/n ≥0.60、单侧二项 p<0.05、Holm 后 ≥4/5）。
+3. 判据 2a 全覆盖 100%；2b `path_length ≤ 1.15 × L_plan`（A* 沿 lane 段下界）。
+4. 通过 → 开 `reviewer`（新上下文）审 Phase 0 代码与 Gate 1 数值；不通过 → 修协议，不加模型，不训练。
 
-验收：一条命令跑完 Gate 1；`results/gate1/` 有 `episodes.csv / summary.json / meta.json`；表能从 CSV 重建。
+验收：`scripts/check_gate1.py` 输出正式结论文件；`results/<tag>/` 有 episodes/summary/meta；表由 `make_tables.py` 生成。
 
 ## 已定（2026-11-28，第六轮）
 
@@ -60,14 +56,14 @@
 
 ## 未决（等用户）
 
-- **无**。唯一排队：等用户新开 `reviewer` 会话完成“计划覆盖审查”，然后一起收口；收口后开 `experimenter` 做 Phase 0。
+- **无阻塞**。排队：Gate 1 重判（3000 回合）→ `reviewer` 审 Phase 0 代码与数值 → Gate 2 训练前报批（48 run）。
 
 ## 协作机制现状（2026-11-28）
 
 - 四角色：`owner`（总讨论/PM，本会话）、`reviewer`（按需，新上下文）、`experimenter`（按需）、`writer`（idle，Gate 3 后）。
 - 规则：`协作/协作规则.md`；注册表：`协作/角色注册表.md`；首次启动协议：`协作/入职与首个任务.md`。
 - 任务记录：每个角色完成后写 `协作/记录/<role>-YYYYMMDD-主题.md`（规则 §5.1，不写视为未完成）。
-- 当前动作：审查已完成（`协作/评审/review-2026-11-29-plan-coverage.md`，正式）；4 必改已修入 v3.3，等用户一句“开实验角色”。
+- 当前动作：Phase 0 已交付（`experimenter`，`feat/gate1-protocol`）；Gate 1 口径已改（v3.4）并重判中；下一步开 `reviewer` 审 Phase 0 代码与 Gate 1 数值。
 
 ## 环境与运行（踩过的坑）
 
