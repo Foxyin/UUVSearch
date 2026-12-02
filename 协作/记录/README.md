@@ -21,18 +21,19 @@
 | 2026-12-01 | owner | Gate 1 v3.5 裁决 | 1b 并列改 McNemar、2b 分母不可用被测方法输出 | `owner-20261201-gate1-v35.md` |
 | 2026-12-02 | owner | R1 裁决落地（v3.8） | 5 必改全接受，Gate 1 降为条件性通过 | `owner-20261202-r1-verdict.md` |
 | 2026-12-03 | owner | Gate 1 v3.9→v3.11 | 弃“换尺子”路线，改 1a′ 功效 + 对称 2b | `owner-20261203-gate1-v311.md` |
+| 2026-12-03 | owner | Gate 1 v3.12 定稿 | 撤销 T-G1-25；2b 改方向性核查 | `owner-20261203-gate1-v312.md` |
+| 2026-12-03 | owner | v38 复核 | 四项 5/5，独立复算一致，Gate 1 关闭 | `owner-20261203-gate1-v38.md` |
 
 ## 记录缺口（2026-12-03 审计）
 
-| 轮次 | 应有记录 | 现状 | 证据就近位置 |
+| 项目 | 应有记录 | 现状 | 证据就近位置 |
 |---|---|---|---|
-| Phase 0 验收（11-30） | owner | ❌ 缺 | decisions §16、`review-2026-11-29-plan-coverage.md` 之后的 STATUS 历史（git） |
+| Phase 0 验收（11-30） | owner | ❌ 缺 | decisions §16、git 历史 |
 | Gate 1 v3.4 重判（11-30） | owner | ❌ 缺 | plan §12 v3.4 行、`results/gate1_100_20261130/` |
 | Gate 1 v3.6（12-02） | owner | ❌ 缺 | plan §12 v3.6/v3.7 行、decisions §18 |
-| Phase 0 交付（11-30） | experimenter | ❌ 缺 | 6 段汇报在会话里，未落 `协作/记录/` |
-| 第 2–5 轮（12-01～12-03） | experimenter | ❌ 缺 | 每轮 6 段汇报在会话里；`results/<tag>/meta.json` 有 commit |
-| R0/R1/R1b（12-02～12-03） | reviewer | ⚠️ 部分 | 机制反馈已附在 `协作/评审/review-*.md` 末尾（规则允许），但未单列记录 |
-| Gate 1 v3.11 第 6 轮 | experimenter | ⬜ 未发 | — |
+| Phase 0 交付（11-30） | experimenter | ❌ 缺 | 6 段在会话里，未落盘 |
+| 第 2–3 轮（12-01） | experimenter | ❌ 缺 | `results/<tag>/meta.json` 有 commit |
+| 第 4–6b 轮（12-02～12-03） | experimenter | ✅ 有（feat 分支） | `experimenter-2026120{2,3}-gate1-v3{5,6,7,12}.md` |
+| R0/R1/R1b（12-02～12-03） | reviewer | ⚠️ 部分 | 机制反馈附在 `协作/评审/review-*.md` 末尾 |
 
-**处置**：不补写历史（违反规则 2/3），缺口记在此表；从第 6 轮起，发 brief 时在末尾加一行「完成后写 `协作/记录/experimenter-<日期>-<轮次>.md`」。
-| owner-20261203-gate1-v312.md | owner | 2026-12-03 | Gate 1 v3.12 定稿、T-G1-25 撤销 |
+**处置**：不补写历史（违反规则 2/3）；缺口记表。从 R1c 起，reviewer 也必须落独立记录（不再只附在评审文件末尾）。

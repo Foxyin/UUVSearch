@@ -122,6 +122,7 @@
 1. `owner`：把审查必改项并入计划 v3.3，更新 STATUS。
 2. 开 `experimenter`：T-P0-01 → T-P0-11（Gate 1 及以内自主，不用逐项报批）。
 3. 两个权限问题已定（2026-11-28）：`reviewer` 无否决权、必改项未修完不能过；`experimenter` Gate 2 起训练前报批。
-| T-G1-29 | 撤销 T-G1-25 的 greedy 改动，diff 转 `协作/提案/` | experimenter | `协作/提案/gate1-greedy-strengthen-20261203.md` | 工作区干净、提案含 M3 原因 | — |
-| T-G1-30 | `check_gate1.py` v38：v3.12 四项判据 + 诊断，用现有 CSV 重算，产出 `gate1_verdict_v38.json` | experimenter | 判定文件 + 6 段 | 1a′/2a/2b-i/2b-ii 各 5/5 或 FAIL、provenance 完整、11/11 tests | T-G1-29 |
-| T-R1c-01 | 构念效度审查：2b 改动是否有效、是否为让结果通过而改 | reviewer | `协作/评审/review-<日期>-criterion-validity.md` | 只审构念，不审数字；给必改/建议 | T-G1-30 |
+| T-G1-29 ✅ | 撤销 T-G1-25 的 greedy 改动，diff 转 `协作/提案/`（stash 留证） | experimenter | `协作/提案/gate1-greedy-strengthen-20261203.md` | 工作区干净、提案含 M3 原因 | — |
+| T-G1-30 ✅ | `check_gate1.py` v38：v3.12 四项判据 + 诊断，用现有 CSV 重算，产出 `gate1_verdict_v38.json` | experimenter | 判定文件 + 6 段 | 1a′/2a/2b-i/2b-ii 各 5/5 或 FAIL、provenance 完整、11/11 tests | T-G1-29 |
+| T-R1c-01 ⬜ | 构念效度审查：2b 改动是否有效、是否为让结果通过而改 | reviewer | `协作/评审/review-<日期>-criterion-validity.md` | 只审构念，不审数字；给必改/建议 | T-G1-30 |
+| T-G1-31 | 把 v3.12 四项判据写进 `check_gate1.py` 顶部 docstring（判据只有一处定义） | experimenter | 代码注释 | 四项公式/阈值/数据 tag 齐全 | T-G1-30 |
