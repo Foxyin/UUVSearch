@@ -62,6 +62,10 @@
 | **T-G1-22** | 用 v38 重算 `gate1_r1fix_20261203` 的 verdict（不重跑），产 `gate1_verdict_v38.json` + 判定表 | `results/gate1_r1fix_20261203/` | 与 decisions §22 数字一致 | T-G1-21 |
 | **T-G1-23** | `seed_audit.txt` 证据更正：标 commit `b874fe6` 与“仅覆盖口径”，重跑一次 5 随机方法双跑 | `seed_audit.txt` | 双跑 diffs=0 且标 commit | — |
 | **T-G1-24** | 表 3 补 `min/L_ach`；`BOOTSTRAP_SEED=11` 统一 `make_tables` 与 `check_gate1` | `paper/tables/`、两脚本 | 两表 CI 逐位一致 | — |
+| **T-G1-25** | 改强 `coverage_greedy`（lane 方向优先 + 覆盖前沿推进），目标 M5 `path@95%` ≤120 | `algorithms/coverage_greedy.py` | 对称 2b 5/5 | v3.11 |
+| **T-G1-26** | 重跑覆盖口径（1500 回合，新 tag），v38 输出三比值 + 对称判定 | `results/<tag>/` | 2b 5/5 或给出证据 | T-G1-25 |
+| **T-G1-27** | v38 重算搜索口径 verdict：1a′ MDE（100 seeds/图）+ 1a 双 τ + 1b 诊断 | `gate1_verdict_v38.json` | 与 decisions §23.3 表一致 | T-G1-21 |
+| **T-G1-28** | `docs/02-plan/gate2-analysis-plan.md` 预注册（owner 写，带日期戳） | 文件 | 用户批 Gate 2 前冻结 | — |
 | **T-R1b-01** | R1b 复核：5 项必改是否清 + 重跑数字是否仍过 | `协作/评审/review-*-r1b.md` | reviewer 同会话，≤0.5 天 |
 
 ## 3. G2 主矩阵（`experimenter` 跑，1 天机时 + 1 天分析）
