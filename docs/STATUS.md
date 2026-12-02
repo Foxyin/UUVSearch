@@ -19,10 +19,10 @@
 | R1 审计（B1–B5） | ✅ | `review-2026-12-02-gate1-and-phase0.md` |
 | Gate 1 v3.8（修完重跑） | ❌ FAIL | `results/gate1_r1fix_20261203/` |
 | R1b 复核（F1–F3） | ✅ | `review-2026-12-03-r1b.md` |
-| Gate 1 v3.10 / v3.11 / **v3.12** | ✅ 定稿口径 | 本文档 + decisions §22–§25 |
+| Gate 1 v3.10 / v3.11 / **v3.12** | ✅ 定稿口径（⚠ 冻结晚于数据） | 本文档 + decisions §22–§26 |
 | 第 6 轮（改强 greedy） | ⛔ 停报（前提错） | `results/gate1_cov2_greedy100/` |
 | 第 6b 轮（revert + v38 重算） | ✅ **PASS 5/5×4** | `results/gate1_r1fix_20261203/gate1_verdict_v38.json` |
-| R1c（构念效度审查） | ⬜ **下一步** | 提示词 `协作/入职与首个任务.md` §18 |
+| R1c（构念效度审查） | ✅ 构念有效、披露不足（3 必改已修） | `协作/评审/review-2026-12-03-criterion-validity.md` |
 | Gate 2（48 run 训练） | ⬜ 未排期 | 预注册 `docs/02-plan/gate2-analysis-plan.md`（DRAFT） |
 | Gate 3 / 写作 | ⬜ | — |
 
@@ -36,18 +36,14 @@
 | 2b-ii 参照下界 | `min(oracle,greedy) ≤ ref`，5/5 | 5/5 |
 | 1a / 1b | **诊断**，双口径并报，不作 Gate | RMST τ=.848、KM τ=.598；1b 主 5/6 字面 4/6 |
 
-**必须披露（进论文 §9.1）**：oracle–greedy 差 ≤17%（M1 最大）；`coverage_ref` 比最快控制器慢 5–32%；判据经 8 版修订；1a 统计量替换发生在见 FAIL 之后。
+**必须披露（进论文 §9.1，R1c 后定稿）**：oracle–greedy 最大差 **14.18%**（M1）；`coverage_ref` 比 `min(o,g)` 慢 **9.09–32.37%**；判据经 8 版修订、**冻结晚于数据**（Gate 1 = post-hoc protocol validation，非预注册通过）；整套判据对“全体等比减速”不变（认证一致性，不认证绝对效率）。
 
-## 当前：R1c 构念效度审查（约 0.5 天）
+## 当前：Gate 2 前置准备（约 1 h）+ 等用户批准
 
-提示词：`协作/入职与首个任务.md` §18。只审一件事：**v3.12 的 2b 改动（从对称 15% 带改为 `greedy≤oracle` + `min(o,g)≤ref`）是不是构念有效，还是为了让结果通过而改**。审四问：
-
-1. 旧判据（v3.6 对称带）在 v3.8 数据上是否同样 FAIL？若同样 FAIL，说明改动不是"为过"。
-2. 新判据能否被"所有控制器都很平庸"通过？若能，缺什么配套披露。
-3. 2b-i/2b-ii 是否覆盖了原来的意图（基线不太弱、参照不太慢）？
-4. owner 在见 FAIL 之后改判据（v3.10→v3.12），这一段在论文 limitations 里怎么写才算诚实。
-
-R1c 通过 → 报用户批 Gate 2（48 run，约 4 h）。
+- T-G1-31：v3.12 四项判据写进 `check_gate1.py` docstring（判据只有一处定义）。
+- T-G1-32：verdict 补 `criteria_commit` 字段（现在只有数据 commit）。
+- 同时把 `docs/02-plan/gate2-analysis-plan.md` 由 DRAFT 转“待冻结”：填日期戳、补 S1 软报警与 300 seeds/图，**冻结点必须在正式训练前 ≥24 h**。
+- 前置准备完成 → 报用户批准 Gate 2（48 run，约 4 h）。**未批准不训练。**
 
 ## 已拍板（不要重开）
 
