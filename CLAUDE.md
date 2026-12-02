@@ -95,11 +95,11 @@ Phase 0 之后统一入口：`& $py scripts\run_suite.py --suite gate1 --config 
 
 ## 下一步（截至 2026-12-02）
 
-计划已到 **v3.7**（Gate 1 关闭版）。**Phase 0 已交付**（`feat/gate1-protocol`）；**Gate 1 已通过（v3.6）**：1a τ=0.8667、1b 6/6、2a 满覆盖、2b 5/5（最大 1.142）。数据：`results/gate1_100b_20261201/`（搜索）、`results/gate1_cov_20261202/`（覆盖）；裁决 decisions §19。下一步 = **R1 阶段审查**（判据变更审计 + Phase 0 代码/数值），R1 必改项清完才开 Gate 2。
+计划已到 **v3.8**（R1 裁决版）。**Phase 0 已交付**（`feat/gate1-protocol`）；**Gate 1 为条件性通过**：v3.6 判 PASS（1a τ=0.8667、1b 6/6、2a 满覆盖、2b 5/5 最大 1.142），但 R1 审计发现 B1 全局 RNG 不可复现、B4/B5 信息访问与标注不符，已降级（decisions §20）。下一步 = **第五轮修 B1–B5 + 重跑 Gate 1**（T-G1-16…19），R1b 复核通过才开 Gate 2。
 
-1. Phase 0 ✅：地图工厂 M1–M5 + 检测层（Pd/Pfa）+ odds-Bayes（确定性档精确更新）+ 能量（按 free_cells 归一化）+ `info_gain` / `online_lawnmower` / `coverage_greedy` / `coverage_reference` 基线 + `run_suite.py` / `make_tables.py`。
-2. Gate 1 ✅（v3.6）：搜索 7 方法 × 5 图 × 100 seeds；覆盖口径 3 方法 × 5 图 × 100 seeds；2b 只证明三控制器 `path@95%` 相差 ≤15%，**不是**“覆盖基线接近最优”。
-3. R1（现在）：`协作/入职与首个任务.md` §11；产出 `协作/评审/review-*-gate1-and-phase0.md`。
-4. R1 清完后：Gate 2 训练（48 run：C0/C0c/C1/C2/C3/C3c/C4）——**训练前必须用户批准**。
+1. Phase 0 ✅：地图工厂 M1–M5 + 检测层（Pd/Pfa）+ odds-Bayes + 能量 + 4 条覆盖/信息基线 + `run_suite.py` / `make_tables.py`。
+2. Gate 1 ⚠️ 条件性通过：搜索 7 方法 × 5 图 × 100 seeds；覆盖口径 3 方法 × 5 图 × 100 seeds；2b 只证明三控制器 `path@95%` 相差 ≤15%，**不是**"覆盖基线接近最优"。
+3. 第五轮（现在）：`协作/入职与首个任务.md` §13（B1 随机性、B5 Pd 档、B4 标注、S1–S8、重跑）。
+4. R1b 之后：Gate 2 训练（48 run：C0/C0c/C1/C2/C3/C3c/C4）——**训练前必须用户批准**。
 
-不要跳步：Gate 2 前不做 Gate 3 写作；R1 必改项未清不开训练。
+不要跳步：Gate 2 前不做 Gate 3 写作；R1b 必改项未清不开训练。
