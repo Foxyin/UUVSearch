@@ -1,11 +1,11 @@
 # 当前状态（STATUS）
 
-> **唯一事实源**，由 `owner` 维护。最后更新：2026-11-30。
+> **唯一事实源**，由 `owner` 维护。最后更新：2026-12-02。
 > 接任者先读这一页；细节去 `docs/02-plan/`、`docs/03-decisions/`、`docs/01-review/`。
 
 ## 一句话
 
-计划 **v3.5**（Gate 1 二次校准）已定稿；**Phase 0 已在 `feat/gate1-protocol` 交付**（T-P0-01…11，19 commits，7/7 单测）；Gate 1 正式 3000 回合已跑：**1a PASS、2a PASS、1b FAIL、2b FAIL**。裁决（decisions §17）：1b 是判据 bug（并列改 McNemar 剔除）、2b 是真问题（`coverage_oracle` 覆盖 178 格要 89 步 ≈2.1×`L_ach`，基线弱）。**下一步 = experimenter 加 `coverage_greedy`、换 2b 分母、重判**。未训练、无论文。
+计划 **v3.6**（Gate 1 三次校准）已定稿；**Phase 0 已交付**（`feat/gate1-protocol`，T-P0-01…11 + T-G1-08…11）；Gate 1 v3.5 正式跑（3500 搜索 + 1000 覆盖）：**1a PASS、1b 6/6 PASS、2a PASS、2b FAIL**。2b 失败被判定为**分母不可测**而非基线弱：解析式假设 7 格/步，实测 0.9–2.3 格/步（decisions §18）。**下一步 = 加独立参照 `coverage_reference`、改 `path@95%` 相对一致性判据、重判**。未训练、无论文。
 
 ## 现在在哪
 
@@ -13,12 +13,12 @@
 |---|---|---|
 | 侦察与旧结论复核 | ✅ 完成 | `docs/01-review/2026-11-27-audit.md` |
 | 问题清单（44 条） | ✅ 完成 | `docs/01-review/2026-11-28-issues-checklist.md` |
-| 计划 | ✅ v3.5（Gate 1 二次校准） | `docs/02-plan/plan-2026-11-28.md` |
-| 决策记录 | ✅ 至 §17 | `docs/03-decisions/2026-11-28-decisions.md` |
+| 计划 | ✅ v3.6（Gate 1 三次校准） | `docs/02-plan/plan-2026-11-28.md` |
+| 决策记录 | ✅ 至 §18 | `docs/03-decisions/2026-11-28-decisions.md` |
 | 文档重组 + 根入口 | ✅ 完成 | `README.md`、`CLAUDE.md`、`docs/README.md` |
 | 协作四角色 | ✅ 骨架完成 | `协作/` |
-| Phase 0（协议实现） | ✅ 完成（`feat/gate1-protocol`，19 commits） | `docs/04-maps/`、`results/gate1_20261130_r2/` |
-| Gate 1 | ⚠️ 正式 3000 回合：1a PASS、2a PASS、1b FAIL、2b FAIL；裁决后重判中 | `results/gate1_100_20261130/`、decisions §17 |
+| Phase 0（协议实现） | ✅ 完成（`feat/gate1-protocol`） | `docs/04-maps/`、`results/gate1_20261130_r2/` |
+| Gate 1 | ⚠️ v3.5：1a PASS、1b 6/6 PASS、2a PASS、2b FAIL（分母不可测） | `results/gate1_100b_20261201/`、decisions §18 |
 | Gate 2 / 3 | ⬜ 未排期 | — |
 | 论文 | ⬜ 未开始（用户要求等实验做完） | — |
 
@@ -36,15 +36,15 @@
 - 期刊/署名：候选后定；署名最后定；写作等 Gate 3。
 - 旧数字（DQN 95% / SAC 94%）**已撤回**，不得再当证据。
 
-## 下一步（Gate 1 v3.5 重判，不训练）
+## 下一步（Gate 1 v3.6 重判，不训练）
 
-> 口径见计划 v3.5 §6；任务清单见 `docs/02-plan/work-breakdown.md` §2（T-G1-08…11）。
+> 口径见计划 v3.6 §6；任务清单见 `docs/02-plan/work-breakdown.md` §2（T-G1-12…14）。
 
-1. `experimenter` 新增 `coverage_greedy`（全图已知、每步 A* 去最近未覆盖格），地图工厂算 `L_ach = free/(2R+1)+2·lanes+4·(lanes−1)` 写入 meta。
-2. 重判（新 tag `gate1_100b_20261201`，7 方法 × 5 图 × 100 seeds = 3500 回合）：1a 不变；1b **剔除并列**（n=discordant，k/n≥0.60，Holm 后 ≥4/5，字面口径作 sensitivity）；2a 两个覆盖方法都 100%；2b `min(两覆盖方法中位 path) ≤ 1.3×L_ach`（分母不含被测方法输出）。
-3. 通过 → 开 `reviewer`（新上下文）审 Phase 0 代码与 Gate 1 数值；不通过 → 若差距可归因于“1 格/步 + 45° + 1 步滞后”的物理开销，则**实测标定**进 `L_ach` 并写 limitations，仍不过则修控制器，**不进 Gate 2**。
+1. `experimenter` 新增 `coverage_reference`（脚本化 lane 跟随、盲执行、不做覆盖反馈、**不参与排名**）；覆盖模式逐步记录覆盖率，产出 `path@90/95/99/100`；每图报 `detour_ratio`（M5 疑似 `clearance=2` 逼出绕行）。
+2. 重判（新 tag，覆盖口径 3 方法 × 5 图 × 100 seeds）：2a 仍要 100% 覆盖；2b 改 `max(p95_o, p95_g) ≤ 1.15 × min(三者)`，5/5 图；`L_ach`/`L_plan`/`L_cov`/`oracle_TTF` 全部只报不判。
+3. 通过 → 开 `reviewer`（新上下文）审 Phase 0 代码与 Gate 1 数值；不通过 → **只做一轮**控制器改进再判；仍不过则写 limitations、去掉“接近最优”表述，由 Gate 2 相对比较兜底，并报用户拍板，**不进 Gate 2**。
 
-验收：`scripts/check_gate1.py` 输出正式结论文件；`results/<tag>/` 有 episodes/summary/meta；表由 `make_tables.py` 生成。
+验收：`scripts/check_gate1.py` 输出 v36 结论文件；`results/<tag>/` 有 episodes/summary/meta；表由 `make_tables.py` 生成。
 
 ## 已定（2026-11-28，第六轮）
 
@@ -55,14 +55,14 @@
 
 ## 未决（等用户）
 
-- **无阻塞**。排队：Gate 1 重判（3000 回合）→ `reviewer` 审 Phase 0 代码与数值 → Gate 2 训练前报批（48 run）。
+- **无阻塞**。排队：Gate 1 v3.6 重判（参照控制器 + 覆盖口径）→ `reviewer` 审 Phase 0 代码与数值 → Gate 2 训练前报批（48 run）。
 
 ## 协作机制现状（2026-11-28）
 
 - 四角色：`owner`（总讨论/PM，本会话）、`reviewer`（按需，新上下文）、`experimenter`（按需）、`writer`（idle，Gate 3 后）。
 - 规则：`协作/协作规则.md`；注册表：`协作/角色注册表.md`；首次启动协议：`协作/入职与首个任务.md`。
 - 任务记录：每个角色完成后写 `协作/记录/<role>-YYYYMMDD-主题.md`（规则 §5.1，不写视为未完成）。
-- 当前动作：Phase 0 已交付（`experimenter`，`feat/gate1-protocol`）；Gate 1 口径已改（v3.4）并重判中；下一步开 `reviewer` 审 Phase 0 代码与 Gate 1 数值。
+- 当前动作：Phase 0 已交付；Gate 1 v3.5 判 1a/1b/2a 通过、2b 因分母不可测未过（decisions §18）；下一步 = 参照控制器 + `path@95%` 相对判据重判，再开 `reviewer` 审代码。
 
 ## 环境与运行（踩过的坑）
 
@@ -81,7 +81,7 @@ CLAUDE.md                    工程备忘录（事实 + 纪律）
 docs/STATUS.md               本页（唯一事实源）
 docs/00-handoff/             TAOLUN 交接（只读）
 docs/01-review/              审计 + 44 条问题清单
-docs/02-plan/                计划 v3.3 + WBS
+docs/02-plan/                计划 v3.6 + WBS
 docs/03-decisions/           用户决策
 docs/04-maps/                地图导出（Phase 0 后）
 协作/                        四角色协作

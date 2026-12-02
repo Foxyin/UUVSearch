@@ -43,10 +43,13 @@
 | T-G1-01 | 6 经典方法 × 5 图 × 100 seeds（3000 回合） | `results/gate1_100_*/` | 无缺失 run；CSV 完整。**已完成** |
 | T-G1-02 | 排名稳定性 + 覆盖基线可信 | 表 + 每图 `L_plan`/`L_cov` | 1a 分半 τ≥0.7；1b 检出限；2a 全覆盖；2b（v3.4 口径）。**已判：1a PASS、1b FAIL、2a PASS、2b FAIL** |
 | T-G1-03 | Gate 1 判定 | `docs/STATUS.md` 一行 + decisions | 过 = 进 G2；不过 = 修协议（≤1 天）再判 |
-| **T-G1-08** | `algorithms/coverage_greedy.py`（全图已知、每步 A* 去最近未覆盖格）+ 单测 | 新基线 + `tests` | 3×3 空图可清空、步数有上界；不读 target |
-| **T-G1-09** | 地图工厂算 `L_ach = free/(2R+1)+2·lanes+4·(lanes−1)` 写 `meta.json` | meta 字段 | 5 图都有；公式可复核 |
-| **T-G1-10** | `check_gate1.py` v35：1b 剔除并列 + 字面口径作 sensitivity；2b 用 `L_ach`、两覆盖方法取 min | `gate1_verdict.json` | 每条判据有数值与 PASS/FAIL |
-| **T-G1-11** | 重跑 Gate 1 v3.5（3500 回合，新 tag） | `results/gate1_100b_*/` | 不覆盖旧 tag；表由 `make_tables.py` 生成 |
+| **T-G1-08** | `algorithms/coverage_greedy.py`（全图已知、每步 A* 去最近未覆盖格）+ 单测 | 新基线 + `tests` | 3×3 空图可清空、步数有上界；不读 target。**已完成** |
+| **T-G1-09** | 地图工厂算 `L_ach` 写 `meta.json` | meta 字段 | 5 图都有。**已完成；v3.6 起只报不判** |
+| **T-G1-10** | `check_gate1.py` v35：1b 剔除并列 + 字面口径作 sensitivity；2b 用 `L_ach`、两覆盖方法取 min | `gate1_verdict.json` | **已完成**（2b FAIL） |
+| **T-G1-11** | 重跑 Gate 1 v3.5（3500 回合，新 tag） | `results/gate1_100b_*/` | **已完成**：1a PASS、1b 6/6 PASS、2a PASS、2b FAIL |
+| **T-G1-12** | 新增 `algorithms/coverage_reference.py`（脚本化 lane 跟随、盲执行、不参与排名）+ 单测 | 独立参照 | 不读覆盖反馈；不读 target；README 注明“参照，非竞争者” |
+| **T-G1-13** | 覆盖模式记录 `path@90/95/99/100` 与 `detour_ratio`（`episodes.csv` 增列；每图 `meta.json` 记 A* 最短路径） | 新列 | 3 个覆盖方法都产出；旧 tag 不重写 |
+| **T-G1-14** | `check_gate1.py` v36：2b 改 `max(p95_o,p95_g) ≤ 1.15 × min(三者)`；`L_ach` 降级为描述；报 `detour_ratio` 诊断 | `gate1_verdict.json` | 每图三值 + 比值 + PASS/FAIL；5/5 |
 
 ## 3. G2 主矩阵（`experimenter` 跑，1 天机时 + 1 天分析）
 
