@@ -385,3 +385,22 @@ v3.10 冻结：**主 = 每图 τ 的算术平均（保守）**，次 = per-metho
 - **运行期证据必须自报 commit + 口径**：`seed_audit.txt` 附的 CSV 来自 `b874fe6`（B1 合入前、仅覆盖口径），属误导性证据；今后任何“一致性/审计”产物头部必须写 commit + suite + 口径。
 - **CI 播种不一致**：`make_tables.py` seed=11 与 `check_gate1.py` seed=13 → 统一为常量 `BOOTSTRAP_SEED=11`，两边同源。
 - **冻结纪律前移**：统计量替换（不止判据阈值）也要 ≥24h 冻结 + 新 decisions + 双报；本次属事后替换，已在 §9.1 记披露义务。
+
+### 22.8 待裁：噪声地板与 PASS/FAIL 的实质（2026-12-03，交 reviewer）
+
+每图前四名 KM 中位（100 seeds，`gate1_r1fix_20261203`）：
+
+| 图 | 第一 | 第二 | 第三 | 第四 |
+|---|---|---|---|---|
+| M1 | coverage_greedy 26 | bayes_myopic 27 | coverage_oracle 34 | online_lawnmower 37 |
+| M2 | bayes_myopic 32 | coverage_greedy 35 | coverage_oracle 38 | online_lawnmower 42 |
+| M5 | coverage_greedy 25 | coverage_oracle 46 | online_lawnmower 47 | bayes_myopic 48 |
+
+M1 前两名差 **1 步**、M2 差 **3 步** ⇒ 50-seed 分半时中位漂 2–8 步即翻序，这正是 1a τ=0.60 的来源。
+推论：**1a 的 FAIL 不能靠“修控制器”消除**——它反映的是方法间真实差异落在噪声内；增 seeds 只能压 SE，不能改变“差 1–3 步”这一事实。
+
+两个选项：
+- **A（owner 倾向）**：判 PASS，附三项披露；Gate 2 判据写“只对 ≥20% 效应下结论，≤3 步差异报不可区分”（等价性声明）；Gate 2 评估回合 20→40 seeds/图。
+- **B**：判 FAIL，改强 `coverage_greedy` 使对称 2b 过，重跑覆盖口径（~10 min）+ R1c（约 2 天），但 1a 噪声仍在。
+
+待 reviewer 以“期刊审稿人视角”裁决（不是项目内审查）：见 `协作/评审/review-*-passfail.md`。
