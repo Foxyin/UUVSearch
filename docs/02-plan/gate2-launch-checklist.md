@@ -8,11 +8,12 @@
 - [ ] Gate 1 v3.11 双过：1a′（MDE ≤20%×参照，5/5）+ 2b 对称（`max/min(三者) ≤1.15`，5/5）。
 - [ ] `gate1_verdict_v38.json` 由 experimenter 提交，owner 独立复算一致。
 - [ ] R1c 轻审（可合并进 R2）：只审 2b 判据实现与改强后的 `coverage_greedy` 是否引入新特权信息。
-- [ ] **用户批准 48 run**（本条阻断开训）。
+- [x] **用户批准 80 run**（m02653，5 训练 seed；本条已清）。
+- [x] **预注册冻结**（2026-12-03 01:20；最早开训 2026-12-04 01:20）。
 - [ ] `docs/02-plan/gate2-analysis-plan.md` 去掉 DRAFT、加冻结日期戳与 commit。
 - [ ] `feat/gate1-protocol` 合回 `main`（owner 执行，需用户同意）。
 
-## 1. 矩阵（48 run）
+## 1. 矩阵（80 run）
 
 | 条件 | 检测 | 能量预算 | 观测 | runs |
 |---|---|---|---|---|
@@ -41,10 +42,10 @@ results/gate2_<YYYYMMDD>/manifest.json     # 48 行：run_id / cond / seed / com
 
 ## 3. 机时与并行
 
-- 训练：200k 步 ≈ 35 min/run（单进程 97 步/s）。48 run 单进程 ≈ 28 h；**8 进程 ≈ 3.5–4 h**。
-- 评估：1500 回合 × ~100 步 ≈ 1.8 min/run；48 run 共 ≈ 1.5 h（可并在训练进程内顺序执行）。
+- 训练：200k 步 ≈ 35 min/run（单进程 97 步/s）。80 run 单进程 ≈ 45 h；**8 进程 ≈ 5.7 h**、10 进程 ≈ 4.6 h。
+- 评估：1500 回合/run × 80 run ≈ 1 h（8 进程并行，可并进训练进程）。
 - 并行：`OMP_NUM_THREADS=1`、`MKL_NUM_THREADS=1`；沙箱内多进程需 **danger-full-access**（命名管道）。
-- 磁盘：每 run CSV ≈ 1500 行 × 22 列 ≈ 2 MB；48 run + 训练日志 < 500 MB。
+- 磁盘：每 run CSV ≈ 1500 行 × 22 列 ≈ 2 MB；80 run + 日志 < 800 MB。
 
 ## 4. 开训当天顺序
 
@@ -56,6 +57,6 @@ results/gate2_<YYYYMMDD>/manifest.json     # 48 行：run_id / cond / seed / com
 
 ## 5. 停止与偏离
 
-- 48 run 跑完即停，不因中途结果加 run、不加条件。
+- 80 run 跑完即停，不因中途结果加 run、不加条件。
 - 某 run 训练崩溃（success_rate 不升）：保留并报告；仅 `success_rate < random` 且 loss NaN 时标 `invalid` 单列。
 - 任何偏离（改矩阵、改判据、改评估 seeds）→ 记 `docs/03-decisions/` + 重跑受影响 run + 重跑 Gate 1。

@@ -72,7 +72,7 @@
 
 | ID | 工作 | 产出 | 验收 |
 |---|---|---|---|
-| T-G2-01 | 训练 48 run（C0/C0c/C1/C2/C3/C3c ×6 seed + C4 12） | `results/gate2/<cond>_s<seed>/` | 每 run 200k 步；seed 全报；best/final 双 checkpoint |
+| T-G2-01 | 训练 80 run（C0/C0c/C1/C2/C3/C3c 各 10 + C4 20；5 训练 seed） | `results/gate2/<cond>_s<seed>/` | 每 run 200k 步；seed 全报；best/final 双 checkpoint |
 | T-G2-02 | 零样本评估（5 图 × 50 ep × 7 方法） | `results/gate2/eval/` | 评估与训练分离；固定评估 seed 集 |
 | T-G2-03 | 统计 | 配对表 + paired Wilcoxon + Holm + bootstrap CI | 中位数差 CI 可复算 |
 | T-G2-04 | Gate 2 判定 | decisions 一段 | 有边界 = 进 G3；无边界 = 转 benchmark/negative（决策点） |
@@ -113,7 +113,7 @@
 |---|---|---|
 | Gate 1 排名不稳 | CI 重叠、图间翻转 | 扩 seed / 改协议，1 天内重判 |
 | Gate 2 无边界 | 条件间差异 < 噪声 | 转 benchmark/negative result 短稿（2 周） |
-| 训练太慢 | 48 run > 2 天 | 减至 3 seed 主矩阵，其余补零样本 |
+| 训练太慢 | 80 run > 2 天 | 按预注册 §7 用已完成 run 分析，不补跑 |
 | 检测层实现偏差 | beliefs ≠ 1−coverage | 先修实现，不进 G1 |
 | 写作与实验抢人 | 同一会话切角色 | 严格按记录/交接切换，不复用上下文 |
 
@@ -127,4 +127,4 @@
 | T-R1c-01 ✅ | 构念效度审查：2b 改动是否有效、是否为让结果通过而改 | reviewer | `协作/评审/review-<日期>-criterion-validity.md` | 只审构念，不审数字；给必改/建议 | T-G1-30 |
 | T-G1-31 | 把 v3.12 四项判据写进 `check_gate1.py` 顶部 docstring（判据只有一处定义） | experimenter | 代码注释 | 四项公式/阈值/数据 tag 齐全 | T-G1-30 |
 | T-G1-32 | verdict 补 `criteria_commit` 字段（判据代码 commit，区别于数据 commit） | experimenter | `gate1_verdict_v38.json` 重生成 | 含 `criteria_commit`、`data_commit` 两个字段 | T-G1-30 |
-| T-G2-00 | `gate2-analysis-plan.md` DRAFT → 待冻结（日期戳 + S1 软报警 + 300 seeds/图） | owner | 冻结版文档 | 冻结点早于训练 ≥24 h | T-R1c-01 |
+| T-G2-00 ✅ | `gate2-analysis-plan.md` 冻结（2026-12-03 01:20；80 run/5 seeds/300 评估 seeds） | owner | 冻结版文档 | 冻结点早于训练 ≥24 h | T-R1c-01 |

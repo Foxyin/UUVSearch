@@ -5,7 +5,7 @@
 
 ## 一句话
 
-**Gate 1 已按 v3.12 口径判 PASS（v38 重算，四项全过）；下一步 = R1c 构念效度审查，然后等用户批 Gate 2。** 历史轨迹：v3.6 判 PASS → R1 审计发现 B1/B4/B5 降为条件性通过 → 修完重跑 **v3.8 FAIL**（1a τ=0.60、1b 字面 4/6）→ R1b 裁决 F1–F3 成立 → v3.10 改判 PASS（1a 改 RMST 双报、2b 表述撤销）→ v3.11 弃用"换尺子"，1a 降诊断、新增 **1a′ 功效判据**、2b 恢复对称 → **v3.12 撤销 T-G1-25**（前提数字读错）、2b 改 `greedy≤oracle` + `min(o,g)≤ref` 方向性核查。`feat/gate1-protocol` 有 Phase 0 + 六轮修法（HEAD `9c4e577`）；`main` 只有文档。**未训练、无论文**。
+**Gate 1 已关闭（v3.12，v38 四项 5/5，R1c 定性 post-hoc protocol validation）；Gate 2 已批准并冻结预注册（80 run / 5 训练 seed），等 24 h 冷却后开训（最早 2026-12-04 01:20）。** 历史轨迹：v3.6 判 PASS → R1 审计发现 B1/B4/B5 降为条件性通过 → 修完重跑 **v3.8 FAIL**（1a τ=0.60、1b 字面 4/6）→ R1b 裁决 F1–F3 成立 → v3.10 改判 PASS（1a 改 RMST 双报、2b 表述撤销）→ v3.11 弃用"换尺子"，1a 降诊断、新增 **1a′ 功效判据**、2b 恢复对称 → **v3.12 撤销 T-G1-25**（前提数字读错）、2b 改 `greedy≤oracle` + `min(o,g)≤ref` 方向性核查。`feat/gate1-protocol` 有 Phase 0 + 六轮修法（HEAD `9c4e577`）；`main` 只有文档。**未训练、无论文**。
 
 ## 阶段
 
@@ -23,7 +23,7 @@
 | 第 6 轮（改强 greedy） | ⛔ 停报（前提错） | `results/gate1_cov2_greedy100/` |
 | 第 6b 轮（revert + v38 重算） | ✅ **PASS 5/5×4** | `results/gate1_r1fix_20261203/gate1_verdict_v38.json` |
 | R1c（构念效度审查） | ✅ 构念有效、披露不足（3 必改已修） | `协作/评审/review-2026-12-03-criterion-validity.md` |
-| Gate 2（48 run 训练） | ⬜ 未排期 | 预注册 `docs/02-plan/gate2-analysis-plan.md`（DRAFT） |
+| Gate 2（80 run 训练） | 🟡 已批准，冻结点 12-03 01:20 | 预注册 `docs/02-plan/gate2-analysis-plan.md`（FROZEN） |
 | Gate 3 / 写作 | ⬜ | — |
 
 ## Gate 1 v3.12 判据（最终口径）
@@ -38,12 +38,17 @@
 
 **必须披露（进论文 §9.1，R1c 后定稿）**：oracle–greedy 最大差 **14.18%**（M1）；`coverage_ref` 比 `min(o,g)` 慢 **9.09–32.37%**；判据经 8 版修订、**冻结晚于数据**（Gate 1 = post-hoc protocol validation，非预注册通过）；整套判据对“全体等比减速”不变（认证一致性，不认证绝对效率）。
 
-## 当前：Gate 2 前置准备（约 1 h）+ 等用户批准
+## 当前：Gate 2 开训前状态
 
-- T-G1-31：v3.12 四项判据写进 `check_gate1.py` docstring（判据只有一处定义）。
-- T-G1-32：verdict 补 `criteria_commit` 字段（现在只有数据 commit）。
-- 同时把 `docs/02-plan/gate2-analysis-plan.md` 由 DRAFT 转“待冻结”：填日期戳、补 S1 软报警与 300 seeds/图，**冻结点必须在正式训练前 ≥24 h**。
-- 前置准备完成 → 报用户批准 Gate 2（48 run，约 4 h）。**未批准不训练。**
+| 项 | 状态 |
+|---|---|
+| 前置准备 T-G1-31/32 | 已派给 experimenter（约 1 h） |
+| 预注册 | ✅ FROZEN 2026-12-03 01:20（gate2-analysis-plan.md） |
+| 训练批准 | ✅ 用户 m02653（5 seed、80 run、约 5.7 h） |
+| 最早开训 | **2026-12-04 01:20**（冻结 ≥24 h，规则 §6.2） |
+| 开训前检查 | gate2-launch-checklist.md 全勾 |
+
+开训提示词待写（§19）：入队前自查清单 + 80 run 分批（每批 10 run，8 进程）+ 中途汇报点（每 20 run）。
 
 ## 已拍板（不要重开）
 
@@ -52,13 +57,13 @@
 3. 算力 = CPU 并行（8 进程）；不装 CUDA；不新建 conda 环境。
 4. 主线从 `main` 开 `feat/gate1-protocol`；`wip/fair-baselines` 只作参考。
 5. 检测退化 = Pd 档 + Pfa 档；虚警走 odds 更新（A 方案），不加额外惩罚。
-6. Gate 1 判据 = 本文档 v3.12；Gate 2 预注册（CRN 配对 + 300 seeds/图）。
+6. Gate 1 判据 = 本文档 v3.12；Gate 2 预注册 = gate2-analysis-plan.md（FROZEN，80 run/5 seed/300 评估 seed）。
 7. `reviewer` 无否决权；必改未清 Gate 不能过。`experimenter` Gate 1 内自主，Gate 2 起报批。
 8. 论文只对 ≥20% 的效应下结论；判据地板取“每图 MDE”与“20%”中的更严者。
 
 ## 未决
 
-- **Gate 2 报批**：R1c 过后需用户批准 48 run（矩阵、seed、机时）。
+- ~~Gate 2 报批~~ 已批（用户 m02653，5 训练 seed，80 run，约 5.7 h）。
 - 署名/期刊：Gate 3 前定。
 
 ## 禁止
@@ -73,4 +78,4 @@
 
 1. 读本页 + `docs/02-plan/plan-2026-11-28.md`（v3.12）+ `docs/03-decisions/` §20–§24。
 2. `git log --oneline -5` 看 `main`；`feat/gate1-protocol` 看代码进度。
-3. 下一步：发第 6b 轮（§17）→ 复核 → R1c → 报用户批 Gate 2。
+3. 下一步：确认前置准备 → 检查 gate2-launch-checklist.md → 2026-12-04 01:20 后开训（§19）。
