@@ -250,3 +250,45 @@ experimenter T-G1-12…15 交付：独立参照 `coverage_ref`、`path@90/95/99/
 - 计划 v3.7：Gate 1 关闭、写判定与数字；§12 加 v3.7 行。
 - WBS：T-G1-12…15 标记完成。
 - 阶段审查：按规则 §7.1 开 **R1**（判据变更审计 + Phase 0 代码/数值审计），R1 必改项清完才开 Gate 2；Gate 2 训练需用户批。
+
+## 20. R1 审查裁决：接受 5 项必改，Gate 1 结论降级为“条件性通过”（2026-12-02，计划 v3.7 → v3.8）
+
+reviewer 交付 `协作/评审/survey-2026-12-02-项目.md`（R0，参考）与 `协作/评审/review-2026-12-02-gate1-and-phase0.md`（R1，正式，211 行）。判定 **部分正当**，5 项必改未清不开 Gate 2。
+
+### 20.1 我的独立核对（不只看它的报告）
+
+- **B1 成立**：`scripts/run_suite.py` 全文件确无 `np.random.seed`/`RandomState`；`random_search.py:25`、`greedy_prob.py:72,81`、`info_gain.py:65,73,82`、`bayes_myopic.py:93,106,112,117,123`、`online_lawnmower.py:136,149,159,170` 全走全局 `np.random`。
+- **B4 成立**：`algorithms/online_lawnmower.py:72` `cov = self.env.info_map.coverage > 0`——直接读环境全局覆盖图。
+- **B5 成立**：`algorithms/info_gain.py:85` 读全局 `info.probability`，`:109` 用 `self.env.detection.pd(d)` 预演；确定性档下真实检测是 FOV 内即发现。
+- **B2/B3 成立**：plan §6/§9 无“绝对效率披露”与“1b 双口径”义务；verdict detail 里只有比值字段。
+- A6 的独立重建（M1 178 free / L_plan=72 / astar_len=17）与我此前记录一致。
+
+### 20.2 对 reviewer 两条论点的采纳与修正
+
+- 采纳：v3.6 不是“数据变好”而是“换尺子”——三代覆盖轮 oracle/greedy 轨迹逐位相同（500/500 零差异），旧尺子在 v3.6 数据上重算仍 FAIL（v3.4 尺 4/5、v3.5 尺 5/5）。
+- 采纳：2b 的 `min(三者)` 恒为 greedy，参照从未成为分母；证据力弱于我原先的表述，**论文不得把 2b 写成“覆盖基线接近最优”**（v3.7 已限定的表述再收紧一层：只写“三控制器相对一致性 ≤15%”）。
+- 修正它的一处措辞：它说“v3.6 的提前量只有 8 分钟”——成文 20:54、数据 21:02；这不是违规（判据先于数据），但说明我改判据过快，接受“Gate 2 判据冻结 ≥24h”的机制约束。
+- 修正我自己的定性：**Gate 1 不是无条件 PASS**，改为“**条件性通过**”——在 B1 修复并重跑之前，1b 的 0.608 贴线结论不可复现，不能作为“基线有效”的最终证据。
+
+### 20.3 五项必改的处置（全部接受，指定修法）
+
+- **B1 全局 RNG 播种**：采用“每回合 `RandomState(episode_seed)` + 进程内全局种子兜底”组合；判过 = 同协议连跑两轮 1b 胜率逐位一致（不是“差不多”），且 grep 出的全部 `np.random` 使用点走 per-episode RNG。**修完必须重跑 Gate 1**（搜索 3500 + 覆盖 1500），旧 tag 保留不覆盖。
+- **B2 绝对效率披露**：写入 plan §9（写作义务）与 WBS W 阶段：论文附录必须有“协议验证”一节 = 判据演进表 + 绝对效率表（v3.4/v3.5/v3.3 三把尺子全部比值），并声明 2b 不度量效率。不做新 gate。
+- **B3 1b 双口径**：plan §6 规定 Gate 1 报告必须并排给出“字面口径（并列算未胜）”与“剔并列口径（McNemar）”，表述统一为“在至少一方完成搜索的回合中更快”；贴线方法（greedy_prob 0.608）单独标注口径敏感性。
+- **B4 online_lawnmower**：采用**降级标注**（不重写代码）：改名语义为“全局覆盖记忆基线（global-coverage-memory）”，plan §4 与论文删除“公平/同等信息”表述，limitations 写明它拥有全局覆盖记忆而 RL 观测是 Markov 局部的；它不再作为“同等信息经典对手”出现在任何结论句中。
+- **B5 info_gain**：采用**修实现**：确定性档预演改为 FOV 内 `Pd≡1`（等价于“未扫 FOV 格数”的信息增益），sampled 档保持 pd 曲线；全局信念读取在 plan §4 标注为特权（与 greedy_prob 同级）。
+
+### 20.4 采纳的建议与机制变更（来自 §4 与 §6）
+
+- S1–S8 全部进 experimenter 第五轮（S6 的 `docs/04-maps/` 生成物也在其写权限内）。
+- **新规则（规则 §6.1）**：主口径 PASS 但任何 sensitivity 口径 FAIL 时，自动触发 reviewer 复核，不允许无声跨过。
+- **新规则（规则 §7.1）**：Gate 2 判据冻结 ≥24 h；变更必须开新 decisions 条目并重跑全套 pilot。
+- **问题清单补 E 类**：E9 全局 RNG 未播种、E10 口径敏感性无协议、E11 verdict 无 provenance——44 条 → 47 条。
+- 遗留待办（不阻塞）：tests 目前只在 feature 分支，main 无法跑单测；建议 Phase 0 收口时把 `feat/gate1-protocol` 合入 main（需用户批）。
+
+### 20.5 时间与顺序
+
+1. experimenter 第五轮：B1/B5 代码 + S1–S8 + verdict provenance（约 0.5 天）。
+2. 重跑 Gate 1（搜索 + 覆盖，约 1 h），`check_gate1` v37（双口径 + 2b bootstrap CI）。
+3. R1b 复核（同一 reviewer 会话，≤0.5 天）：只核 5 项必改是否清 + 重跑数字。
+4. R1b 清完 → 报用户批 Gate 2（48 run）。

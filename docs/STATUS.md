@@ -14,13 +14,15 @@
 | 侦察与旧结论复核 | ✅ 完成 | `docs/01-review/2026-11-27-audit.md` |
 | 问题清单（44 条） | ✅ 完成 | `docs/01-review/2026-11-28-issues-checklist.md` |
 | 计划 | ✅ v3.7（Gate 1 关闭版） | `docs/02-plan/plan-2026-11-28.md` |
-| 决策记录 | ✅ 至 §19 | `docs/03-decisions/2026-11-28-decisions.md` |
+| 决策记录 | ✅ 至 §20 | `docs/03-decisions/2026-11-28-decisions.md` |
 | 文档重组 + 根入口 | ✅ 完成 | `README.md`、`CLAUDE.md`、`docs/README.md` |
 | 协作四角色 | ✅ 骨架完成 | `协作/` |
 | Phase 0（协议实现） | ✅ 完成（`feat/gate1-protocol`） | `docs/04-maps/`、`results/gate1_20261130_r2/` |
-| **Gate 1（评估协议）** | ✅ **通过（v3.6）** | `results/gate1_100b_20261201/`（搜索）、`results/gate1_cov_20261202/`（覆盖）、decisions §19 |
-| R1 阶段审查 | ⬜ 待开（下一步） | 目标 `协作/评审/review-*-gate1-and-phase0.md` |
-| Gate 2（48 run 训练） | ⬜ 未排期（R1 后报批） | — |
+| Gate 1（评估协议） | ⚠️ **条件性通过（v3.6）**，R1 后降级 | `results/gate1_100b_20261201/`、`results/gate1_cov_20261202/`、decisions §19/§20 |
+| R0 全局巡检 + R1 阶段审查 | ✅ 完成（判定“部分正当”，5 必改） | `协作/评审/survey-2026-12-02-项目.md`、`review-2026-12-02-gate1-and-phase0.md` |
+| 修必改 + Gate 1 重跑 | ⬜ **进行中（下一步）** | T-G1-16…19 |
+| R1b 复核 | ⬜ 待重跑完成 | — |
+| Gate 2（48 run 训练） | ⬜ 未排期（R1b 清完 + 用户批） | — |
 | Gate 3 / 论文 | ⬜ 未开始 | — |
 
 ## 已拍板（不要重开）
@@ -38,23 +40,20 @@
 - 旧数字（DQN 95% / SAC 94%）**已撤回**，不得再当证据。
 - **2b 是相对一致性判据**（三控制器 `path@95%` 相差 ≤15%），不是“覆盖基线接近最优”的证明；论文里只能按此口径表述。
 
-## 下一步：R0 全局巡检 → R1 阶段审查（合计 ≤2 天）
+## 下一步：R1 必改清理 + Gate 1 重跑（T-G1-16…19，约 1 天）
 
-> 提示词：`协作/入职与首个任务.md` §12（P0 入职通读 / P1 全局巡检 / P2 R1）；节点定义：`协作/协作规则.md` §7.1。
-> 顺序不可颠倒：R0 先给 `reviewer` 一张独立的“项目 X 光”，R1 才给 owner 的审计清单——否则它只是在 owner 的框架里找答案。
+R1 已完成（判定“部分正当”，5 必改），详见 `协作/评审/review-2026-12-02-gate1-and-phase0.md` 与 decisions §20。
 
-**R0（新 reviewer 入场，≤1 天，效力=参考）**
-- P0 入职：只回 8 行，不写文件。
-- P1 全局巡检：产出 `协作/评审/survey-<日期>-项目.md`（项目声称 vs 证据、三处最脆、自拟 6 条审计清单、与 44 条清单的分歧、机制反馈）。
-- R0 不作门；但 R1 要给它的清单若与 R0 自拟清单冲突，以它自己的判断为准并写明分歧。
+**experimenter 第五轮（提示词：`协作/入职与首个任务.md` §13）**
+1. **B1（致命）**：`run_suite.py` 不播全局 RNG → 6 个基线的脱困随机全走 `np.random`，同协议两轮 greedy_prob 剔并列胜率 0.576→0.608（漂 3.2pp，贴 0.60 线）。改成 per-episode `RandomState` + 全局兜底，grep 审计全部使用点。
+2. **B5**：`info_gain` 确定性档用 sampled 档 Pd 曲线预演 → 改 FOV 内 `Pd≡1`。
+3. **B4**：`online_lawnmower` 读全局覆盖图却被称为“公平/同等信息” → 降级标注 `global-coverage-memory`，plan §4 与论文禁止“同等信息”表述。
+4. **S1–S8**：make_tables 常量、test_belief、tag 占位符、verdict provenance、2b CI、1b 功效、export_maps、bayes_myopic 越界改写。
+5. **重跑 Gate 1**（3500 搜索 + 1500 覆盖，新 tag），`check_gate1` v37 双口径同报 + 2b CI。
 
-**R1（≤1 天，效力=正式）**
-1. **判据变更审计**（先做）：v3.4 的 `L_plan` → v3.5 的 `L_ach` → v3.6 的相对一致性，是否是“调到能过”。可核材料：`results/gate1_100_20261130/`、`results/gate1_100b_20261201/`、`results/gate1_cov_20261202/` 的 `gate1_verdict.json` 与 `coverage_episodes.csv`、decisions §17–§19。
-2. **Phase 0 代码与数值审计**：`协作/入职与首个任务.md` §8.2 的 A1–A8（检测层、信念、CRN、KM 删失、基线公平性、地图工厂、判据实现、CSV 独立复算）。
+**之后**：R1b 复核（同一 reviewer 会话，≤0.5 天）→ 报用户批 Gate 2（48 run）。
 
-产出：`协作/评审/review-<日期>-gate1-and-phase0.md`，效力=正式；必改/建议/可忽略三档。
-
-验收：必改项逐条有处置（修 或 记入 decisions 并说明理由）；必改项未清明前**不开 Gate 2**。
+验收：两轮同协议 1b 胜率逐位一致；1a/1b/2a/2b 四项数字出双口径表；必改项逐条有处置。**必改未清不开 Gate 2。**
 
 ## 已定（2026-11-28，第六轮）
 

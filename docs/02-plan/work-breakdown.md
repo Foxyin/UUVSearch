@@ -51,8 +51,13 @@
 | **T-G1-13** | 覆盖模式记录 `path@90/95/99/100` 与 `detour_vs_diameter`（`episodes.csv` 增列；每图 meta 记图直径） | 新列 | **已完成**（`e24cf62`） |
 | **T-G1-14** | `check_gate1.py` v36：2b 改 `max(p95_o,p95_g) ≤ 1.15 × min(三者)`；`L_ach` 降级为描述；报 detour 诊断 | `gate1_verdict.json` | **已完成**（`49d0283`） |
 | **T-G1-15** | 跑覆盖口径（1500 回合，新 tag）并出 v36 判定 | `results/gate1_cov_20261202/` | **已完成（PASS 5/5）**（`021ce57`） |
-| **T-R1-01** | R1 判据变更审计（v3.4→v3.6 是否放水） | `协作/评审/review-*-gate1-and-phase0.md` §1 | reviewer，≤1 天 |
-| **T-R1-02** | R1 Phase 0 代码/数值审计（A1–A8） | 同上 §2 | reviewer，≤1 天 |
+| **T-R1-01** | R1 判据变更审计（v3.4→v3.6 是否放水） | `协作/评审/review-*-gate1-and-phase0.md` §1 | **已完成**（判定“部分正当”） |
+| **T-R1-02** | R1 Phase 0 代码/数值审计（A1–A8） | 同上 §2 | **已完成**（A1–A4/A6/A7 过，A5/A8 出 5 项必改） |
+| **T-G1-16** | B1：所有算法脱困随机改 per-episode `RandomState(episode_seed)`，`run_suite` 兜底 `np.random.seed`；给出 grep 审计结果 | `results/<tag>/seed_audit.txt` | 两轮同协议 1b 胜率逐位一致；无残留全局 np.random |
+| **T-G1-17** | B5：`info_gain` 确定性档用 FOV 内 `Pd≡1` 预演；B4：`online_lawnmower` docstring/注册描述改 `global-coverage-memory`；S7：`bayes_myopic` 不再改写 env 概率（改内部冷却计数） | 代码 diff | 单测加一条“确定性档 info_gain 预演 Pd=1” |
+| **T-G1-18** | S1–S6、S8：`make_tables` 常量/docstring 更新、`tests/test_belief.py`（H4 断言）、suite tag 占位符、verdict 加 `commit/config_hash/criteria_version`、2b bootstrap CI + 1b 功效分析、`export_maps.py` 落 `docs/04-maps/` | verdict/表格/图 | `gate1_verdict.json` 含 provenance；`docs/04-maps/` 有五图 |
+| **T-G1-19** | 重跑 Gate 1（搜索 3500 + 覆盖 1500，新 tag），`check_gate1` v37（双口径同报 + 2b CI + 贴线标注） | `results/gate1_r1fix_*/` | 1a/1b/2a/2b 四项数字 + 双口径表 |
+| **T-R1b-01** | R1b 复核：5 项必改是否清 + 重跑数字是否仍过 | `协作/评审/review-*-r1b.md` | reviewer 同会话，≤0.5 天 |
 
 ## 3. G2 主矩阵（`experimenter` 跑，1 天机时 + 1 天分析）
 

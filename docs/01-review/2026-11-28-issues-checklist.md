@@ -65,7 +65,10 @@
 | E5 | SquareMap 用局部 `RandomState(42)`，不污染全局种子 | 审计 | — | 保留 | plan §3 |
 | E6 | 能量预算若用绝对步数，则 20×20 图上等于没给预算，跨图不可比 | 2026-11-28 逻辑复核（新增） | 高 | 纳入：预算按 free_cells 倍数 | plan §2.3 |
 | E7 | “只对成功回合计 TTF”有长度偏差（难回合被删失剔除） | 2026-11-28 逻辑复核（新增） | 高 | 纳入：KM + log-rank 为主 | plan §5 |
-| E8 | 缺“无全图”的强覆盖基线，lawnmower 是 oracle，不是公平对手 | 2026-11-28 逻辑复核（新增） | 高 | 纳入：新增 online_lawnmower | plan §4 |
+| E8 | 缺“无全图”的强覆盖基线，lawnmower 是 oracle，不是公平对手 | 2026-11-28 逻辑复核（新增） | 高 | 纳入：新增 online_lawnmower（R1 后更正为 `global-coverage-memory`，它读全局覆盖图，并非同信息） | plan §4 |
+| E9 | `run_suite.py` 不播全局 RNG，6 个基线的脱困随机全走 `np.random`，同协议两轮胜率漂 3pp | R1（2026-12-02） | 致命 | 纳入：B1，修完重跑 Gate 1 | plan §9、decisions §20 |
+| E10 | 主口径 PASS 但 sensitivity 口径 FAIL 时可无声跨过（1b 字面 4/6 vs 剔并列 6/6） | R1（2026-12-02） | 高 | 纳入：B3 双口径强制 + 规则 §6.1 自动复核 | plan §6/§9.1、规则 §6.1 |
+| E11 | verdict.json 无 commit/config/判据版本，审计要靠 git log 拼时间线 | R1（2026-12-02） | 中 | 纳入：S4 provenance 字段 | plan §6、WBS T-G1-18 |
 
 ## F. 定位与边界（不做的事）
 
