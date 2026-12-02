@@ -9,7 +9,7 @@
 - [ ] `gate1_verdict_v38.json` 由 experimenter 提交，owner 独立复算一致。
 - [ ] R1c 轻审（可合并进 R2）：只审 2b 判据实现与改强后的 `coverage_greedy` 是否引入新特权信息。
 - [x] **用户批准 80 run**（m02653，5 训练 seed；本条已清）。
-- [x] **预注册冻结**（2026-12-03 01:20；最早开训 2026-12-04 01:20）。
+- [x] **预注册冻结**（2026-12-03 01:08；最早开训 2026-12-04 01:08）。
 - [ ] `docs/02-plan/gate2-analysis-plan.md` 去掉 DRAFT、加冻结日期戳与 commit。
 - [ ] `feat/gate1-protocol` 合回 `main`（owner 执行，需用户同意）。
 

@@ -22,7 +22,7 @@
 
 ## Gate 2（训练矩阵）
 
-**已冻结：2026-12-03 01:20（HKT）**，见 `docs/02-plan/gate2-analysis-plan.md`。矩阵 **80 run**（C0/C0c/C1/C2/C3/C3c 各 10 + C4 20；5 训练 seed），每 run 200k 步，主指标 CRN 配对 ΔTTF + 符号检验/Wilcoxon，6 对 + Holm，|Δ|≥20% 与每图 MDE 取更严者，评估 300 seeds/图（1000–1299）。**最早开训 2026-12-04 01:20**；冻结后改动 = 重跑 Gate 1 + 新 decisions。
+**已冻结：2026-12-03 01:08（HKT，commit 6e79c07）**，见 `docs/02-plan/gate2-analysis-plan.md`。矩阵 **80 run**（C0/C0c/C1/C2/C3/C3c 各 10 + C4 20；5 训练 seed），每 run 200k 步，主指标 CRN 配对 ΔTTF + 符号检验/Wilcoxon，6 对 + Holm，|Δ|≥20% 与每图 MDE 取更严者，评估 300 seeds/图（1000–1299）。**最早开训 2026-12-04 01:08**；冻结后改动 = 重跑 Gate 1 + 新 decisions。
 
 ## 记录格式（复制用）
 

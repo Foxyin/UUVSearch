@@ -23,7 +23,7 @@
 | 第 6 轮（改强 greedy） | ⛔ 停报（前提错） | `results/gate1_cov2_greedy100/` |
 | 第 6b 轮（revert + v38 重算） | ✅ **PASS 5/5×4** | `results/gate1_r1fix_20261203/gate1_verdict_v38.json` |
 | R1c（构念效度审查） | ✅ 构念有效、披露不足（3 必改已修） | `协作/评审/review-2026-12-03-criterion-validity.md` |
-| Gate 2（80 run 训练） | 🟡 已批准，冻结点 12-03 01:20 | 预注册 `docs/02-plan/gate2-analysis-plan.md`（FROZEN） |
+| Gate 2（80 run 训练） | 🟡 已批准，冻结点 12-03 01:08 | 预注册 `docs/02-plan/gate2-analysis-plan.md`（FROZEN） |
 | Gate 3 / 写作 | ⬜ | — |
 
 ## Gate 1 v3.12 判据（最终口径）
@@ -45,7 +45,7 @@
 | 前置准备 T-G1-31/32 | 已派给 experimenter（约 1 h） |
 | 预注册 | ✅ FROZEN 2026-12-03 01:20（gate2-analysis-plan.md） |
 | 训练批准 | ✅ 用户 m02653（5 seed、80 run、约 5.7 h） |
-| 最早开训 | **2026-12-04 01:20**（冻结 ≥24 h，规则 §6.2） |
+| 最早开训 | **2026-12-04 01:08**（冻结 ≥24 h，规则 §6.2） |
 | 开训前检查 | gate2-launch-checklist.md 全勾 |
 
 开训提示词待写（§19）：入队前自查清单 + 80 run 分批（每批 10 run，8 进程）+ 中途汇报点（每 20 run）。
@@ -78,4 +78,4 @@
 
 1. 读本页 + `docs/02-plan/plan-2026-11-28.md`（v3.12）+ `docs/03-decisions/` §20–§24。
 2. `git log --oneline -5` 看 `main`；`feat/gate1-protocol` 看代码进度。
-3. 下一步：确认前置准备 → 检查 gate2-launch-checklist.md → 2026-12-04 01:20 后开训（§19）。
+3. 下一步：确认前置准备 → 检查 gate2-launch-checklist.md → 2026-12-04 01:08 后开训（§19）。
