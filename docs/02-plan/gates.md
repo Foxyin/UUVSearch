@@ -29,3 +29,15 @@
 ```
 | vX.Y | YYYY-MM-DD HH:MM | <判据逐条> | results/<tag> | 1a ?/1b ?/2a ?/2b ? | <备注> |
 ```
+
+## 溯源字段定义（2026-12-03，对所有 verdict / summary 生效）
+
+| 字段 | 含义 | 唯一来源 | 禁止 |
+|---|---|---|---|
+| criteria_commit | 生成该 verdict 时的 HEAD（工作区脏则加 -dirty） | check_gate1._provenance() 自动取 | 手填 |
+| data_commit | **跑数时**的 HEAD（数据与代码的对应关系） | 
+esults/<tag>/meta.json 的 git_commit（兼容 commit） | 用“收口 commit”冒充；事后补写 |
+| data_commit_source | 上面那个值取自 meta 的哪个键 | 自动 | — |
+| git_dirty | 生成时工作区是否有未提交改动 | 自动 | — |
+
+规则：**文档里不硬编码 commit hash**，只写“见 meta.json:git_commit”或指向本表；硬编码必然过期（2026-12-03 的 check_gate1.py docstring 就出现过 data_commit = c5ca613 的过期值，实测为 bbc60c）。
