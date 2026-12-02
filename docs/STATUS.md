@@ -18,10 +18,10 @@
 | 文档重组 + 根入口 | ✅ 完成 | `README.md`、`CLAUDE.md`、`docs/README.md` |
 | 协作四角色 | ✅ 骨架完成 | `协作/` |
 | Phase 0（协议实现） | ✅ 完成（`feat/gate1-protocol`） | `docs/04-maps/`、`results/gate1_20261130_r2/` |
-| Gate 1（评估协议） | ⚠️ **条件性通过（v3.6）**，R1 后降级 | `results/gate1_100b_20261201/`、`results/gate1_cov_20261202/`、decisions §19/§20 |
+| Gate 1（评估协议） | ❌ **未通过（v3.8 重跑）** | `results/gate1_100b_20261201/`、`results/gate1_cov_20261202/`、decisions §19/§20 |
 | R0 全局巡检 + R1 阶段审查 | ✅ 完成（判定“部分正当”，5 必改） | `协作/评审/survey-2026-12-02-项目.md`、`review-2026-12-02-gate1-and-phase0.md` |
-| 修必改 + Gate 1 重跑 | ⬜ **进行中（下一步）** | T-G1-16…19 |
-| R1b 复核 | ⬜ 待重跑完成 | — |
+| 修必改 + Gate 1 重跑 | ✅ 完成，**判定 FAIL** | `results/gate1_r1fix_20261203/` |
+| R1b 复核（含 F1–F3 裁决） | ⬜ **下一步** | — |
 | Gate 2（48 run 训练） | ⬜ 未排期（R1b 清完 + 用户批） | — |
 | Gate 3 / 论文 | ⬜ 未开始 | — |
 
@@ -40,20 +40,25 @@
 - 旧数字（DQN 95% / SAC 94%）**已撤回**，不得再当证据。
 - **2b 是相对一致性判据**（三控制器 `path@95%` 相差 ≤15%），不是“覆盖基线接近最优”的证明；论文里只能按此口径表述。
 
-## 下一步：R1 必改清理 + Gate 1 重跑（T-G1-16…19，约 1 天）
+## 下一步：R1b 复核（同一 reviewer 会话，≤1 天）
 
-R1 已完成（判定“部分正当”，5 必改），详见 `协作/评审/review-2026-12-02-gate1-and-phase0.md` 与 decisions §20。
+提示词：`协作/入职与首个任务.md` §14。对象：5 项必改 + v3.8 重跑 + 三条发现 F1–F3。
 
-**experimenter 第五轮（提示词：`协作/入职与首个任务.md` §13）**
-1. **B1（致命）**：`run_suite.py` 不播全局 RNG → 6 个基线的脱困随机全走 `np.random`，同协议两轮 greedy_prob 剔并列胜率 0.576→0.608（漂 3.2pp，贴 0.60 线）。改成 per-episode `RandomState` + 全局兜底，grep 审计全部使用点。
-2. **B5**：`info_gain` 确定性档用 sampled 档 Pd 曲线预演 → 改 FOV 内 `Pd≡1`。
-3. **B4**：`online_lawnmower` 读全局覆盖图却被称为“公平/同等信息” → 降级标注 `global-coverage-memory`，plan §4 与论文禁止“同等信息”表述。
-4. **S1–S8**：make_tables 常量、test_belief、tag 占位符、verdict provenance、2b CI、1b 功效、export_maps、bayes_myopic 越界改写。
-5. **重跑 Gate 1**（3500 搜索 + 1500 覆盖，新 tag），`check_gate1` v37 双口径同报 + 2b CI。
+**当前数字（`results/gate1_r1fix_20261203/`，v37）**
 
-**之后**：R1b 复核（同一 reviewer 会话，≤0.5 天）→ 报用户批 Gate 2（48 run）。
+| 判据 | 结果 | 说明 |
+|---|---|---|
+| 1a 分半复现 | **FAIL** τ=0.60 | KM 中位分半；比值口径 info_gain 1.247 贴线 |
+| 1b 区分力 | 主 5/6（greedy_prob 0.563）；字面 4/6 → **FAIL** | B1 修复后 random 变强，优势收窄 |
+| 2a 满覆盖 | PASS 500/500 ×2 | — |
+| 2b 相对一致 | 点估计 5/5 PASS | M1 1.142 贴线；M1/M5 CI 上界 >1.15 |
 
-验收：两轮同协议 1b 胜率逐位一致；1a/1b/2a/2b 四项数字出双口径表；必改项逐条有处置。**必改未清不开 Gate 2。**
+**R1b 要裁决的三条（decisions §21.3）**
+- F1：1a 换 RMST 后 τ=0.867——“KM 中位不稳定”是否成立？改统计量算不算事后换尺子？
+- F2：2b `max(o,g)/min(o,g,ref)` 不对称，对称化后 M5=1.324 应 FAIL——2b 的 PASS 是否撤销？
+- F3：1b 是否该作为协议 Gate（现判据要求“所有基线都强于 random”，类别错误？）。
+
+**Gate 2 仍不开。** R1b 的“最小诚实修法”落地并重跑后，才报用户批训练。
 
 ## 已定（2026-11-28，第六轮）
 
