@@ -215,3 +215,38 @@ experimenter T-G1-08…11 交付 `results/gate1_100b_20261201/`（3500 搜索 + 
 
 - 计划 v3.6：§6 Gate 1 判据 2 重写；变更日志加 v3.6 行；WBS 加 T-G1-12…14；STATUS/README/CLAUDE 同步。
 - Gate 2 继续暂缓，直到 2b 有结论（通过、或按 18.2 末段处置并由用户拍板）。
+
+## 19. Gate 1 v3.6 判定 PASS 与收口（2026-12-02，计划 v3.6 → v3.7）
+
+experimenter T-G1-12…15 交付：独立参照 `coverage_ref`、`path@90/95/99/100` 与 `detour_ratio`、`check_gate1.py` v36、覆盖口径 1500 回合（`results/gate1_cov_20261202/`）、tests 9/9、commits `1f596f7`/`e24cf62`/`49d0283`/`021ce57`/`6b519db`。
+
+### 19.1 判定：PASS
+
+- 1a：τ=0.8667（≥0.7），两半中位比 0.822–1.133（界 [0.8,1.25]）→ PASS（沿用 `gate1_100b_20261201` 搜索数据，未重跑）。
+- 1b：6/6（0.835 / 0.846 / 0.807 / 0.608 / 0.616 / 0.826），Holm 后全部 <0.05 → PASS。
+- 2a：`coverage_oracle` 500/500、`coverage_greedy` 500/500 满覆盖 → PASS。
+- 2b：M1 76.5/67/77 → 1.142；M2 77/73.5/82 → 1.048；M3 72/66/72 → 1.091；M4 147/132.5/148.5 → 1.109；M5 111/103.5/137 → 1.072；5/5 ≤1.15 → PASS。
+- owner 独立复核：从 `coverage_episodes.csv` 重算 M1–M5 三个方法的 `path_at_95` 中位数，与 verdict 逐项一致；`git log` 与 4 个 commit 对得上；`tests/run_tests.py` 9/9。
+
+### 19.2 2b 的正确表述（写论文时照抄，不许升级）
+
+2b 只证明：**三个覆盖控制器（oracle / greedy / 独立参照）在同一张图上互相相差 ≤15%**，即没有谁是稻草人。它**不**证明覆盖基线接近理论最优；绝对效率仍显著低于任何解析下界（实测 0.9–2.3 格/步 vs 假设 7）。论文 limitations 必须写明：覆盖执行效率只做了相对一致性校准，没有绝对基准。
+
+### 19.3 `detour_ratio` 的口径（experimenter 问）
+
+- 分母用**图直径**（双 BFS 最远点对 + A* 复核），改名语义为 `detour_vs_diameter`，写进 CSV 注释与表脚注；**不设阈值、不参与判定**。
+- M5 中位 2.88/1.96/3.08 是“路径/直径”的尺度，不是“绕了 3 倍”；M5 的 0.91 格/步已查明是最后 5% 回补拖低均值，不是 clearance 绕行（本轮 clearance=0）。v3.5 的怀疑撤回。
+- 保留该列只为定位“哪张图对规划最不友好”，供 Gate 2 讨论用。
+
+### 19.4 事故记录：文档 commit 落到 feature 分支
+
+- 事实：`08433ec`（规则 §7.1 + STATUS 停止规则）提交时，共享工作区已被 experimenter 切到 `feat/gate1-protocol`，该 commit 因此落在 feature 分支，并连带提交了它当时未完成的 `algorithms/coverage_reference.py`(97 行)、`algorithms/__init__.py`、`envs/continuous_env.py`。
+- 影响：远端 `main` 未受污染；feature 分支历史多了一个文档+代码混合 commit（后续 `1f596f7` 才完成该文件）。不重写 feature 历史（会牵动 experimenter 已 push 的 4 个 commit 且可能丢文件基线）。
+- 处置：文档改动在 `main` 重新提交一次（内容相同，日后合并无冲突）；事故写入本页与 STATUS；操作纪律新增“提交前先确认当前分支”。
+- 责任：owner 操作问题，不是 experimenter 的问题。
+
+### 19.5 连带
+
+- 计划 v3.7：Gate 1 关闭、写判定与数字；§12 加 v3.7 行。
+- WBS：T-G1-12…15 标记完成。
+- 阶段审查：按规则 §7.1 开 **R1**（判据变更审计 + Phase 0 代码/数值审计），R1 必改项清完才开 Gate 2；Gate 2 训练需用户批。

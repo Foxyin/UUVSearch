@@ -47,9 +47,12 @@
 | **T-G1-09** | 地图工厂算 `L_ach` 写 `meta.json` | meta 字段 | 5 图都有。**已完成；v3.6 起只报不判** |
 | **T-G1-10** | `check_gate1.py` v35：1b 剔除并列 + 字面口径作 sensitivity；2b 用 `L_ach`、两覆盖方法取 min | `gate1_verdict.json` | **已完成**（2b FAIL） |
 | **T-G1-11** | 重跑 Gate 1 v3.5（3500 回合，新 tag） | `results/gate1_100b_*/` | **已完成**：1a PASS、1b 6/6 PASS、2a PASS、2b FAIL |
-| **T-G1-12** | 新增 `algorithms/coverage_reference.py`（脚本化 lane 跟随、盲执行、不参与排名）+ 单测 | 独立参照 | 不读覆盖反馈；不读 target；README 注明“参照，非竞争者” |
-| **T-G1-13** | 覆盖模式记录 `path@90/95/99/100` 与 `detour_ratio`（`episodes.csv` 增列；每图 `meta.json` 记 A* 最短路径） | 新列 | 3 个覆盖方法都产出；旧 tag 不重写 |
-| **T-G1-14** | `check_gate1.py` v36：2b 改 `max(p95_o,p95_g) ≤ 1.15 × min(三者)`；`L_ach` 降级为描述；报 `detour_ratio` 诊断 | `gate1_verdict.json` | 每图三值 + 比值 + PASS/FAIL；5/5 |
+| **T-G1-12** | 新增 `algorithms/coverage_reference.py`（脚本化 lane 跟随、盲执行、不参与排名）+ 单测 | 独立参照 | **已完成**（`1f596f7`） |
+| **T-G1-13** | 覆盖模式记录 `path@90/95/99/100` 与 `detour_vs_diameter`（`episodes.csv` 增列；每图 meta 记图直径） | 新列 | **已完成**（`e24cf62`） |
+| **T-G1-14** | `check_gate1.py` v36：2b 改 `max(p95_o,p95_g) ≤ 1.15 × min(三者)`；`L_ach` 降级为描述；报 detour 诊断 | `gate1_verdict.json` | **已完成**（`49d0283`） |
+| **T-G1-15** | 跑覆盖口径（1500 回合，新 tag）并出 v36 判定 | `results/gate1_cov_20261202/` | **已完成（PASS 5/5）**（`021ce57`） |
+| **T-R1-01** | R1 判据变更审计（v3.4→v3.6 是否放水） | `协作/评审/review-*-gate1-and-phase0.md` §1 | reviewer，≤1 天 |
+| **T-R1-02** | R1 Phase 0 代码/数值审计（A1–A8） | 同上 §2 | reviewer，≤1 天 |
 
 ## 3. G2 主矩阵（`experimenter` 跑，1 天机时 + 1 天分析）
 

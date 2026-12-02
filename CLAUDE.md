@@ -95,10 +95,11 @@ Phase 0 之后统一入口：`& $py scripts\run_suite.py --suite gate1 --config 
 
 ## 下一步（截至 2026-12-02）
 
-计划已到 **v3.6**（Gate 1 三次校准）；§11 五个设计点已拍板。**Phase 0 已交付**（`feat/gate1-protocol`）；**Gate 1 v3.5 已判**：1a PASS（τ=0.8667）、1b **6/6** PASS（McNemar 剔除并列）、2a PASS、**2b FAIL**（1.87–3.13×`L_ach`）。裁决见 decisions §18：2b 的分母不可测——解析式假设 7 格/步，实测 0.9–2.3 格/步，两轮 FAIL 都出自分母而非控制器。下一步 = 加独立参照 `coverage_reference`、改 `path@95%` 相对一致性判据、重判覆盖口径。
+计划已到 **v3.7**（Gate 1 关闭版）。**Phase 0 已交付**（`feat/gate1-protocol`）；**Gate 1 已通过（v3.6）**：1a τ=0.8667、1b 6/6、2a 满覆盖、2b 5/5（最大 1.142）。数据：`results/gate1_100b_20261201/`（搜索）、`results/gate1_cov_20261202/`（覆盖）；裁决 decisions §19。下一步 = **R1 阶段审查**（判据变更审计 + Phase 0 代码/数值），R1 必改项清完才开 Gate 2。
 
-1. Phase 0 ✅：地图工厂 M1–M5 + 检测层（Pd/Pfa）+ odds-Bayes（确定性档精确更新）+ 能量（按 free_cells 归一化）+ `info_gain` / `online_lawnmower` / `coverage_greedy` 基线 + `run_suite.py` / `make_tables.py`。
-2. Gate 1（v3.6）：搜索口径不变（7 方法 × 5 图 × 100 seeds）；2b 改 `max(p95_o, p95_g) ≤ 1.15 × min(p95_o, p95_g, p95_ref)`、5/5 图；`L_ach`/`L_plan`/`L_cov` 只报不判；附 `detour_ratio` 诊断（M5 疑似 clearance 逼出绕行）。
-3. Gate 1 通过后开 `reviewer` 审 Phase 0，再进 Gate 2 训练（48 run：C0/C0c/C1/C2/C3/C3c/C4）。
+1. Phase 0 ✅：地图工厂 M1–M5 + 检测层（Pd/Pfa）+ odds-Bayes（确定性档精确更新）+ 能量（按 free_cells 归一化）+ `info_gain` / `online_lawnmower` / `coverage_greedy` / `coverage_reference` 基线 + `run_suite.py` / `make_tables.py`。
+2. Gate 1 ✅（v3.6）：搜索 7 方法 × 5 图 × 100 seeds；覆盖口径 3 方法 × 5 图 × 100 seeds；2b 只证明三控制器 `path@95%` 相差 ≤15%，**不是**“覆盖基线接近最优”。
+3. R1（现在）：`协作/入职与首个任务.md` §11；产出 `协作/评审/review-*-gate1-and-phase0.md`。
+4. R1 清完后：Gate 2 训练（48 run：C0/C0c/C1/C2/C3/C3c/C4）——**训练前必须用户批准**。
 
-不要跳步：Gate 1 不通过就先修协议，不要直接训练大量模型；2b 仍不过时**只做一轮**控制器改进，再不过写 limitations 并报用户拍板。
+不要跳步：Gate 2 前不做 Gate 3 写作；R1 必改项未清不开训练。
