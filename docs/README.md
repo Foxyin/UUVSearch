@@ -7,7 +7,7 @@
 | `STATUS.md` | **唯一事实源**：当前状态、下一步、未决问题（接任者先读） | 2026-11-28 版 |
 | `00-handoff/` | 外部/前任交接，只读参考，不随项目演进修改 | `UUVSearch-交接-20261127.md`（TAOLUN 交接 v1.0：定位 search-only、P0/P1、3 周 Gate、不要做清单） |
 | `01-review/` | 问题清单与审计记录：发现了什么、证据、处置 | `2026-11-27-audit.md`（首次基准审计：7 算法实测、五项诊断、工具坑）、`2026-11-28-issues-checklist.md`（问题总表 A1–F6，每条都有落点） |
-| `02-plan/` | 活的实验计划（版本号 + 变更日志）与工作分解 | `plan-2026-11-28.md`（v3.11：假设 H1–H4、环境改造、地图集 M1–M5、Gate 1/2/3、48-run 矩阵、KM TTF、free-cell 能量）、`work-breakdown.md`（WBS：P0/G1/G2/G3/W/E 六段，任务 ID、角色、验收、风险），`gates.md`（Gate 判据冻结台账：版本/冻结时间/数据 tag/结果） |
+| `02-plan/` | 活的实验计划（版本号 + 变更日志）与工作分解 | `plan-2026-11-28.md`（v3.12：假设 H1–H4、环境改造、地图集 M1–M5、Gate 1/2/3、48-run 矩阵、KM TTF、free-cell 能量）、`work-breakdown.md`（WBS：P0/G1/G2/G3/W/E 六段，任务 ID、角色、验收、风险），`gates.md`（Gate 判据冻结台账：版本/冻结时间/数据 tag/结果） |
 | `03-decisions/` | 用户拍板的决策（口径、边界、算力、署名等） | `2026-11-28-decisions.md` |
 | `04-maps/` | 地图的 PNG + ASCII 导出（论文附图用） | `/.gitkeep`（Phase 0 生成） |
 
