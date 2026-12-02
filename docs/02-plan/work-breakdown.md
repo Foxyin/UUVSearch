@@ -57,7 +57,11 @@
 | **T-G1-17** | B5：`info_gain` 确定性档用 FOV 内 `Pd≡1` 预演；B4：`online_lawnmower` docstring/注册描述改 `global-coverage-memory`；S7：`bayes_myopic` 不再改写 env 概率（改内部冷却计数） | 代码 diff | 单测加一条“确定性档 info_gain 预演 Pd=1” |
 | **T-G1-18** | S1–S6、S8：`make_tables` 常量/docstring 更新、`tests/test_belief.py`（H4 断言）、suite tag 占位符、verdict 加 `commit/config_hash/criteria_version`、2b bootstrap CI + 1b 功效分析、`export_maps.py` 落 `docs/04-maps/` | verdict/表格/图 | `gate1_verdict.json` 含 provenance；`docs/04-maps/` 有五图 |
 | **T-G1-19** | ✅ 重跑 Gate 1（搜索 3500 + 覆盖 1500，新 tag），`check_gate1` v37（双口径同报 + 2b CI + 贴线标注） | `results/gate1_r1fix_*/` | 1a/1b/2a/2b 四项数字 + 双口径表 |
-| **T-R1b-02** | R1b 裁决 F1–F3（RMST 统计量 / 2b 对称性 / 1b 类别）+ 最小诚实修法清单 | `协作/评审/review-*-r1b.md` | reviewer 同会话，≤1 天 |
+| **T-R1b-02** | ✅  R1b 裁决 F1–F3（RMST 统计量 / 2b 对称性 / 1b 类别）+ 最小诚实修法清单 | `协作/评审/review-*-r1b.md` | reviewer 同会话，≤1 天 |
+| **T-G1-21** | `check_gate1.py` v38：1a 双统计量输出（RMST 主 / KM 次，含每图 τ 与均值）、2b 输出两基线互恰 + 对称 sensitivity + ref 比值披露、1b 改诊断字段（删 `pass_both`） | `results/<tag>/gate1_verdict.json` | owner 逐项复算一致 | T-R1b-02 |
+| **T-G1-22** | 用 v38 重算 `gate1_r1fix_20261203` 的 verdict（不重跑），产 `gate1_verdict_v38.json` + 判定表 | `results/gate1_r1fix_20261203/` | 与 decisions §22 数字一致 | T-G1-21 |
+| **T-G1-23** | `seed_audit.txt` 证据更正：标 commit `b874fe6` 与“仅覆盖口径”，重跑一次 5 随机方法双跑 | `seed_audit.txt` | 双跑 diffs=0 且标 commit | — |
+| **T-G1-24** | 表 3 补 `min/L_ach`；`BOOTSTRAP_SEED=11` 统一 `make_tables` 与 `check_gate1` | `paper/tables/`、两脚本 | 两表 CI 逐位一致 | — |
 | **T-R1b-01** | R1b 复核：5 项必改是否清 + 重跑数字是否仍过 | `协作/评审/review-*-r1b.md` | reviewer 同会话，≤0.5 天 |
 
 ## 3. G2 主矩阵（`experimenter` 跑，1 天机时 + 1 天分析）
