@@ -627,3 +627,10 @@ experimenter 在 Gate 2 收尾前报三个阻挡项，我逐项核实：
 ### 29.5 分析脚本
 
 `scripts/gate2_analyze.py` 归 experimenter 实现：严格按 §1–§4 与 `gate2_prereg.json`，先在 Gate 1 数据上自测（构造已知答案），提交后才允许对 Gate 2 运行；运行前必须 `gate2_prereg.json` 与脚本本身都已 commit。
+### 29.6 数据语义陷阱：覆盖口径的 `ttf` 不是 time-to-find
+
+- 现象：`results/gate1_cov_20261202/coverage_episodes.csv` 里 `ttf == steps`（M1 中位 80），而搜索口径同方法中位是 26。差的不是随机性，是**语义**：覆盖模式下 episode 跑到“全覆盖”才结束，`ttf` 记的是覆盖完成步数。
+- 后果：任何把覆盖口径 `ttf` 当 TTF 的用法都会把基线算慢 3 倍。我已犯过一次——`gate2_prereg.json` 初版的 `comparator_median_ttf_disclosure` 就是从覆盖口径抄的（80/92/74.5/155/110.5），已改为搜索口径（26/36/22/48.5/26），commit `3e28b1c`。
+- 冻结的参照中位（oracle 35/38/37/74/46.5）来自**搜索口径**的 `criterion1a_prime`，未受影响。
+- 新跑的 eval-seed 覆盖数据（`results/gate2_cov_eval_c0/`，search 模式）给出 oracle 35/37/31/71/39，与冻结值偏差 0%/−2.6%/−16.2%/−4.1%/−16.1%：**保留冻结值**（更严），偏差记入 `eval_seed_reference_check`。
+- 纪律：读任何 `ttf` 列前先确认该 tag 是 `mode=search` 还是 `mode=coverage`；覆盖口径只用 `coverage_reached`/`path_at_95`，不用 `ttf`。
