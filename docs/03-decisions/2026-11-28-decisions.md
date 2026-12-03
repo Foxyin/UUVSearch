@@ -595,3 +595,35 @@ I1 JSON 冗余、I2 smoke 25 回合、I3 M2 一条 nanmedian——均不改。
   2. 论文 protocol 段须如实写「预注册冻结后约 17.5 h 开始正式训练（原定 ≥24 h，因排期提前）」，**不得**写「冻结 24 h 后开跑」；
   3. 此后任何 Gate 的「冻结 → 开跑」间隔仍须 ≥24 h，本条为一次性例外，不构成先例。
 - 责任：owner 记录风险并执行用户指令；风险等级：低（分析计划未变）但可见（审稿人可能追问）。
+
+## §29 预注册产物缺口的发现与补全（2026-12-03 22:10）
+
+### 29.1 发现
+
+experimenter 在 Gate 2 收尾前报三个阻挡项，我逐项核实：
+
+1. `scripts/gate2_analyze.py` **不存在**（`git ls-tree -r main` 与 feat 工作区均无）——第 6 轮 brief §19 要求“开跑前先写并用 Gate 1 数据自测”，实际从未执行。
+2. `results/gate2_prereg.json` **不存在**——预注册 §3 写“MDE 由 `check_gate1.py --mde` 生成并写入该文件”，但该文件从未生成。
+3. P1–P3 需要 `coverage_greedy` 在 **eval seeds 1000–1299**、C0 与 C3 两档下的结果；现有覆盖数据是 seeds 0–99（Gate 1 口径），**不能与 Gate 2 做 CRN 配对**。
+
+定性：这是 **owner 的流程失误**——冻结清单只核了“判据写没写进正文”，没核“依赖的产物文件是否真的存在”。
+
+### 29.2 处置
+
+- `docs/02-plan/gate2_prereg.json` 由 owner 于 22:10 物化，内容包括：MDE（取自 `gate1_verdict_v38.json → detail.criterion1a_prime`，5.20/5.06/4.80/9.57/8.61）、参照中位（同 verdict 的 `oracle_median_steps`，35.0/38.0/37.0/74.0/46.5）、阈值（20%×参照 = 7.0/7.6/7.4/14.8/9.3）、有效阈值（max(20%, MDE)，五图均为 20% 侧）、P1–P6 定义、Holm 家族、bootstrap 种子 11、无效 run 规则。
+- **参照中位为什么用 oracle 而不是 coverage_greedy**：20% 的标尺应是“该图可达耗时尺度”，不是“我们自己基线的速度”。用 greedy 中位（80/92/74.5/155/110.5）会把阈值放大到 16–31 步，等于预先放弃申明任何中等效应；且 Gate 1 判据 1a′ 已用 oracle 中位算出同样的 7.0/7.6/7.4/14.8/9.3，两者保持同一把尺。greedy 中位只作披露（`comparator_median_ttf_disclosure`）。
+- 生成时**未读取任何 `results/gate2_20261203/*/summary.json`**；脚本 `gate2_analyze.py` 尚未实现，因此不存在“先看结果再定阈值”的路径。
+
+### 29.3 审计义务（R2 必须单列）
+
+1. `gate2_prereg.json` 的生成时间（22:10）晚于 15 个 Gate 2 run 完成（20:49），早于任何结果查看——需 reviewer 确认时间线可由文件 mtime / git commit 时间佐证。
+2. 阈值参照选 oracle 而非 greedy：是否在开跑后才调整过？答：没有，Gate 1 verdict（12-02 22:5x 生成）里已是这五个数。
+3. 若 R2 认为“物化”本身构成偏离，按 §8 处理（记账 + 重跑 Gate 1），但本条建议按“**非实质补全**”定性：正文规则未改，只补了文件与两处定义。
+
+### 29.4 补跑覆盖基线（P0）
+
+`coverage_greedy`（以及作参照线的 `coverage_oracle` / `coverage_ref`）需在 eval seeds 1000–1299、C0 与 C3 两档下各跑 5 图 × 300 回合：两个 tag、共 9000 回合，2–4 worker 约 10–20 min。归 experimenter，训练继续时并行跑（CPU 有余量）。
+
+### 29.5 分析脚本
+
+`scripts/gate2_analyze.py` 归 experimenter 实现：严格按 §1–§4 与 `gate2_prereg.json`，先在 Gate 1 数据上自测（构造已知答案），提交后才允许对 Gate 2 运行；运行前必须 `gate2_prereg.json` 与脚本本身都已 commit。
