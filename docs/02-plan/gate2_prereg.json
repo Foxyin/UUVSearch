@@ -6,33 +6,41 @@
   "frozen_at": "2026-12-03T01:08:00+08:00",
   "materialized_at": "2026-12-03T22:10:00+08:00",
   "materialization_note": "预注册 §3 要求把 MDE 冻结在 gate2_prereg.json，但 01:08 冻结时只在正文写了数值、没有生成该文件。本文件把正文已有数值实例化，并把正文未写明的两处定义补成可执行形式（参照中位的来源、阈值取 max(20%, MDE)）。不改变任何已写入正文的统计规则；生成时未读取任何 Gate 2 summary.json。见 decisions §29。",
-
-  "train_seeds": [0, 1, 2, 3, 4],
+  "train_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
   "eval_seed_start": 1000,
   "eval_seed_end": 1299,
   "eval_seeds_per_map": 300,
-  "maps": ["M1", "M2", "M3", "M4", "M5"],
+  "maps": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5"
+  ],
   "bootstrap_resamples": 1000,
   "bootstrap_seed": 11,
   "alpha": 0.05,
-
   "effect_rule": {
-    "relative_threshold": 0.20,
+    "relative_threshold": 0.2,
     "relative_of": "reference_median_ttf",
     "reference_definition": "每图 coverage_oracle 在确定性检测、Gate 1 覆盖口径下的 TTF 中位（该图的“可达耗时尺度”）。与 Gate 1 判据 1a′ 用的参照完全一致（同一份 verdict 的 threshold_20pct = 7.0/7.6/7.4/14.8/9.3）。",
     "threshold_rule": "effective = max(0.20 × reference_median_ttf, mde_steps)",
     "below_threshold_verdict": "不可区分（不足 20% 参照中位或不足 MDE，均不写“更快/更慢”）"
   },
-
   "mde_steps": {
-    "M1": 5.20,
+    "M1": 5.2,
     "M2": 5.06,
-    "M3": 4.80,
+    "M3": 4.8,
     "M4": 9.57,
     "M5": 8.61
   },
   "mde_source": "results/gate1_r1fix_20261203/gate1_verdict_v38.json → detail.criterion1a_prime（check_gate1.py v38；80% 功效、α=.05 双侧；配对 SD 32.15/31.29/29.65/59.18/53.24；n=300 seeds/图）",
-
   "reference_median_ttf": {
     "M1": 35.0,
     "M2": 38.0,
@@ -42,14 +50,13 @@
   },
   "reference_source": "同一个 verdict 的 detail.criterion1a_prime[].oracle_median_steps（Gate 1 覆盖口径、确定性检测、100 seeds/图）",
   "comparator_median_ttf_disclosure": {
-    "M1": 80.0,
-    "M2": 92.0,
-    "M3": 74.5,
-    "M4": 155.0,
-    "M5": 110.5
+    "M1": 26.0,
+    "M2": 36.0,
+    "M3": 22.0,
+    "M4": 48.5,
+    "M5": 26.0
   },
-  "comparator_note": "上表是 coverage_greedy 的同口径中位，只作披露：它反映的是“我们自己的覆盖基线有多慢”，不适合当效应量标尺（会把阈值放大到 16–31 步，等于预先放弃申明任何中等效应）。",
-
+  "comparator_note": "上表是 coverage_greedy 在 Gate 1 搜索口径（search 模式、确定性检测、100 seeds/图）的 TTF 中位，只作披露：它反映“我们自己的覆盖基线有多快”，不适合当效应量标尺（会把阈值放大到 4.4–9.7 步量级的 20% 之下的绝对数，反而更松；且基线速度与任务难度无关）。注意：Gate 1 覆盖口径 CSV 里的 ttf 列等于 coverage-completion 步数（episode 跑到全覆盖才结束），不是 time-to-find，禁止拿它当 TTF 用。",
   "threshold_steps": {
     "M1": 7.0,
     "M2": 7.6,
@@ -64,25 +71,103 @@
     "M4": 14.8,
     "M5": 9.3
   },
-
   "comparisons": [
-    {"id": "P1", "a": "DQN(C0)", "b": "coverage_greedy(C0)", "statistic": "CRN paired delta TTF on (map, eval_seed), stratified by train seed", "family": "holm"},
-    {"id": "P2", "a": "SAC(C0)", "b": "coverage_greedy(C0)", "statistic": "CRN paired delta TTF on (map, eval_seed), stratified by train seed", "family": "holm"},
-    {"id": "P3", "a": "DQN(C3)-DQN(C0)", "b": "coverage_greedy(C3)-coverage_greedy(C0)", "statistic": "paired difference of paired differences on (map, eval_seed)", "family": "holm"},
-    {"id": "P4", "a": "DQN(C3)", "b": "DQN(C3c)", "statistic": "CRN paired delta TTF on (map, eval_seed), stratified by train seed", "family": "holm"},
-    {"id": "P5", "a": "DQN/SAC(C4_1.5)", "b": "DQN/SAC(C0)", "statistic": "CRN paired delta TTF on (map, eval_seed), stratified by train seed; reported per algo", "family": "holm"},
-    {"id": "P6", "a": "SAC(C3)", "b": "DQN(C3)", "statistic": "CRN paired delta TTF", "family": "exploratory"}
+    {
+      "id": "P1",
+      "a": "DQN(C0)",
+      "b": "coverage_greedy(C0)",
+      "statistic": "CRN paired delta TTF on (map, eval_seed), stratified by train seed",
+      "family": "holm"
+    },
+    {
+      "id": "P2",
+      "a": "SAC(C0)",
+      "b": "coverage_greedy(C0)",
+      "statistic": "CRN paired delta TTF on (map, eval_seed), stratified by train seed",
+      "family": "holm"
+    },
+    {
+      "id": "P3",
+      "a": "DQN(C3)-DQN(C0)",
+      "b": "coverage_greedy(C3)-coverage_greedy(C0)",
+      "statistic": "paired difference of paired differences on (map, eval_seed)",
+      "family": "holm"
+    },
+    {
+      "id": "P4",
+      "a": "DQN(C3)",
+      "b": "DQN(C3c)",
+      "statistic": "CRN paired delta TTF on (map, eval_seed), stratified by train seed",
+      "family": "holm"
+    },
+    {
+      "id": "P5",
+      "a": "DQN/SAC(C4_1.5)",
+      "b": "DQN/SAC(C0)",
+      "statistic": "CRN paired delta TTF on (map, eval_seed), stratified by train seed; reported per algo",
+      "family": "holm"
+    },
+    {
+      "id": "P6",
+      "a": "SAC(C3)",
+      "b": "DQN(C3)",
+      "statistic": "CRN paired delta TTF",
+      "family": "exploratory"
+    }
   ],
-  "holm_family": ["P1", "P2", "P3", "P4", "P5"],
-  "exploratory": ["P6"],
-
+  "holm_family": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+  ],
+  "exploratory": [
+    "P6"
+  ],
   "primary_checkpoint": "final",
   "secondary_checkpoint": "best",
   "coverage_baselines_for_pairing": {
-    "methods": ["coverage_greedy"],
-    "conditions": ["C0", "C3"],
+    "methods": [
+      "coverage_greedy"
+    ],
+    "conditions": [
+      "C0",
+      "C3"
+    ],
     "eval_seeds": "1000-1299",
     "note": "P1/P2 需要 coverage_greedy(C0)，P3 需要 coverage_greedy(C3)；与 Gate 2 共用 (map, eval_seed) 才算 CRN 配对。coverage_oracle / coverage_ref 只作参照线，不进 P1-P6。"
   },
-  "invalid_run_rule": "仅当 train/success_rate < random 且 loss 出现 NaN 时标 invalid；每条件每算法最多剔除 1 个 seed；超过则整条件 degraded"
+  "invalid_run_rule": "仅当 train/success_rate < random 且 loss 出现 NaN 时标 invalid；每条件每算法最多剔除 1 个 seed；超过则整条件 degraded",
+  "eval_seed_reference_check": {
+    "map": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ],
+    "frozen": [
+      35.0,
+      38.0,
+      37.0,
+      74.0,
+      46.5
+    ],
+    "measured_eval_seeds": [
+      35.0,
+      37.0,
+      31.0,
+      71.0,
+      39.0
+    ],
+    "rel_dev": [
+      0.0,
+      -0.026,
+      -0.162,
+      -0.041,
+      -0.161
+    ],
+    "decision": "保留冻结值（M3/M5 偏差 −16%，冻结值更严；阈值 7.4/9.3 高于重算的 6.2/7.8）"
+  }
 }
