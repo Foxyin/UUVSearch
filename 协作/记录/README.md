@@ -38,6 +38,7 @@
 | 2026-12-05 | writer | §3/§4 五处修订 + §5.1–5.3 初稿 | §36.2 五处已改；§5 数字由 Gate 2/3 CSV 重算（M1 打平、M4/M5 超阈值、M5 14.95× 含 74.1% 删失） | `writer-2026-12-05-method-protocol-results.md` |
 | 2026-12-05 | writer | §5.1 两处小改 + §6/§7 初稿 | §5.1 加 pooled 阈值鲁棒性；§6 E1/E2、§7 F1 各 500–700 词（613/699），各 5 行 claim check | `writer-2026-12-05-exploratory-f1.md` |
 | 2026-12-05 | writer | §7.2 四处修订 + §8/§9 初稿 | §7.2 对齐 F1b/SAC C3 口径与 M5 范围；§8 九小节覆盖十条披露（1498 词）、§9 回收 C0–C3b（297 词）；未新增表 | `writer-2026-12-05-discussion-conclusion.md` |
+| 2026-12-05 | writer | §2 Related Work + §1 Introduction/Abstract 初稿 | §2 四小节各 5 句（880 词，12 个白名单引用）；§1 含 Abstract 215 词、Intro 776 词；04/08 修订数统一为十版（八次改判据） | `writer-2026-12-05-related-intro.md` |
 
 ## 记录缺口（2026-12-03 审计）
 
