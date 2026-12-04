@@ -42,6 +42,7 @@
 | 2026-12-05 | writer | 五处修正 + 附录 A/B + 标题元数据 | 修订数统一为九版（八次改判据）；恢复 stone2016/christodoulou2019 并留两个 CIT-TODO；附录 A 平台表全标 estimate、附录 B T.A2 九行含 ⚠、frontmatter 3 标题/6 关键词 | `writer-2026-12-05-appendix.md` |
 | 2026-12-05 | writer | 附录 A 末段修订 + changelog 清理 + cover letter | 末段换 owner 给定 90 m vs 2 m 句并在表注补同口径；04/08 changelog 删 earlier ten 行；cover letter 257 词含 a/b/c 三要素 | `writer-2026-12-05-cover-letter.md` |
 | 2026-12-05 | writer | 全文一致性核对（只读） | 14 条问题（P0 4/P1 7/P2 3）：held-out 过度概括、7,500 vs 15,000、claim/condition 标签撞名、F1 held-out 过度概括；附录 B 新旧数字并存 | `writer-2026-12-05-consistency.md` |
+| 2026-12-05 | writer | 全文修订（owner 裁决 §40，承接 13_consistency 14 行） | claim 标签 C→K（条件标签未动）、held-out/F1 限定、n 写法、coverage_reference/C4 定义、附录 B glossary 与观测值、Fig.4/7 入正文、Table 5/6 删、内部溯源标签迁 13a_provenance、Intro 虚警句、数字格式与 outline 同步；14_revision_log 逐条留痕 | `writer-2026-12-05-revision.md` |
 
 ## 记录缺口（2026-12-03 审计）
 

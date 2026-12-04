@@ -30,14 +30,8 @@ Energy is measured in equivalent cells: 1.0 for translation, 0.5 per 45 degrees 
 
 **Claim check (Section 3)**
 
-1. Supports C0: Sections 3.1-3.5 fix the simulator, information model, and budget conventions that all comparisons share.
-2. Supports C1 only definitionally: the observation, action set, and budget defined here are the inputs to the M1 comparison; this section contains no performance evidence.
-3. Supports C2 only definitionally: the deterministic and sampled detection tiers implemented here are the conditions varied in the cross-map and degradation analyses.
-4. Supports C3a: the censoring convention (budget or step cap produces a right-censored TTF) determines why energy exhaustion is a numerator convention rather than a finding.
-5. Unsupported here: the mechanism claim in C3b (strip lock-in) is not supported by this section; the sentences about the reward being unchanged and about the privileged obstacle channel are design disclosures, not evidence.
-
-## Change log (round 2)
-
-- Section 3.1: replaced the claim that the obstacle map is "learned only from sonar returns and collisions" with the actual interface: a local obstacle patch privileged relative to the sonar (decisions 36.2-1).
-- Section 3.2: relabelled the steep detection curve and clustered false alarms as "defined but not used in this study" (decisions 36.2-2).
-- Section 3.4: removed the claim of a sonar-limited obstacle-patch variant in the appendix (decisions 36.2-3).
+1. Supports K0: Sections 3.1-3.5 fix the simulator, information model, and budget conventions that all comparisons share.
+2. Supports K1 only definitionally: the observation, action set, and budget defined here are the inputs to the M1 comparison; this section contains no performance evidence.
+3. Supports K2 only definitionally: the maps, budget tiers, and detection tiers implemented here are the conditions varied across the five-map comparison and the degradation analyses; this section contains no cross-map outcome.
+4. Supports K3a: the censoring convention (budget or step cap produces a right-censored TTF) determines why energy exhaustion is a numerator convention rather than a finding.
+5. Unsupported here: the mechanism claim in K3b (strip lock-in) is not supported by this section; the sentences about the reward being unchanged and about the privileged obstacle channel are design disclosures, not evidence.

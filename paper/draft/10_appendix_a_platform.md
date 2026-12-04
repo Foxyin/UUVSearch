@@ -27,7 +27,7 @@ The platform is a small twin-main, twin-vertical-thruster vehicle built around a
 
 **Claim check (Appendix A)**
 
-1. Supports no claim: this appendix is background and is not evidence for C0, C1, C2, C3a, or C3b.
+1. Supports no claim: this appendix is background and is not evidence for K0, K1, K2, K3a, or K3b.
 2. Unsupported here: no value in Table A1 is an instrument reading, and the text does not present any as one.
 3. Unsupported here: no real-sea or field-validation claim; the facilities are laboratory records only.
 4. Unsupported here: the photographs are not evidence of search performance or detection accuracy.

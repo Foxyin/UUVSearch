@@ -28,7 +28,7 @@ Learned search under degraded sonar
 
 **Claim check (front matter)**
 
-1. Supports C0 to C3: titles and keywords frame the controlled comparison and the negative result without claiming a new algorithm.
+1. Supports K0 to K3b: titles and keywords frame the controlled comparison and the negative result without claiming a new algorithm.
 2. Unsupported here: no number appears in the titles, keywords, or running title.
 3. Unsupported here: no priority, superiority, or field-validation claim is implied by any candidate.
 4. Unsupported here: author identity, affiliation, funding, and venue remain placeholders and are not asserted.
