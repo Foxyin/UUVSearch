@@ -48,3 +48,6 @@ experiments/ablation/
 .tmp/
 results/
 
+
+# Course handout documents: local reference only, not redistributed
+paper/materials/**/*.docx
