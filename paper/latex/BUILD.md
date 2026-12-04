@@ -23,14 +23,14 @@ latexmk -pdf -interaction=nonstopmode main.tex
 | Item | Value |
 |---|---|
 | Build status | success, `latexmk` exit 0 |
-| Output | `main.pdf`, 689 KB |
+| Output | `main.pdf`, 691 KB |
 | Pages | 26 |
 | LaTeX errors (`^! `) | 0 |
 | LaTeX warnings | 0 |
 | Undefined references/citations | 0 |
 | Overfull boxes | 0 |
 | Underfull boxes | 51 (cosmetic; narrow `p{}` columns in Tables 1, A1, A2, plus the Data Availability paths) |
-| Bibliography entries | 34 (`references.bib`: 14 prior + 20 merged from `paper/refs_underwater.bib`) |
+| Bibliography entries | 35 (`references.bib`: 14 prior + 21 merged from `paper/refs_underwater.bib`) |
 | Approximate body words | 10,300 (sections 01–10 + appendices) |
 
 Revision note (2026-12-05, R3 P0 corrections): the four P0 items from
@@ -70,6 +70,18 @@ Section 2 were removed. Rebuild: 26 pages (two more from the bibliography),
 0 errors, 0 warnings, 0 overfull, 51 underfull, 34 entries in `references.bib`,
 all cited. The merge and support sentences are recorded in
 `paper/draft/15_p1p2_log.md` §G.
+
+Revision note (2026-12-05, citation-classification pass): three non-learning
+works were moved out of §2.3 and reattached to the subsections they belong to:
+ACOSLA (`liu2020`, belief-map assignment) and the probability/uncertainty/
+pheromone-map planner (`li2021map`) now sit in §2.1, and the Morse-partitioning
+task-allocation work (`cai2023`) joins its companion coverage work (`cai2022`)
+in §2.2. §2.2 also gains one prior-information coverage reference
+(`cai2022prior`) as the open-loop contrast immediately before the
+`coverage_oracle`/`coverage_greedy` description. §2.3 now lists only learned
+controllers. `references.bib` gains the single new entry (35 total, all
+cited). Rebuild: 26 pages, 0 errors, 0 warnings, 0 overfull, 51 underfull;
+details in `paper/draft/15_p1p2_log.md` §H.
 
 ## Layout
 

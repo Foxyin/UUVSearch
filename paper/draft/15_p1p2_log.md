@@ -103,3 +103,34 @@
 - 页数变化：24 → 26（新增 20 条参考文献约两页）；正文新增约 230 词；未改任何结果表、图或 K 标签。
 - 未改项：未动 `paper/refs.bib`（旧副本）；BUILD.md 已同步 26 页/34 条/引文说明；`[[DATA-DOI]]`、P2-3/4/6 owner 项仍开放。
 - 改后差异（基线 66a2f6f）：11 files changed, 307 insertions(+), 38 deletions(-)（含 `references.bib` +214 行合并）；另新增 `协作/记录/writer-2026-12-05-underwater-lit.md`；未 commit（留 owner 审）。
+
+---
+
+## H. R17 引文归类修正（2026-12-05）
+
+范围：仅 §2 文本与 `references.bib`；不改数值、图、K 标签、其他节，不新增 owner 未给文献。
+
+**H.1 归类修正（§2 内移动 + 一句新增）**
+
+| 文献 | 原位置 | 新位置 | 支撑句（新句） |
+|---|---|---|---|
+| liu2020（ACOSLA） | §2.3 "learned controllers ... multi-AUV search" | §2.1 末段 | "ACOSLA distributes multiple AUVs with a target-existence probability map." |
+| li2021map | §2.3 "search guided by real-time perception maps" | §2.1 末段 | "heuristic planners combine probability, uncertainty, and pheromone maps to guide a vehicle." |
+| cai2023 | §2.3 "task allocation for multi-AUV search and rescue" | §2.2 | "Morse decomposition with angle optimization partitions the search area for task allocation." |
+| cai2022（原句改写） | §2.2 "extended ... to maritime search and rescue" | §2.2 同段改写 | "coverage is then planned over the resulting regions." |
+| cai2022prior（新增） | — | §2.2 段末，`coverage_oracle`/`coverage_greedy` 介绍之前 | "Prior-information-based coverage planning that models non-uniform detection ... still optimizes an open-loop coverage objective without updating a posterior." |
+
+- 移动理由（owner 拿摘要反查）：三篇非学习型工作此前被 §2.3 的 "learned controllers" 栏误收；现按方法族归位（信念图启发式 → §2.1；区域划分 → §2.2）。
+- §2.3 保留清单（现全部为学习型）：cao2019（A3C）、wang2022（SAC）、wang2023（SAC 变体）、hadi2022（TD3）、liu2024（POS-DQN，USV）、xing2023（RL 覆盖，USV）、li2024multi（由 Li et al. 2024 必加句承载）。每条仍挂在 "learned controllers/planners" 的具体主张后，未写成罗列。
+
+**H.2 bib 与编译**
+
+- `paper/latex/references.bib`：34 → 35 条（新增 `cai2022prior`，键名与 `paper/refs_underwater.bib` 一致；14 条原有 + 21 条水下）；`paper/refs.bib` 未动。
+- `paper/latex/main.bbl`：35 条 `\bibitem`；孤儿 0（bib 35 / 被引 35 / 孤儿 0）。
+- 重编译：`latexmk -g -pdf -interaction=nonstopmode main.tex`（PATH 前置 TeX Live tlperl）→ exit 0；`main.pdf` **26 页**、691,360 B；`^! `=0、`LaTeX Warning:`=0、Overfull=0、Underfull=51、`undefined`=0。
+- 仅 §2 文本变化；未改任何数值、图、K 标签与其他节。
+
+**H.3 改后差异（基线 f314c10）**
+
+- 改后差异（基线 f314c10）：7 files changed, 64 insertions(+), 8 deletions(-)（`references.bib` +12 行；`main.pdf` 689,506 → 691,360 B）；另新增 `协作/记录/writer-2026-12-05-citation-classification.md`（untracked）；未 commit（留 owner 审）。
+
