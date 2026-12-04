@@ -2,7 +2,7 @@
 
 日期：2026-12-05；分支 main（基线 `8943ea1`）；执行：writer。
 依据：owner 本轮指令 + `协作/评审/review-2026-12-05-full-draft.md` 的 R3 清单 + `docs/03-decisions/2026-11-28-decisions.md` §31.3 + `docs/02-plan/gates.md`。
-范围：Data and Code Availability 节、附录 B、§2、§4、§6、Table 4 表注；同步对应 draft 文本（`paper/draft/02`、`04`、`06`）。未改 K 标签、未改任何结果数值、未新增文献。
+范围：Data and Code Availability 节、附录 B、§2、§4、§6、Table 4 表注；同步对应 draft 文本（`paper/draft/02`、`04`、`06`）。未改 K 标签、未改任何结果数值、未新增文献。§G 为 2026-12-05 后续 R16 水下文献接入（20 条 owner 已核实引用，见 §G）。
 
 ## A. P0-5 Data and Code Availability（全改）
 
@@ -54,3 +54,52 @@
 ## F. 改后差异
 
 `git diff --stat`（基线 8943ea1）：13 files changed, 83 insertions(+), 32 deletions(-)：`paper/draft/{02_related,04_protocol,06_exploratory}.md`、`paper/latex/{BUILD.md,appendix_b.tex,main.pdf,sections/02_related.tex,sections/04_protocol.tex,sections/06_exploratory.tex,sections/10_data_availability.tex,tables/T4_comparisons.tex}`、`paper/tables/T4_gate2_comparisons.md`、`协作/记录/README.md`；另新增 `paper/draft/15_p1p2_log.md` 与 `协作/记录/writer-2026-12-05-p1p2.md`。未 commit（留 owner 审）。
+
+## G. R16 水下文献接入（2026-12-05，基线 66a2f6f）
+
+依据：owner 指令 m01967 + owner 已核实 DOI 的 `paper/refs_underwater.bib`。硬约束：不引入 owner 未给文献；不改 K 标签、不改任何结果值、不改既有主张；每条文献最多两句并挂在具体主张后，不罗列。
+
+### G.1 bib 合并与占位符
+
+| # | 文件 | 动作 | 说明 |
+|---|---|---|---|
+| G1 | `paper/latex/references.bib` | 追加 20 条（键名不变），总 34 条 | 来源 `paper/refs_underwater.bib`；原有 14 条未动；`paper/refs.bib` 未动 |
+| G2 | `paper/latex/sections/02_related.tex`（旧 16–20 行） | 删除 `% TODO` 注释块与 `uw-drl-search`/`uw-coverage` 两个保留键 | 由 G.2 的真实引用替代；全文不再有保留 cite 键 |
+| G3 | `paper/draft/02_related.md` | 同步：删除 uw 键，新增 `[[CIT:...]]` 键与 Li 句 | 与 LaTeX §2 逐句对应 |
+| G4 | `paper/draft/03_method.md:9`、`paper/draft/08_discussion.md:11` | 同步：§3.2 侧扫/方位句、§8.2 Li 句 | 保持 draft 与 LaTeX 一致 |
+
+### G.2 引用映射（每条文献 → 支撑的句子；均 ≤2 句）
+
+| 文献 | 文件:行 | 支撑句/主张 |
+|---|---|---|
+| tan2026 | `sections/02_related.tex:7` | "Underwater search has its own review literature that classifies sensing, perception, and autonomous search methods." |
+| yan2023 | `sections/02_related.tex:7` | "mission-planning studies formulate AUV target search as a multi-objective optimization problem." |
+| yordanova2020 | `sections/02_related.tex:11` | "For AUVs, coverage planners adapt track spacing during surveys." |
+| kim2025 | `sections/02_related.tex:11` | "and react to changing currents during sonar scans." |
+| mu2025 | `sections/02_related.tex:11` | "Multi-vehicle coverage has been extended to ocean currents and sonar performance." |
+| cai2022 | `sections/02_related.tex:11` | "and to maritime search and rescue." |
+| shi2020 | `sections/02_related.tex:11` | "data-driven intermittent planning has been applied to bathymetric mapping by AUVs." |
+| panda2020 | `sections/02_related.tex:11` | "A survey of AUV path planning places these algorithms within the broader planning family." |
+| cao2019 | `sections/02_related.tex:15` | "learned controllers have been applied to single-vehicle search." |
+| li2021map | `sections/02_related.tex:15` | "to search guided by real-time perception maps." |
+| liu2020 | `sections/02_related.tex:15` | "and to cooperative multi-AUV search." |
+| li2024multi | `sections/02_related.tex:15`（§2.3 末）、`sections/08_discussion.tex:18`（§8.2 末） | 必加句："Li et al. (2024) study cooperative area search with three AUVs and a discretized detection model; our setting is single-vehicle, search-only, with range-dependent detection, false alarms, and an energy budget, and is not a reproduction of that work."（两处措辞相同；§8.2 版之前已有信息档讨论） |
+| cai2023 | `sections/02_related.tex:15` | "Related learning formulations address task allocation for multi-AUV search and rescue." |
+| wang2022 | `sections/02_related.tex:15` | "path planning with soft actor-critic." |
+| wang2023 | `sections/02_related.tex:15` | "and multi-AUV hunting with a state-super-sampling variant." |
+| hadi2022 | `sections/02_related.tex:15` | "Learned planners have also been applied to adaptive path planning and control." |
+| liu2024 | `sections/02_related.tex:15` | "and to maritime search and rescue and coverage with surface vehicles."（与 xing2023 同句，分别对应 USV SAR 与 USV coverage） |
+| xing2023 | `sections/02_related.tex:15` | 同句：surface-vehicle complete coverage 的 RL 方法。 |
+| qiao2026 | `sections/02_related.tex:20`、`sections/03_method.tex:9` | §2 gap 段："Sonar-based surveying treats detection as a function of the sensor and of the survey geometry"；§3.2："detection performance depends on range... (side-scan sonar review)" |
+| sethuraman2024 | `sections/02_related.tex:20`、`sections/03_method.tex:9` | §2 gap 段："active side-scan perception must choose which side to scan"；§3.2 用其"扫哪一侧"作为方位依赖检测的动机 |
+
+- 必加句位置：§2.3 末尾（L15）与 §8.2 末尾（L18）各一处；两处均带 `\cite{li2024multi}`，且都保留 "is not a reproduction of that work"。
+- 引用强度：全部为方法/应用/综述类归属句，不引用其数值或结论；未新增任何由这些文献支撑之外的主张。
+
+### G.3 编译与计数
+
+- 编译：`latexmk -g -pdf -interaction=nonstopmode main.tex`（PATH 前置 TeX Live tlperl）→ exit 0；`main.pdf` **26 页**、689,506 B；`^! `=0、`LaTeX Warning:`=0、Overfull=0、Underfull=51；`undefined`=0。
+- 引用计数：`references.bib` 34 条全部被 `\cite` 引用；新增 20 条全部出现（li2024multi、qiao2026、sethuraman2024 各 2 次，其余各 1 次）；无保留 cite 键、无裸 `[[CIT:...]]` 进入 PDF。
+- 页数变化：24 → 26（新增 20 条参考文献约两页）；正文新增约 230 词；未改任何结果表、图或 K 标签。
+- 未改项：未动 `paper/refs.bib`（旧副本）；BUILD.md 已同步 26 页/34 条/引文说明；`[[DATA-DOI]]`、P2-3/4/6 owner 项仍开放。
+- 改后差异（基线 66a2f6f）：11 files changed, 307 insertions(+), 38 deletions(-)（含 `references.bib` +214 行合并）；另新增 `协作/记录/writer-2026-12-05-underwater-lit.md`；未 commit（留 owner 审）。

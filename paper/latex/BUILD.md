@@ -23,15 +23,15 @@ latexmk -pdf -interaction=nonstopmode main.tex
 | Item | Value |
 |---|---|
 | Build status | success, `latexmk` exit 0 |
-| Output | `main.pdf`, 681 KB |
-| Pages | 24 |
+| Output | `main.pdf`, 689 KB |
+| Pages | 26 |
 | LaTeX errors (`^! `) | 0 |
 | LaTeX warnings | 0 |
 | Undefined references/citations | 0 |
 | Overfull boxes | 0 |
 | Underfull boxes | 51 (cosmetic; narrow `p{}` columns in Tables 1, A1, A2, plus the Data Availability paths) |
-| Bibliography entries | 14 (`references.bib`) |
-| Approximate body words | 10,050 (sections 01–10 + appendices) |
+| Bibliography entries | 34 (`references.bib`: 14 prior + 20 merged from `paper/refs_underwater.bib`) |
+| Approximate body words | 10,300 (sections 01–10 + appendices) |
 
 Revision note (2026-12-05, R3 P0 corrections): the four P0 items from
 `协作/评审/review-2026-12-05-full-draft.md` were applied to the text only
@@ -57,6 +57,20 @@ caveat from the E2 precision fix; Table 4's note no longer calls 38.0 a
 warnings, 0 overfull, 51 underfull. Details in
 `paper/draft/15_p1p2_log.md`.
 
+Revision note (2026-12-05, underwater literature pass): twenty verified
+underwater-search references (`paper/refs_underwater.bib`, DOI-checked by the
+owner) were merged into `references.bib` with their keys unchanged. Section 2
+now attaches them to specific claims in the four literature paragraphs (search
+theory and belief space, coverage planning, learned underwater search, and the
+gap paragraph), Section 3.2 cites the side-scan sonar review for the range
+dependence and the active-perception study for orientation dependence, and
+Section 8.2 places the closest multi-vehicle study explicitly outside this
+paper's scope. The two reserved `uw-drl-search`/`uw-coverage` comment keys in
+Section 2 were removed. Rebuild: 26 pages (two more from the bibliography),
+0 errors, 0 warnings, 0 overfull, 51 underfull, 34 entries in `references.bib`,
+all cited. The merge and support sentences are recorded in
+`paper/draft/15_p1p2_log.md` §G.
+
 ## Layout
 
 ```
@@ -79,7 +93,7 @@ tables/T1_simulator.tex      Table 1 (longtable)
 tables/T2_maps.tex           Table 2
 tables/T3_main_results.tex   Table 3 (transposed; values unchanged)
 tables/T4_comparisons.tex    Table 4
-references.bib               copy of paper/refs.bib, comments stripped (see below)
+references.bib               paper/refs.bib (14) + paper/refs_underwater.bib (20), merged
 ```
 
 Figures are read from `../figures/` via `\graphicspath`: `fig1_protocol.pdf`,
@@ -88,9 +102,9 @@ Figures are read from `../figures/` via `\graphicspath`: `fig1_protocol.pdf`,
 `figA1_p5_energy.pdf`, `figA2_training_progress.pdf`.
 
 Section, figure, and table numbers match the drafts: figures 1–7 and A1–A2;
-tables 1–4 and A1–A3. Every `\ref`/`\cite` resolves; the two reserved
-citation keys (`uw-drl-search`, `uw-coverage`) are held as `% TODO` comments
-in `sections/02_related.tex` (no bare placeholders in the rendered body).
+tables 1–4 and A1–A3. Every `\ref`/`\cite` resolves; all 34 bibliography
+entries are cited, and the previously reserved `uw-drl-search`/`uw-coverage`
+keys were replaced by the verified underwater set (`paper/refs_underwater.bib`).
 
 ## Deviations from the draft (typography layer only)
 
@@ -126,8 +140,9 @@ in `sections/02_related.tex` (no bare placeholders in the rendered body).
   the `[[DATA-DOI]]` placeholder for the CSV deposit (owner to fill).
 - **References**: `references.bib` is a copy of `paper/refs.bib` with `%`
   comments stripped because BibTeX cannot parse them (`You're missing a field
-  name`). Only comments were affected; every field and key is unchanged, and
-  `paper/refs.bib` itself was not modified.
+  name`), plus the twenty entries of `paper/refs_underwater.bib` appended with
+  keys unchanged (2026-12-05). Only comments were affected on the original
+  copy; `paper/refs.bib` itself was not modified.
 - Figure A2 uses the on-disk file name `figA2_training_progress.pdf`; the
   manifest title calls it the E1 training-progress figure.
 - Captions for the 10 figures and 6 tables are newly written at the layout
@@ -141,17 +156,13 @@ in `sections/02_related.tex` (no bare placeholders in the rendered body).
 2. Fill metadata placeholders: authors, affiliations, corresponding author,
    journal, received/accepted/published dates, funding, author contributions,
    conflicts of interest, sample availability (`% TODO` in `main.tex`).
-3. Two related-work citations remain missing (`uw-drl-search`,
-   `uw-coverage`); reserved as `% TODO` comments in `sections/02_related.tex`
-   and as `[[CIT:...]]` keys in `paper/draft/02_related.md`, pending the
-   literature project.
-4. The `[[DATA-DOI]]` placeholder in the Data and Code Availability section
+3. The `[[DATA-DOI]]` placeholder in the Data and Code Availability section
    must be replaced with the deposit DOI before submission.
-5. Review the newly written captions and the table layout (`\resizebox` in
+4. Review the newly written captions and the table layout (`\resizebox` in
    Tables 2 and 3, Table A3) against the journal's production rules.
-6. Page count (24) and layout are for the shim class only.
-7. 51 underfull boxes come from narrow numbered/version columns in
+5. Page count (26) and layout are for the shim class only.
+6. 51 underfull boxes come from narrow numbered/version columns in
    Tables 1, A1, A2; harmless, but they will change with the official class.
-8. Owner decisions still open (see `paper/draft/15_p1p2_log.md`): the title's
+7. Owner decisions still open (see `paper/draft/15_p1p2_log.md`): the title's
    emphasis (P2-3), submission metadata (P2-4), and the STATUS.md update
    (P2-6).

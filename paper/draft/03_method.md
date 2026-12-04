@@ -6,7 +6,7 @@ The task is a single-vehicle search over a grid world with static obstacles and 
 
 ## 3.2 Sonar and detection
 
-The sonar returns the free cells inside a circular FOV of radius 3 cells. A cell is visible only if the segment from the vehicle to that cell does not cross an obstacle, so obstacles cast occlusion shadows and the visible set is not a disc. Obstacle cells do not return echoes.
+The sonar returns the free cells inside a circular FOV of radius 3 cells. A cell is visible only if the segment from the vehicle to that cell does not cross an obstacle, so obstacles cast occlusion shadows and the visible set is not a disc. Obstacle cells do not return echoes. This idealization abstracts from side-scan sonar, where detection performance depends on range and on which side of the vehicle is scanned [[CIT:qiao2026]] [[CIT:sethuraman2024]]; the sampled tier below keeps range dependence but does not represent orientation-dependent detection.
 
 Two detection tiers exist. The deterministic tier, the default in all confirmatory comparisons, detects the target exactly when its cell is visible and produces no false alarms. The sampled tier draws a Bernoulli outcome for each examined cell. A target cell is detected with probability of detection Pd(d) at range d, and a free non-target cell produces a false alarm with probability of false alarm Pfa. The main curve is Pd(d) = pd_max (1 - 0.45 d/R), with pd_max in {0.9, 0.7, 0.5} and Pfa in {0, 0.02, 0.05}. A steeper curve, pd_max (1 - 0.80 (d/R)^2), and clustered false alarms are defined but not used in this study. A target-cell echo ends the episode; a false-alarm contact is logged but does not.
 
