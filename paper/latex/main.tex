@@ -26,12 +26,11 @@
 % ---------------------------------------------------------------------------
 \Title{When Learned Search Does Not Beat Coverage: A Controlled Study of Detection and Energy}
 
-% TODO: author list, affiliations, corresponding author, received/accepted/
-% published dates, journal, and funding are placeholders in the draft and must
-% be supplied by the authors.  Not invented here.
-\Author{[Author names]}
-\Affiliations{[Affiliations]}
-\Received{[date]}\Accepted{[date]}\Published{[date]}
+% Author-side metadata is left as [[...]] placeholders and must be supplied by
+% the authors.  Not invented here.
+\Author{[[AUTHORS]]}
+\Affiliations{[[AFFILIATIONS]]}
+\Received{[[RECEIVED-DATE]]}\Accepted{[[ACCEPTED-DATE]]}\Published{[[PUBLISHED-DATE]]}
 
 \Abstract{Searching for a static target with a sonar-equipped autonomous underwater vehicle is a partially observable planning problem in which detection degrades with range and the energy budget bounds the search. Learned policies could in principle adapt to this setting, but comparisons with classical coverage planners are rarely made under one fixed budget, observation, information access, and evaluation seed. We present UUVSearch, a single-vehicle simulation benchmark that fixes these conditions across five maps, seven scripted controllers at four information tiers, and two deep reinforcement learning agents. With common random numbers and a censoring-aware time-to-find metric, the learned agents tie a full-information coverage planner on the training map, but on the four held-out maps DQN is slower on all four and SAC on three of them (its M2 difference is indistinguishable); on the hardest map the DQN median difference is 14.95 times the frozen threshold with 74.1 percent censoring on the learned side, so the ranking is reported with its censoring rate rather than as a mean finding time. A repair that adds global coverage memory and a frontier-based potential does not help: it reduces success on M4 and on the M5 arms that degrade. The evaluation protocol is validated post hoc; we report its documented revisions and do not claim a preregistered pass. The negative result is specific to this protocol and does not show that learning cannot work when information, detection, and energy models are matched.}
 
@@ -64,6 +63,12 @@
 \input{sections/09_conclusion}
 \input{sections/10_data_availability}
 
+% MDPI back matter (Author Contributions, Funding, Conflicts of Interest,
+% Abbreviations).  Venue-specific: delete sections/11_back_matter.tex if the
+% manuscript is converted to an OCEANS conference format; see
+% paper/submission/README.md.
+\input{sections/11_back_matter}
+
 % ---------------------------------------------------------------------------
 % Appendices: letter-numbered sections, figures and tables restart at A1.
 % ---------------------------------------------------------------------------
@@ -77,9 +82,9 @@
 \input{appendix_a}
 \input{appendix_b}
 
-% TODO: author contributions, funding statement, conflict of interest, and
-% sample availability statements are absent from the manuscript draft and must
-% be supplied by the authors.  Not invented here.
+% Back matter is in sections/11_back_matter.tex; the author, funding, and
+% conflict-of-interest entries there are [[...]] placeholders supplied by the
+% authors, not asserted here.
 
 \reftitle{References}
 \bibliographystyle{unsrt}

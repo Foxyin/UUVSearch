@@ -134,3 +134,26 @@
 
 - 改后差异（基线 f314c10）：7 files changed, 64 insertions(+), 8 deletions(-)（`references.bib` +12 行；`main.pdf` 689,506 → 691,360 B）；另新增 `协作/记录/writer-2026-12-05-citation-classification.md`（untracked）；未 commit（留 owner 审）。
 
+## I. R18：§2.2 归因修正 + MDPI back matter + 投稿形态（2026-12-05）
+
+**I.1 改动**
+
+- §2.2 一句话归因修正（只改这一句，draft 02 同步）：把 "...and coverage is then planned over the resulting regions [cai2022]" 改为 "...where multi-robot coverage is itself split into region partitioning and per-vehicle coverage [cai2022], and a related allocation method optimizes the partitioning for task assignment [cai2023]."，去掉 cai2022/cai2023 的先后依赖含义。
+- Data and Code Availability（`sections/10_data_availability.tex`）按定稿措辞重写：仓库私有、接收后公开；`results/` 不入库、由脚本在 `feat/gate1-protocol` 分支再生；以 tag `v1.0-submission` 归档并申请 DOI（`[[DATA-DOI]]` 占位）。
+- 新增 `sections/11_back_matter.tex`（MDPI back matter）：Author Contributions（CRediT 模板 + `[[AUTHORS]]` 占位 + 待作者确认注释）、Funding（`[[FUNDING]]` + 默认无外部资助句）、Conflicts of Interest（标准声明）、Abbreviations（AUV/CPP/CRN/DRL/KM/MDE/POMDP/TTF，字母序）。`main.tex` 在 §10 后、附录前 `\input`；文件头注明 OCEANS 时整块删除。
+- `main.tex` 标题块元数据占位统一为 `[[...]]`：`[[AUTHORS]]`、`[[AFFILIATIONS]]`、`[[RECEIVED-DATE]]`、`[[ACCEPTED-DATE]]`、`[[PUBLISHED-DATE]]`。
+- 新增 `paper/submission/`：`README.md`（投稿清单 + JMSE 版 vs OCEANS 版差异表）、`cover_letter_jmse.md`（`[[JOURNAL]]` 填 Journal of Marine Science and Engineering，其余占位保留）、`title_page.md`（作者/单位/通讯/基金/ORCID 集中占位）、`highlights.md`（5 条，最长 85 字符，均注出处）。
+- `BUILD.md`：Result 表（26 页、692 KB、48 underfull、10,400 词）、revision note、Layout 增 `sections/11_back_matter.tex`、Unresolved 项同步。
+
+**I.2 验证**
+
+- 编译：`latexmk -g -pdf -interaction=nonstopmode main.tex` → exit 0；26 页、692,390 B；0 errors、0 warnings、0 overfull、48 underfull、0 undefined；bib 35 条 / 被引 35 / 孤儿 0。
+- 新增块位置：Data and Code Availability 第 20 页（重写）；back matter（Author Contributions/Funding/Conflicts/Abbreviations）第 21 页；Appendix A 紧接着同页开始；References 从第 24 页起。
+- 占位符扫描（`main.tex` + `sections/` + appendices）：26 处，全部 `[[...]]` 形式（`[[AUTHORS]]`、`[[AFFILIATIONS]]`、`[[RECEIVED-DATE]]`、`[[ACCEPTED-DATE]]`、`[[PUBLISHED-DATE]]`、`[[FUNDING]]`、`[[DATA-DOI]]`），无一处被手填；"[[...]]" 字样只出现在 `main.tex` 注释。
+- 禁写词扫描（sections + appendices）：novel 0、state-of-the-art 0、significantly 0；first 7 处，均为非优先权用法（"First (K0)" 列举、"first averages"、"first-order"、"first audit"、"must first solve"），未改。
+- 未改任何数值、图、K 标签、其他论证；未自行决定刊物。
+
+**I.3 改后差异（基线 b43e563）**
+
+- 改后差异（基线 b43e563）：8 files changed, 82 insertions(+), 30 deletions(-)；main.pdf 691,360 → 692,390 B。新增（untracked）：paper/latex/sections/11_back_matter.tex、paper/submission/（4 个文件）、协作/记录/writer-2026-12-05-submission-form.md；未 commit（留 owner 审）。
+

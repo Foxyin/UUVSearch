@@ -23,15 +23,15 @@ latexmk -pdf -interaction=nonstopmode main.tex
 | Item | Value |
 |---|---|
 | Build status | success, `latexmk` exit 0 |
-| Output | `main.pdf`, 691 KB |
+| Output | `main.pdf`, 692 KB |
 | Pages | 26 |
 | LaTeX errors (`^! `) | 0 |
 | LaTeX warnings | 0 |
 | Undefined references/citations | 0 |
 | Overfull boxes | 0 |
-| Underfull boxes | 51 (cosmetic; narrow `p{}` columns in Tables 1, A1, A2, plus the Data Availability paths) |
+| Underfull boxes | 48 (cosmetic; narrow `p{}` columns in Tables 1, A1, A2, plus long paths) |
 | Bibliography entries | 35 (`references.bib`: 14 prior + 21 merged from `paper/refs_underwater.bib`) |
-| Approximate body words | 10,300 (sections 01–10 + appendices) |
+| Approximate body words | 10,400 (sections 01–11 + appendices) |
 
 Revision note (2026-12-05, R3 P0 corrections): the four P0 items from
 `协作/评审/review-2026-12-05-full-draft.md` were applied to the text only
@@ -83,6 +83,24 @@ controllers. `references.bib` gains the single new entry (35 total, all
 cited). Rebuild: 26 pages, 0 errors, 0 warnings, 0 overfull, 51 underfull;
 details in `paper/draft/15_p1p2_log.md` §H.
 
+Revision note (2026-12-05, one-sentence attribution fix + submission form): the
+§2.2 sentence on multi-vehicle coverage no longer reads cai2023 then cai2022 as
+a partition-then-cover pipeline; it now says that multi-robot coverage is split
+into region partitioning and per-vehicle coverage (cai2022) and that a related
+allocation method optimizes the partitioning for task assignment (cai2023),
+removing the earlier ordering implication. The Data and Code Availability
+statement is rewritten to the final wording (repository private during review,
+public on acceptance; `results/` regenerated on `feat/gate1-protocol` and not
+tracked; tag `v1.0-submission` and `[[DATA-DOI]]`). A new MDPI back-matter file
+`sections/11_back_matter.tex` adds Author Contributions (CRediT template with
+`[[AUTHORS]]`), Funding (`[[FUNDING]]` plus the no-funding default),
+Conflicts of Interest, and an alphabetical Abbreviations list; it is venue-
+specific and is deleted if the paper moves to an OCEANS format. The title-block
+metadata placeholders are now in `[[...]]` form as well. Rebuild: 26 pages,
+692,390 B, 0 errors, 0 warnings, 0 overfull, 48 underfull, 35/35/0
+entries/cited/orphans. Venue comparison and submission checklist are in
+`paper/submission/README.md`.
+
 ## Layout
 
 ```
@@ -99,6 +117,7 @@ sections/07_f1.tex           §7 F1 failed repair
 sections/08_discussion.tex   §8 Discussion and limitations
 sections/09_conclusion.tex   §9 Conclusion
 sections/10_data_availability.tex  Data and Code Availability (unnumbered back matter)
+sections/11_back_matter.tex  MDPI back matter (Author Contributions, Funding, Conflicts, Abbreviations; delete for OCEANS)
 appendix_a.tex               Appendix A platform and test facilities (Table A1)
 appendix_b.tex               Appendix B Gate 1 criteria ledger (Table A2, Table A3, Fig. A1, Fig. A2)
 tables/T1_simulator.tex      Table 1 (longtable)
@@ -114,9 +133,11 @@ Figures are read from `../figures/` via `\graphicspath`: `fig1_protocol.pdf`,
 `figA1_p5_energy.pdf`, `figA2_training_progress.pdf`.
 
 Section, figure, and table numbers match the drafts: figures 1–7 and A1–A2;
-tables 1–4 and A1–A3. Every `\ref`/`\cite` resolves; all 34 bibliography
-entries are cited, and the previously reserved `uw-drl-search`/`uw-coverage`
-keys were replaced by the verified underwater set (`paper/refs_underwater.bib`).
+tables 1–4 and A1–A3. Every `\ref`/`\cite` resolves; all 35 bibliography
+entries are cited, and no entry is an orphan. The MDPI back matter
+(Section 11 file) is unnumbered and sits between Data and Code Availability and
+Appendix A; all author-side items remain `[[...]]` placeholders. The submission
+package (checklist and JMSE/OCEANS differences) is `paper/submission/`.
 
 ## Deviations from the draft (typography layer only)
 
@@ -165,16 +186,21 @@ keys were replaced by the verified underwater set (`paper/refs_underwater.bib`).
 
 1. Replace `Definitions/mdpi.cls` with the official MDPI class and
    `references.bib` style with `mdpi.bst`; rebuild and re-check page count.
-2. Fill metadata placeholders: authors, affiliations, corresponding author,
-   journal, received/accepted/published dates, funding, author contributions,
-   conflicts of interest, sample availability (`% TODO` in `main.tex`).
-3. The `[[DATA-DOI]]` placeholder in the Data and Code Availability section
+2. Fill the `[[...]]` placeholders: `[[AUTHORS]]`, `[[AFFILIATIONS]]`,
+   `[[AFFILIATIONS]]`-level dates (`[[RECEIVED-DATE]]`, `[[ACCEPTED-DATE]]`,
+   `[[PUBLISHED-DATE]]`), `[[FUNDING]]`, `[[DATA-DOI]]`, and the title-page and
+   cover-letter entries in `paper/submission/`. The CRediT statement in
+   `sections/11_back_matter.tex` is a template and needs the authors' input.
+3. The venue is not decided: the JMSE back matter and MDPI layout are the
+   current build; if the manuscript becomes an OCEANS paper, delete
+   `sections/11_back_matter.tex` and follow `paper/submission/README.md`.
+4. The `[[DATA-DOI]]` placeholder in the Data and Code Availability section
    must be replaced with the deposit DOI before submission.
-4. Review the newly written captions and the table layout (`\resizebox` in
+5. Review the newly written captions and the table layout (`\resizebox` in
    Tables 2 and 3, Table A3) against the journal's production rules.
-5. Page count (26) and layout are for the shim class only.
-6. 51 underfull boxes come from narrow numbered/version columns in
+6. Page count (26) and layout are for the shim class only.
+7. 48 underfull boxes come from narrow numbered/version columns in
    Tables 1, A1, A2; harmless, but they will change with the official class.
-7. Owner decisions still open (see `paper/draft/15_p1p2_log.md`): the title's
+8. Owner decisions still open (see `paper/draft/15_p1p2_log.md`): the title's
    emphasis (P2-3), submission metadata (P2-4), and the STATUS.md update
    (P2-6).
