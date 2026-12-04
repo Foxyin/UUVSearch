@@ -794,3 +794,27 @@ experimenter 因沙箱限制无法用独立窗口，最终用 DSH 后台 job 完
 - 现象：experimenter 执行 T-FIG-02/03 时，owner 把共享工作区切到 `main`，导致 `envs/maps/factory.py` 缺失、`ModuleNotFoundError`；它自行切回 `feat/gate1-protocol` 后完成。
 - 纪律：**owner 只在实验角色 idle 且 `git rev-parse --abbrev-ref HEAD` = `main` 时改文档**；若需切分支，先确认无 python 进程、无 job 在跑，并在切换后立刻切回。不新建 `.tmp` worktree（上次因此损坏）。
 - 影响：无数据损坏，无重复 run；记录为流程偏差。
+
+---
+
+## 36. writer 初稿 §3/§4 核验与 Fig A2 口径（2026-12-05）
+
+### 36.1 核验
+- `paper/draft/03_method.md` 6638 B（正文 927 词）、`04_protocol.md` 8407 B（1142 词）；两节各带 5 行 claim check，主要断言可追到 plan v3.12 / gate2 预注册 / 本文 §2–§33。
+- `paper/figures/manifest.json` 9 条（fig1–fig7 + figA1 + figA2）；figA2 只覆盖 E1 实际存在的网格（见 36.3）。
+- writer 的一处纠错正确：P5 是 tight vs medium（不是 tight vs loose），80 run = 60 + 20。
+
+### 36.2 五处必须修正（证据不符，交 writer 改）
+1. **§3.1 "obstacle map is unknown and is learned only from sonar returns and collisions"**：与自身 §3.4 冲突——观测含 11×11 障碍 patch（半径 5 > 声呐半径 3），是特权真值。改为"the vehicle receives a local obstacle patch that is privileged relative to the sonar (Section 3.4, disclosed in Section 8)"。
+2. **§3.2 "A steeper curve … used only as sensitivity checks"**：全仓库没有任何 `steep` 曲线的 run，只有 `config/env/continuous_square.yaml:28` 的定义。改为"defined but not used in this study"，或删除。
+3. **§3.2 "with a sonar-limited variant reported in the appendix"**：没有任何 `obs.obstacle: sonar_limited` 的 run（只有配置开关；plan v3.8 写"补一组消融"，未执行）。删除该从句。
+4. **§4.2 "reads a coverage map that persists across episodes"**：`algorithms/online_lawnmower.py` 读 `env.info_map.coverage`，`info_map` 每回合 `reset()` 重建。改为"accumulates within the episode"。
+5. **§4.4 / P5 混杂必须披露**：`C4_1.5`（pd_max 0.7、tight）与 `C0`（deterministic、medium）**同时**改变检测档与能量预算，P5 的 Δ 是两者之和，不能读成"预算效应"。加一句："P5 contrasts C4_1.5 with C0 and therefore varies detection and budget jointly; it is reported as a descriptive contrast, not as a causal budget effect."（M5 的 −69 仍按 §30.3 标删失伪影。）
+
+### 36.3 Fig A2 口径
+- **接受 4 检查点 × 2 图**，不批准补评估。理由：E1 是 exploratory 诊断；M1 的 DQN 35→30→30→28 与 SAC 55→33→28→25 已足以支撑"200k 时仍在改善"；M4 的 DQN 108→133 回弹属噪声，caption 必须写"non-monotonic"。补齐 40k–180k × 5 图需 ≈28,800 回合、数小时，只为一张附录图不值。
+- caption 模板："Training progress on M1 and M4 only, at the four checkpoints that were evaluated (20k, 60k, 100k, 200k); the 40k–180k checkpoints and maps M2/M3/M5 were not evaluated. M4 DQN is non-monotonic (108 at 60k, 133 at 100k)."
+- 若审稿人要求完整网格，再补评估并新 tag，不覆盖本轮。
+
+### 36.4 入库与分支
+- 两份草稿提交到 `main`（作者 writer，owner 代提交），后续 writer 在 `main` 续写；实验角色继续在 `feat/gate1-protocol`，两者文件集不重叠（`paper/**` vs `envs/algorithms/scripts/config`）。
