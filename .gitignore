@@ -65,3 +65,6 @@ paper/latex/*.toc
 
 # 文献 PDF（本地保留，不入库）
 paper/literature/*.pdf
+
+# 导出快照（本地交付用）
+UUVSearch-draft-*.pdf
