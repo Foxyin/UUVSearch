@@ -55,3 +55,4 @@
 | R0/R1/R1b（12-02～12-03） | reviewer | ⚠️ 部分 | 机制反馈附在 `协作/评审/review-*.md` 末尾 |
 **处置**：不补写历史（违反规则 2/3）；缺口记表。从 R1c 起，reviewer 也必须落独立记录（不再只附在评审文件末尾）。
 | 2026-12-05 | experimenter | 论文 Table 1/2（T1/T2） | T1 24 行参数 + T2 五图统计，全部标 yaml/json 来源键；3 条代码常量与 1 条协议层数值已披露；tests 11/11 | `experimenter-2026-12-05-paper-tables.md` |
+| 2026-12-05 | writer | LaTeX 工程转版（paper/draft 00–11 → paper/latex） | 19 个源文件（main/preamble/mdpi shim/9 sections+2 appendices/4 tables/bib）；9 张 PDF 图按 draft 编号；T1/T2 Source 入表注、T3 转置数值未改；latexmk 零错误 23 页 0 警告；BUILD.md 记录官方 mdpi.cls/bst 缺失等未决项 | writer-2026-12-05-latex.md |

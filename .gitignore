@@ -51,3 +51,14 @@ results/
 
 # Course handout documents: local reference only, not redistributed
 paper/materials/**/*.docx
+
+# LaTeX build artifacts (keep sources, PDF, BUILD.md)
+paper/latex/*.aux
+paper/latex/*.log
+paper/latex/*.fls
+paper/latex/*.fdb_latexmk
+paper/latex/*.out
+paper/latex/*.bbl
+paper/latex/*.blg
+paper/latex/*.synctex.gz
+paper/latex/*.toc

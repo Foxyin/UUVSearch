@@ -1,0 +1,33 @@
+% ---------------------------------------------------------------------------
+% preamble.tex -- packages and layout commands for the UUVSearch manuscript.
+% Typesetting only: results, numbers, and claim wording follow paper/draft/.
+% ---------------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% Figures live in paper/figures/, one directory above paper/latex/.
+\graphicspath{{../figures/}}
+
+% Inline code (controller names such as coverage_greedy are set in monospace).
+\newcommand{\code}[1]{\texttt{#1}}
+
+% Warning mark used in the Gate 1 criteria ledger (Table A2).
+\newcommand{\textwarning}{\ensuremath{\blacktriangle}}
+
+\captionsetup{skip=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}

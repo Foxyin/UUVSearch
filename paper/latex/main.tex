@@ -1,0 +1,87 @@
+%% ---------------------------------------------------------------------------
+%% main.tex -- UUVSearch manuscript (JMSE submission draft).
+%%
+%% Build (from this directory):
+%%   latexmk -pdf -interaction=nonstopmode main.tex
+%%
+%% The official MDPI class is not available offline; Definitions/mdpi.cls is a
+%% compatibility shim with the same macro interface.  See BUILD.md.
+%% ---------------------------------------------------------------------------
+\documentclass[journal,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+
+\input{preamble}
+
+% ---------------------------------------------------------------------------
+% Metadata (from paper/draft/00_frontmatter.md and 01_intro.md).
+% Title candidates in the draft:
+%   1. When Learned Search Does Not Beat Coverage: A Controlled Study of
+%      Detection and Energy  (selected)
+%   2. Budget, Information, and Censoring: Learned Target Search under
+%      Degraded Sonar
+%   3. Searching with a Degraded Sonar: A Tie, a Gap, and a Failed Repair
+% Selection note: the candidates name the phenomenon and the controlled
+% comparison rather than the artifact alone; none uses "benchmark" as the sole
+% selling point.
+% Running title (draft): Learned search under degraded sonar
+% ---------------------------------------------------------------------------
+\Title{When Learned Search Does Not Beat Coverage: A Controlled Study of Detection and Energy}
+
+% TODO: author list, affiliations, corresponding author, received/accepted/
+% published dates, journal, and funding are placeholders in the draft and must
+% be supplied by the authors.  Not invented here.
+\Author{[Author names]}
+\Affiliations{[Affiliations]}
+\Received{[date]}\Accepted{[date]}\Published{[date]}
+
+\Abstract{Searching for a static target with a sonar-equipped autonomous underwater vehicle is a partially observable planning problem in which detection degrades with range and the energy budget bounds the search. Learned policies could in principle adapt to this setting, but comparisons with classical coverage planners are rarely made under one fixed budget, observation, information access, and evaluation seed. We present UUVSearch, a single-vehicle simulation benchmark that fixes these conditions across five maps, seven scripted controllers at four information tiers, and two deep reinforcement learning agents. With common random numbers and a censoring-aware time-to-find metric, the learned agents tie a full-information coverage planner on the training map, but on the four held-out maps DQN is slower on all four and SAC on three of them (its M2 difference is indistinguishable); on the hardest map the DQN median difference is 14.95 times the frozen threshold with 74.1 percent censoring on the learned side, so the ranking is reported with its censoring rate rather than as a mean finding time. A repair that adds global coverage memory and a frontier-based potential does not help: it reduces success on M4 and on the M5 arms that degrade. The evaluation protocol is validated post hoc; we report its documented revisions and do not claim a preregistered pass. The negative result is specific to this protocol and does not show that learning cannot work when information, detection, and energy models are matched.}
+
+\Keywords{autonomous underwater vehicle; target search; deep reinforcement learning; coverage path planning; time-to-find; right-censoring}
+
+% Claim check (front matter), kept from the draft:
+%   1. Supports K0 to K3b: titles and keywords frame the controlled comparison
+%      and the negative result without claiming a new algorithm.
+%   2. Unsupported here: no number appears in the titles, keywords, or running
+%      title.
+%   3. Unsupported here: no priority, superiority, or field-validation claim is
+%      implied by any candidate.
+%   4. Unsupported here: author identity, affiliation, funding, and venue remain
+%      placeholders and are not asserted.
+%   5. Boundary: "does not beat" in candidate 1 is scoped by the paper's
+%      protocol and must not be read as a general claim about learned search.
+
+\begin{document}
+
+\maketitle
+
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_protocol}
+\input{sections/05_results}
+\input{sections/06_exploratory}
+\input{sections/07_f1}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+
+% ---------------------------------------------------------------------------
+% Appendices: letter-numbered sections, figures and tables restart at A1.
+% ---------------------------------------------------------------------------
+\appendix
+\renewcommand{\thesection}{Appendix \Alph{section}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+
+\input{appendix_a}
+\input{appendix_b}
+
+% TODO: author contributions, funding statement, conflict of interest, and
+% sample availability statements are absent from the manuscript draft and must
+% be supplied by the authors.  Not invented here.
+
+\reftitle{References}
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

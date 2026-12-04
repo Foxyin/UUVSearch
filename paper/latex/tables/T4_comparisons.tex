@@ -1,0 +1,40 @@
+% Table 4. Gate-2 confirmatory comparisons (pooled).
+% Numbers are unchanged from paper/tables/T4_gate2_comparisons.md.  The draft's
+% internal pointer to decisions 37 is rewritten as a reader-facing provenance
+% sentence; the substance (pooling rule fixed after the per-map analysis, not in
+% the frozen pre-registration) is unchanged.
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Gate-2 confirmatory comparisons (pooled, $n = 7{,}500$ unless noted).}\label{tab:comparisons}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{3.5cm}r p{1.5cm} p{1.2cm} p{1.4cm} p{0.9cm} p{0.9cm} p{2.6cm}@{}}
+\toprule
+Comparison & $n$ & Median delta & 95\% CI & Threshold & Sign $p$ & Holm $p$ & Outcome \\
+\midrule
+P1 DQN(C0) vs.\ \code{coverage\_greedy}(C0) & 7500 & 28.5 & [24.0, 32.0] & 7.6 & $<$1e-4 & $<$1e-4 & slower \\
+P2 SAC(C0) vs.\ \code{coverage\_greedy}(C0) & 7500 & 15.0 & [13.0, 18.0] & 7.6 & $<$1e-4 & $<$1e-4 & slower \\
+P3 change C0$\rightarrow$C3: DQN vs.\ greedy & 7500 & $-1.0$ & [$-1.0$, 0.0] & 7.6 & $<$1e-4 & $<$1e-4 & indistinguishable \\
+P4 DQN(C3) vs.\ DQN(C3c) & 7500 & 0.0 & [0.0, 0.0] & 7.6 & 0.1298 & 0.1298 & indistinguishable \\
+P5 tight vs.\ medium budget (each method) & 15000 & $-1.0$ & [$-2.0$, $-1.0$] & 7.6 & $<$1e-4 & $<$1e-4 & indistinguishable \\
+P6 SAC(C3) vs.\ DQN(C3) [exploratory] & 7500 & 0.0 & [0.0, 0.0] & 7.6 & $<$1e-4 & n/a & indistinguishable \\
+\bottomrule
+\end{tabular}
+
+\par\vspace{2pt}
+{\footnotesize
+\textit{Note:} The pooled reference is the median of the five per-map reference
+medians (38.0 steps steady-state coverage time) and the pooled MDE is the median
+of the five per-map MDEs (5.2 steps), so the pooled threshold is
+$\max(0.20 \times 38.0, 5.2) = 7.6$ steps; this pooling rule was fixed when the
+pooled rows were computed, after the per-map analysis, and is not part of the
+frozen pre-registration. Rule: a difference is called faster or slower only when
+$|$median delta$|$ reaches the larger of 20\% of the reference median TTF and the
+per-map MDE, and the 95\% CI excludes zero; otherwise indistinguishable. P1--P5
+are Holm-corrected within each map and within the pooled family; P6 is
+exploratory. Robustness of the pooling rule: under the most conservative
+alternative (the largest per-map threshold, 14.8 steps) P1 still exceeds it while
+P2 exceeds it by only 0.2 steps, so the P2 pooled row is not robust to the
+pooling rule and the map-level rows of Table~\ref{tab:main} carry that claim.
+\par}
+\end{table}

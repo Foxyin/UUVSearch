@@ -1,0 +1,64 @@
+% Table 1. Simulator and protocol parameters.
+% The Source column of the draft table is folded into the table note, as
+% requested; values are unchanged from paper/tables/T1_simulator.md.
+\begin{center}
+\footnotesize
+\begin{longtable}{@{}p{1.8cm}p{3.3cm}p{10.0cm}@{}}
+\caption{Simulator and protocol parameters.}\label{tab:simulator}\\
+\toprule
+Section & Parameter & Value \\
+\midrule
+\endfirsthead
+\toprule
+Section & Parameter & Value \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Grid & Cell size & 30.0 m \\
+Grid & Domain side length & 420.0 m \\
+Grid & Training map M1 extent & $14 \times 14$ cells \\
+Grid & Evaluation map extents & M1--M3 $14 \times 14$; M4 $20 \times 20$; M5 $16 \times 16$ \\
+Time & Simulation time step & 30.0 s \\
+Time & Cruise speed & 1.0 m/s \\
+Time & Displacement per step & 30.0 m = 1 cell \\
+Action & Heading change set & $\{-90, -45, 0, +45, +90\}$ deg \\
+Action & Kinematic order & move with previous heading, then turn \\
+Sonar & Model & circle \\
+Sonar & Maximum range & 3 cells (90.0 m) \\
+Sonar & Occlusion & line-of-sight; obstacles cast shadows \\
+Detection & Deterministic mode & detect iff target cell in FOV \\
+Detection & Sampled-mode $P_d$ curve & linear: $p_{d,\max}(1 - 0.45\,d/R)$; steep: $p_{d,\max}(1 - 0.80\,(d/R)^2)$ \\
+Detection & False-alarm rate & 0.00 \\
+Observation & Patch radius / channels & 5 cells / 4 channels \\
+Observation & Observation dimension & $488 = 4 \times (2 \times 5 + 1)^2 + 4$ \\
+Observation & Channel semantics & coverage / uncertainty / probability / obstacle \\
+Observation & Global access & none (local patches only) \\
+Energy & Straight move & 1.0 \\
+Energy & Turn cost & 0.5 per 45 deg \\
+Energy & Collision cost & 1.0 \\
+Energy & Budget (protocol) & set per suite; env yaml leaves it null \\
+\end{longtable}
+
+\par\vspace{2pt}
+{\footnotesize
+\textit{Note:} All values are read from the configuration files named in the source
+column of the draft table. Source keys: \texttt{config/env/continuous\_square.yaml}
+(\texttt{map.resolution}, \texttt{map.length}, \texttt{auv.time\_step},
+\texttt{auv.cruise\_speed}, \texttt{auv.max\_heading\_change}, \texttt{sonar.type},
+\texttt{sonar.max\_range}, \texttt{detection.mode}, \texttt{detection.pd\_curve},
+\texttt{detection.pd\_max}, \texttt{detection.pfa}, \texttt{obs\_patch\_radius},
+\texttt{obs.*}, \texttt{energy.straight}, \texttt{energy.turn\_per\_45},
+\texttt{energy.collision}, \texttt{energy.budget\_mult});
+\texttt{config/maps.yaml} (\texttt{resolution}, \texttt{sonar\_range},
+\texttt{maps.M1.size}, \texttt{maps.M\{1..5\}.size});
+\texttt{docs/04-maps/maps\_meta.json} (\texttt{M\{1..5\}.size}). Rows marked
+``code constant'' in the draft have no yaml key: the five-action set is
+\texttt{ACTION\_ANGLES} in \texttt{envs/continuous\_env.py}, the occlusion rule is
+the Bresenham line-of-sight check in \texttt{envs/sonar\_model.py}, and the
+observation dimension follows from \texttt{obs\_patch\_radius} with
+\texttt{obs.mode=v1}. The env yaml leaves \texttt{energy.budget\_mult} null; the
+2.5$\times$ budget used in Gate 1/2 is applied by the suite configurations and is
+therefore not tabulated as an environment value.
+\par}
+\end{center}

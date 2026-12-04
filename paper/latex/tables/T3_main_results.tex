@@ -1,0 +1,39 @@
+% Table 3. Main results by map (transposed from the draft wide table so that it
+% fits the page; every number is unchanged from paper/tables/T3_main_results.md).
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Main results by map (Gate 2, C0, final checkpoints).}\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Metric & M1 & M2 & M3 & M4 & M5 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{P1: DQN minus \code{coverage\_greedy}}}\\
+Median TTF difference (steps) & 0.0 & 11.5 & 20.0 & 56.0 & 139.0 \\
+95\% bootstrap CI & [0.0, 1.0] & [9.0, 15.0] & [14.0, 28.5] & [41.0, 70.0] & [136.0, 142.0] \\
+Frozen threshold & 7.0 & 7.6 & 7.4 & 14.8 & 9.3 \\
+Censoring (learned / greedy) & 15.4\% / 0.0\% & 21.2\% / 0.0\% & 37.0\% / 0.0\% & 34.9\% / 0.0\% & 74.1\% / 0.0\% \\
+Outcome & indistinguishable & slower & slower & slower & slower \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{P2: SAC minus \code{coverage\_greedy}}}\\
+Median TTF difference (steps) & 0.0 & 5.0 & 8.0 & 26.5 & 146.0 \\
+95\% bootstrap CI & [0.0, 0.0] & [3.0, 7.0] & [6.0, 12.0] & [19.0, 33.0] & [143.0, 150.0] \\
+Frozen threshold & 7.0 & 7.6 & 7.4 & 14.8 & 9.3 \\
+Censoring (learned / greedy) & 9.4\% / 0.0\% & 11.3\% / 0.0\% & 18.1\% / 0.0\% & 20.7\% / 0.0\% & 68.6\% / 0.0\% \\
+Outcome & indistinguishable & indistinguishable & slower & slower & slower \\
+\bottomrule
+\end{tabular}%
+}
+
+\par\vspace{2pt}
+{\footnotesize
+\textit{Note:} Success rates (C0, 1,500 episodes per cell): DQN M1--M5 =
+84.6\%, 78.8\%, 63.0\%, 65.1\%, 25.9\%; SAC = 90.6\%, 88.7\%, 81.9\%, 79.3\%,
+31.4\%; \code{coverage\_greedy} = 100.0\% on all five maps. On M1 both point
+estimates are exactly zero and both intervals include zero, so the result is a
+tie, not a near miss; the pooled rows in Table~\ref{tab:comparisons} mix this tie
+with the slower held-out maps.
+\par}
+\end{table}

@@ -1,0 +1,63 @@
+\section{Discussion and limitations}\label{sec:discussion}
+
+This section records the limitations that bound the claims and conditions under which the conclusion would flip.
+
+\subsection{The protocol was validated post hoc}\label{sec:posthoc}
+
+The Gate 1 protocol went through nine recorded revisions (v3.3--v3.12; the ledger has no v3.9 row), eight of which changed a criterion (v3.7 was wording only). The final criteria were frozen after the validation data were generated. Two revisions were substantive: the primary statistic was replaced once, from a split-half rank correlation over Kaplan--Meier medians to a restricted-mean ranking, and the pooled threshold used in Table~\ref{tab:comparisons} was defined during analysis and appears in no preregistration. The final criteria are invariant to a uniform multiplicative slowdown of every controller: a configuration in which all controllers are three times slower than optimal would still pass. They therefore certify that the benchmark can resolve differences and that the coverage controllers behave consistently; they do not certify that the coverage baselines are near-optimal or that the measured times approach physical limits. Table~\ref{tab:ledger} lists every superseded criterion with its date, formula, data tag, and outcome. Gate 1 is reported as post-hoc protocol validation, not as a preregistered pass.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig7_mde.pdf}
+  \caption{Gate 1 power: per-map minimum detectable effect at 300 seeds versus 20 percent of the reference median.}
+  \label{fig:mde}
+\end{figure}
+
+\subsection{The classical baselines are privileged planners}\label{sec:privileged}
+
+The seven scripted controllers fall into four information tiers. The oracle tier (\code{coverage\_oracle} and \code{coverage\_greedy}) uses the full map and known free space; the global-belief tier (\code{info\_gain} and \code{bayes\_myopic}) reads the global posterior; the coverage-memory tier (\code{online\_lawnmower}) accumulates a coverage map within the episode; only the same-info tier (\code{random} and \code{greedy\_prob}) is restricted to local information, and even \code{greedy\_prob} reads a true local traversability mask. The learned agents see four 11 by 11 patches and a pose vector, and their obstacle patch has radius 5 while the sonar has radius 3, so they also receive a privileged short-range obstacle signal. No classical controller matches the learned agents' observation, actions, and information horizon. P1 and P2 therefore compare the learned agents with a full-information planner, not an equal-information competitor. The M1 tie and the held-out slowdown are statements about a stronger reference; they are not evidence that learning fails when information is matched. The same-info comparison remains open. We also do not treat the coverage controllers as near-optimal: \code{coverage\_reference} is 9.09 to 32.37 percent slower than the better of \code{coverage\_oracle} and \code{coverage\_greedy}, and the Gate 1 consistency check only tests directional agreement between two strong controllers, not the efficiency of either.
+
+\subsection{Training scale and ablation boundaries}\label{sec:scale}
+
+Both learned agents were trained for 200,000 steps on M1 only. The training-progress diagnostic (E1) covers only four checkpoints (20,000, 60,000, 100,000, and 200,000), and on M4 the DQN curve is non-monotonic; the curves are still improving at 200,000, so no plateau is reached. The multi-map diagnostic (E2) used ten runs on M1--M3 and did not eliminate the M4 gap, but E2 is exploratory, has no thresholds, and cannot separate map diversity from other differences. F1 is a separate confirmatory block with its own preregistration, not an ablation of Gate 2. No confirmatory ablation of architecture, reward, observation, or budget was run. The claims therefore hold for the evaluated configuration only: 200,000 steps, one training map, one observation specification, and one energy model. The held-out gap is not evidence that the budget was too small, nor that it was sufficient.
+
+\subsection{Censoring determines the reading of M5 and P5}\label{sec:censoring}
+
+A censored episode is recorded at the step cap (twice the energy budget), so a median difference with heavy censoring on one side is an ordering statistic, not a matched difference in finding times. On M5, P1 is 139 steps, or 14.95 times the frozen threshold, and the same cell has 74.1 percent censoring for DQN (1,111 of 1,500 episodes) against 0.0 percent for \code{coverage\_greedy}; the number cannot be read as ``139 steps slower on average'' and appears here with its censoring rate. P5 on M5 shows $-69$ steps with 75.7 percent censoring for the tight-budget arm against 71.3 percent for the medium-budget arm, and the negative sign is an artifact of the censoring convention rather than evidence that a tighter budget speeds finding (Fig.~\ref{fig:p5}). Every M5 or P5 statement is paired with its censoring rate, and Table~\ref{tab:main} reports the censoring column so that readers can recompute any comparison under a different convention.
+
+\subsection{The simulator is simplified}\label{sec:simplified}
+
+The vehicle moves one grid cell per step at 30 m resolution, with five heading changes and no speed control. The kinematic model is first-order and retains a one-step action lag, and collisions are handled by returning to the previous cell with a random rotation. The sonar is an analytic circular field of view with line-of-sight occlusion by obstacles; there is no acoustic propagation model, no reverberation, no multipath, and no detection shadowing beyond the geometric test. Currents, waves, vehicle dynamics, and multiple vehicles are absent. There is no physical validation. The platform parameters in Appendix~\ref{app:platform} are an order-of-magnitude estimate for a vehicle of roughly one meter; the photographs and pool-test outline are not measurements. Absolute finding times are therefore not transferable to sea; the relative ranking is a property of this idealized sensing-and-motion model, not of a specific vehicle.
+
+\subsection{The echo model rests on four assumptions}\label{sec:echo}
+
+The sampled detection tier assumes that echoes are independent from ping to ping and do not accumulate with dwell time; that classification is error-free, so a target-cell echo always counts as a detection; that false alarms do not alter the map or create phantom targets; and that detection probability depends only on range. These are modeling choices, not empirical findings. If a real target persists across pings, evidence would accumulate and the odds update would no longer be the one-step multiplicative rule of Section~\ref{sec:method}. If classification errors or map-altering false alarms occur, false detections would enter the map and could trigger the same strip-lock-in observed in the learned agents. If detection probability depends on aspect or bottom type, the sonar model would need a direction-dependent likelihood. The negative result is therefore conditional on these four assumptions.
+
+\subsection{Nine recorded revisions are themselves a finding}\label{sec:revisions}
+
+The gate revisions are part of the result, not cosmetic. Each revision answered a specific audit finding. The early protocol looked adequate but did not separate two failure modes: a benchmark too noisy to resolve a difference, and controllers so inconsistent that no ordering is stable. The first audit found that global random state and information access were not reproducible; the repair changed the evaluation seeds and the baseline interfaces, and the rerun then failed. A later audit found that a criterion had been changed after the data had been seen. The final protocol responded by adding a power requirement (per-map MDE of 5.2 to 9.6 steps at 300 seeds per map) and by checking coverage behavior directly: both strong controllers must reach full coverage, \code{coverage\_greedy} must not be slower than \code{coverage\_oracle} at the 95 percent path milestone, and \code{coverage\_reference} must be slower than the better of the two. That protocol is stronger than the original, but it was designed with the validation data in view, which is why Section~\ref{sec:posthoc} labels it post-hoc. We report the revision history, including the criteria that were abandoned, in Table~\ref{tab:ledger}. The methodological point is that a plausible-looking evaluation protocol needed eight criterion changes before its checks separated measurement resolution from controller behavior; benchmarks that report only a final pass hide this cost.
+
+\subsection{Implications for practice}\label{sec:practice}
+
+For this class of problem the coverage planner remains a strong baseline: simple, training-free, and not beaten by either learned agent outside the training distribution on the evaluated maps. A learned search policy that aims to beat it must first solve long-range planning with a global memory; a local coverage reward and a reactive policy are not enough. The benchmark also shows where the pressure comes from: failures are dominated by energy exhaustion rather than by step caps, so energy accounting, not episode length, is the binding constraint. For readers who use the benchmark, the practical requirements are to report censoring rates alongside time-to-find, to state the information tier of every baseline, and to report the power of the comparison before interpreting a null.
+
+\subsection{When the conclusion would flip}\label{sec:flip}
+
+The negative result is not unconditional. Five testable changes would put it at risk. First, matched-information baselines: if \code{coverage\_greedy} or \code{coverage\_oracle} is restricted to the learned agents' local observation and no global map, the P1 and P2 ordering may reverse, because the present comparison gives the planner information the learner never sees. Second, persistent detection: if target evidence accumulates across pings (a persistence factor above one), belief-based planning gains an advantage that the one-step model cannot express. Third, energy and motion pricing: if turn cost, collision cost, or current-induced drift is changed relative to straight-line cost, the lawnmower's advantage changes, and a sweep over the turn-cost weight would locate the crossover. Fourth, training scale and diversity: E1 and E2 bound the present evidence at 200,000 steps and three maps; a tenfold budget with five-map training could narrow the gap, and until that is run the gap should not be attributed to generalization failure. Fifth, map scale: if the sonar range is a large fraction of the map or the maps lack corridor structure, the M1-like tie may extend to held-out maps. Each is a concrete experiment with a stated manipulation, not a call for future work in the abstract.
+
+% Claim check (Section 8), kept from the draft:
+%   1. Supports K0: Sections 8.1 and 8.7 state that the protocol validation
+%      was post-hoc, list the two substantive criterion changes, and refuse the
+%      preregistered-pass label (Table A2).
+%   2. Bounds K1 and K2: Section 8.2 states that all strong baselines are
+%      full-information or privileged planners and that no equal-information
+%      comparison was run, so the tie and slowdown are relative to a stronger
+%      reference (Section 4.2).
+%   3. Bounds K3a: Section 8.4 pairs every M5 and P5 number with its censoring
+%      rate and rules out reading -69 as a speed-up (Fig. A1; Table 3).
+%   4. Bounds K3b: Sections 8.3, 8.5, 8.6, and 8.9 restrict the mechanism claim
+%      to the evaluated design, the four echo assumptions, and the simplified
+%      simulator; no causal attribution is made.
+%   5. Unsupported here: no claim about real-sea performance, no general claim
+%      about reward shaping, and no claim that the held-out gap is proven to be
+%      a generalization failure.
