@@ -40,6 +40,7 @@ if os.path.join(REPO, "scripts") not in sys.path:
     sys.path.insert(0, os.path.join(REPO, "scripts"))
 
 from utils.config_loader import load_config  # noqa: E402
+from utils.metrics import km_median  # noqa: E402
 from envs.continuous_env import ContinuousSearchEnv  # noqa: E402
 
 ACTION_ANGLES = ContinuousSearchEnv.ACTION_ANGLES
@@ -61,6 +62,9 @@ GATE1_VERDICT = os.path.join(GATE1, "gate1_verdict_v38.json")
 COV_C0 = os.path.join(REPO, "results", "gate2_cov_eval_c0")
 MAPS_META = os.path.join(REPO, "docs", "04-maps", "maps_meta.json")
 PREREG = os.path.join(REPO, "docs", "02-plan", "gate2_prereg.json")
+E1 = os.path.join(REPO, "results", "expl_training_progress_20261204")
+E1_CSV = os.path.join(E1, "episodes.csv")
+E1_MAPS = ["M1", "M4"]
 
 MAPS = ["M1", "M2", "M3", "M4", "M5"]
 ALGOS = ["dqn", "sac"]
@@ -662,6 +666,64 @@ def figA1_p5_energy(summary):
     return path
 
 
+# ---------------------------------------------------------------- fig A2
+def figA2_training_progress():
+    """E1 training-progress curves: KM median TTF vs checkpoint.
+
+    Data grid actually present in results/: 4 checkpoints
+    (20k/60k/100k/200k) x maps M1/M4 x 300 eval seeds, from
+    results/expl_training_progress_20261204/episodes.csv.  No per-20k
+    (40k..180k) and no M2/M3/M5 checkpoint evals exist in results/ or
+    experiments/logs; the gap is recorded in the manifest and the
+    experimenter record instead of inventing points.
+    """
+    from matplotlib.lines import Line2D
+    rows = _read_csv(E1_CSV)
+    if len(rows) != 4800:
+        raise SystemExit("E1 rows=%d, expected 4800" % len(rows))
+    steps = sorted({int(r["method"].split("step_")[1]) for r in rows})
+    fig, axes = plt.subplots(1, len(E1_MAPS), figsize=(7.2, 2.55), sharey=True)
+    numbers = {}
+    for ax, mid in zip(axes, E1_MAPS):
+        numbers[mid] = {}
+        for algo, marker, ls, color in [("dqn", "o", "-", INK), ("sac", "s", "--", GRAY)]:
+            med, cens = [], []
+            for st in steps:
+                sub = [r for r in rows if r["map"] == mid
+                       and r["method"] == "%s:step_%d" % (algo, st)]
+                if len(sub) != 300:
+                    raise SystemExit("E1 %s %s step %d: %d rows" % (mid, algo, st, len(sub)))
+                ev = [int(r["success"]) for r in sub]
+                med.append(km_median([float(r["steps"]) for r in sub], ev))
+                cens.append(1.0 - float(sum(ev)) / len(ev))
+            ax.plot([s / 1000.0 for s in steps], med, marker=marker, linestyle=ls,
+                    color=color, markersize=3.5, linewidth=0.9, label=algo.upper())
+            numbers[mid][algo] = [
+                {"step": int(st), "km_median_ttf": med[i], "censoring_rate": cens[i],
+                 "n": 300} for i, st in enumerate(steps)]
+        ax.set_title(mid)
+        ax.set_xlabel("training steps (k)")
+        ax.set_xlim(0, 205)
+        ax.grid(axis="y", color="0.85", linewidth=0.4)
+    axes[0].set_ylabel("KM median TTF (steps)")
+    handles = [Line2D([0], [0], marker="o", color=INK, linestyle="-", markersize=3.5, label="DQN"),
+               Line2D([0], [0], marker="s", color=GRAY, linestyle="--", markersize=3.5, label="SAC")]
+    axes[0].legend(handles=handles, frameon=False, loc="upper right", fontsize=6.0)
+    fig.text(0.5, 0.005,
+             "E1 grid: 4 checkpoints (20k/60k/100k/200k) x M1/M4, 300 eval seeds each; "
+             "per-20k and M2/M3/M5 checkpoint evals are not present in results/.",
+             ha="center", va="bottom", fontsize=5.4, color=GRAY)
+    fig.subplots_adjust(bottom=0.24, wspace=0.18)
+    path, _ = _save(fig, "figA2_training_progress.pdf")
+    _add_manifest("figA2", "Appendix: E1 training-progress curves (KM median TTF vs checkpoint)",
+                  path, [E1_CSV],
+                  {"n_episodes": len(rows), "checkpoints": [int(s) for s in steps],
+                   "maps": list(E1_MAPS),
+                   "missing_grid": "per-20k checkpoints 40k..180k and maps M2/M3/M5 absent from results/"},
+                  numbers)
+    return path
+
+
 # ---------------------------------------------------------------- main
 def main():
     import argparse
@@ -669,7 +731,7 @@ def main():
     ap.add_argument("--figs", default="", help="逗号分隔的子集，如 fig4,figA1；缺省为全部")
     args = ap.parse_args()
     wanted = [x.strip() for x in args.figs.split(",") if x.strip()]
-    order = ["fig1", "fig2", "fig3", "fig4", "fig5", "fig6", "fig7", "figA1"]
+    order = ["fig1", "fig2", "fig3", "fig4", "fig5", "fig6", "fig7", "figA1", "figA2"]
     for w in wanted:
         if w not in order:
             raise SystemExit("未知图 id: %s（可选 %s）" % (w, ",".join(order)))
@@ -701,6 +763,7 @@ def main():
         "fig6": lambda: fig6_f1_vs_c0(),
         "fig7": lambda: fig7_mde(verdict, prereg),
         "figA1": lambda: figA1_p5_energy(summary),
+        "figA2": lambda: figA2_training_progress(),
     }
     made = []
     for fid in order:

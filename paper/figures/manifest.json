@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T00:37:18",
+  "generated_at": "2026-12-05T01:19:02",
   "command": "python scripts/paper_figures.py",
   "figures": [
     {
@@ -634,6 +634,139 @@
           "censoring_c4_1_5": 0.7566666666666667,
           "n_c0": 3000,
           "n_c4_1_5": 3000
+        }
+      },
+      "command": "python scripts/paper_figures.py"
+    },
+    {
+      "id": "figA2",
+      "title": "Appendix: E1 training-progress curves (KM median TTF vs checkpoint)",
+      "file": "paper/figures/figA2_training_progress.pdf",
+      "sources": [
+        "results/expl_training_progress_20261204/episodes.csv"
+      ],
+      "rows_used": {
+        "n_episodes": 4800,
+        "checkpoints": [
+          20000,
+          60000,
+          100000,
+          200000
+        ],
+        "maps": [
+          "M1",
+          "M4"
+        ],
+        "missing_grid": "per-20k checkpoints 40k..180k and maps M2/M3/M5 absent from results/"
+      },
+      "numbers": {
+        "M1": {
+          "dqn": [
+            {
+              "step": 20000,
+              "km_median_ttf": 35.0,
+              "censoring_rate": 0.08333333333333337,
+              "n": 300
+            },
+            {
+              "step": 60000,
+              "km_median_ttf": 30.0,
+              "censoring_rate": 0.17666666666666664,
+              "n": 300
+            },
+            {
+              "step": 100000,
+              "km_median_ttf": 30.0,
+              "censoring_rate": 0.13,
+              "n": 300
+            },
+            {
+              "step": 200000,
+              "km_median_ttf": 28.0,
+              "censoring_rate": 0.1233333333333333,
+              "n": 300
+            }
+          ],
+          "sac": [
+            {
+              "step": 20000,
+              "km_median_ttf": 55.0,
+              "censoring_rate": 0.18999999999999995,
+              "n": 300
+            },
+            {
+              "step": 60000,
+              "km_median_ttf": 33.0,
+              "censoring_rate": 0.20999999999999996,
+              "n": 300
+            },
+            {
+              "step": 100000,
+              "km_median_ttf": 28.0,
+              "censoring_rate": 0.07999999999999996,
+              "n": 300
+            },
+            {
+              "step": 200000,
+              "km_median_ttf": 25.0,
+              "censoring_rate": 0.06000000000000005,
+              "n": 300
+            }
+          ]
+        },
+        "M4": {
+          "dqn": [
+            {
+              "step": 20000,
+              "km_median_ttf": 120.0,
+              "censoring_rate": 0.2633333333333333,
+              "n": 300
+            },
+            {
+              "step": 60000,
+              "km_median_ttf": 108.0,
+              "censoring_rate": 0.2766666666666666,
+              "n": 300
+            },
+            {
+              "step": 100000,
+              "km_median_ttf": 133.0,
+              "censoring_rate": 0.3866666666666667,
+              "n": 300
+            },
+            {
+              "step": 200000,
+              "km_median_ttf": 95.0,
+              "censoring_rate": 0.19999999999999996,
+              "n": 300
+            }
+          ],
+          "sac": [
+            {
+              "step": 20000,
+              "km_median_ttf": 163.0,
+              "censoring_rate": 0.32666666666666666,
+              "n": 300
+            },
+            {
+              "step": 60000,
+              "km_median_ttf": 145.0,
+              "censoring_rate": 0.43333333333333335,
+              "n": 300
+            },
+            {
+              "step": 100000,
+              "km_median_ttf": 101.0,
+              "censoring_rate": 0.31000000000000005,
+              "n": 300
+            },
+            {
+              "step": 200000,
+              "km_median_ttf": 87.0,
+              "censoring_rate": 0.16000000000000003,
+              "n": 300
+            }
+          ]
         }
       },
       "command": "python scripts/paper_figures.py"

@@ -1,4 +1,4 @@
-# 角色工作记录
+﻿# 角色工作记录
 
 **用途**：每个角色完成一次任务后，写一份**自己的**记录，供迭代机制和角色设定用。
 **不是事实源**：项目事实仍以 `docs/STATUS.md` 为准；记录只回答“这个角色这次干得怎么样、机制哪里不好用”。
@@ -34,6 +34,7 @@
 | 2026-12-04 | experimenter | Gate 3 案例重选 + F1 前沿势（T-G3-05、T-F1-01…04） | 12/12 run（1 h 49 m）：F1-C1/C2 大幅 FAIL（M4 gap 47→289.5/204）、F1-C3 点估计过但 Holm 不显著；F1b 改善 M2/M3；总判定 FAIL | `experimenter-2026-12-04-f1.md` |
 | 2026-12-05 | experimenter | 论文图 T-FIG-02/03（fig4 阈值线 + Fig A1） | fig4 三条阈值线加图例（20% 与 actual 五图重合）；Fig A1：P5 Δ 仅 M5 −69 且删失 75.7% vs 71.3%；其余六图 SHA256 未变 | `experimenter-2026-12-05-paper-figures.md` |
 | 2026-12-05 | owner | 论文骨架与图件口径（§34/§35） | outline v2 按结构预审去因果化、补 C0、拆 C3；fig4/Fig A1 口径定稿 | `owner-20261205-paper-skeleton.md` |
+| 2026-12-05 | experimenter | 附录 Fig A2（E1 训练进度曲线） | 现有网格仅 4 检查点×M1/M4（E1）；M1 收敛 25–28 步、M4 DQN 100k 回弹 108→133；缺失网格已在图/manifest/记录标注 | `experimenter-2026-12-05-figA2.md` |
 
 ## 记录缺口（2026-12-03 审计）
 
