@@ -651,6 +651,8 @@ experimenter 在 Gate 2 收尾前报三个阻挡项，我逐项核实：
 
 **30.3 P5/M5 删失。** 主表写"不可区分（效应 < 阈值）"，紧随删失说明（C4_1.5 在 M5 的截断率 80.7% vs C0 74.1%，−69 步是截断伪影）；limitations 另单列"能量预算比较受删失污染，只作方向性参考"。两项都写，不二选一。
 
+**（R2 B3 补）** 同一脚注义务覆盖 **P1/P2 的 M5 列**及其 headline：M5 上 DQN 删失 233/300、greedy 0/300，所以 **+139 是"能量耗尽步数 − 找到步数"，不是 TTF 对 TTF**。凡在论文正文引用 M5 的 Δ，必须同时给出该列删失率。
+
 **30.4 预注册产物补入 feat。** `docs/02-plan/gate2_prereg.json` 复制到 `feat/gate1-protocol` 同路径并**重跑 analyzer**（确定性），要求 P1–P6 逐位不变、`gate2_summary.json` 的 `meta.prereg` 指向仓内路径。溯源不能停在 `.tmp/`。
 
 **30.5 不做抢救性训练。** 新增两组 **exploratory**（不进 confirmatory 判据）：
@@ -666,7 +668,19 @@ experimenter 在 Gate 2 收尾前报三个阻挡项，我逐项核实：
 
 **31.1 复核通过。** 我按 (train_seed, map, eval_seed) 逐 run 配对、final checkpoint、删失用 steps 重算：DQN 每图中位 Δ = 0.0/0.0/**−2.0**/−1.0/0.0，SAC = 0.0/0.0/0.0/0.0/**−7.0**，与 `gate2b_summary.json` 逐位一致（每图 n=1500 = 5 训练 seed × 300 评估 seed）。注意：**跨训练 seed 先平均再差**会得到完全不同的量（DQN M3 −28.2），论文只能报预注册的那种（逐 run 配对池化），并注明估计量。
 
-**31.2 E2 假设不成立，但结论要写准。** 多图训练**改善分布内**（DQN M3 中位 47.5→27.0、成功率 .630→.791；M2 45→42），**但不消除分布外差距**（M4 113→97，仍比 greedy 慢约 40 步；SAC M4 83→88 反向）。因此不能写"多图训练无效"，只能写"训练分布覆盖修复的是分布内性能，不是几何泛化"。
+**31.2 E2 假设不成立，但结论要写准。** 多图训练**在训练过的图上缩小差距**（DQN M3 中位 47.5→27.0、成功率 .630→.791；M2 45→42），**在未训练的异族图上缩小但未消失**（M4 113→97；SAC M4 83→88 反向）。
+
+与 greedy（eval seeds 1000–1299）的差距（R2 B2 后我重新核过，两个旧数字都错）：
+
+| 图 | C0 − greedy | E2 − greedy |
+|---|---|---|
+| M1 | 3 | 7 |
+| M2 | 17 | 14 |
+| M3 | 27.5 | **7** |
+| M4 | 63 | **47** |
+| M5 | 156 | 157 |
+
+（§31 原文写"仍慢约 40 步"、R2 写"约 23 步"，均不准确：40 无出处，23 是 E2 对 **oracle** 而非 greedy。正确值是 **47**。）措辞上限仍是"在本设计下多图训练未消除 M4 的 TTF 差距"，**不得**写成因果句"修复的是分布内性能"。
 
 **31.3 三条处置**
 1. `prereg_commit` 字段：**不回填、不改 schema**。E2 的真实预注册 `755b86c` 已记在 `gate2b_summary.json` 的 `meta.prereg_commit` 与 suite config 里；per-run meta 的 `6e79c07` 是 Gate 2 硬编码值，论文引用 summary、不引用 per-run meta。
@@ -676,3 +690,17 @@ experimenter 在 Gate 2 收尾前报三个阻挡项，我逐项核实：
 **31.4 论文主张定型。** 三轮实验（Gate 2 负结果 + E1 训练曲线 + E2 多图）共同支持一句：**在局部观测、单/少图训练下，学习型搜索策略只能在其训练过的地图上追平拿全图的覆盖规划器；换几何就退化，且退化不是"训练不够"（E1 到 200k 仍在改善但斜率趋平）也不是"地图太少"（E2）**。这是 benchmark + negative result，按 TAOLUN §4 的预案写。
 
 **31.5 下一步。** R2 审查（Gate 2 + §28/§29 + E1/E2 标注）→ Gate 3 边界与失败案例 → 写作。
+
+
+## §32 R2 审查结果与处置（2026-12-04）
+
+**32.1 判定。** 结果链成立（reviewer 用仓内代码 + 仓内 prereg 独立重跑 `gate2_analyze.py`，primary / appendix_best / verdicts / indistinguishable 与发布件逐位相同）；治理链基本成立（§28 有 run 级 meta 佐证、§29 的 JSON 物化 21:26 早于 analyzer 21:31、§29.6 已闭环）；E1/E2 边界守住。**无重做实验项**。
+
+**32.2 三条必改（全部文档/工件级）**
+- **B1** `results/gate2_20261203/gate2_summary.json` 的 `meta.prereg` 仍指向 `.tmp/gate2_prereg.json` → 用已验证逐位相同的重跑件（`.tmp/gate2b01_summary.json`）覆盖，并复核 `meta.prereg == docs/02-plan/gate2_prereg.json`、P1–P6 逐位不变。
+- **B2** P5/M5 的机器判决是"更快（负 Δ，−69）"，与 §30.3 的"写不可区分"矛盾 → 保留机器判决不改数字，但在 `gate2_summary.json` 的 P5/M5 条目加 `censoring_note` 字段并把 `verdict_display` 改为"不可区分（删失伪影，见 note）"；两处工件与治理文本必须一致。
+- **B3** 删失脚注义务扩展到 P1/P2 的 M5 列与 STATUS headline → 已在本文件 §30.3 补，STATUS 已改。
+
+**32.3 我纠正 R2 的两处数字**：E2 与 greedy 的 M4 差距是 **47 步**（不是 23——23 是 E2 vs oracle；也不是 40——§31 原文无出处）。已按数据重写 §31.2 并加对照表。R2 的其余判断（M1 Δ=0 是真打平、best 更差所以 final 保守、P3–P6 功效足够）我认。
+
+**32.4 下一步。** B1/B2 由 experimenter 改（属 `results/`），我核；然后 Gate 3。
