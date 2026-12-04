@@ -56,3 +56,4 @@
 **处置**：不补写历史（违反规则 2/3）；缺口记表。从 R1c 起，reviewer 也必须落独立记录（不再只附在评审文件末尾）。
 | 2026-12-05 | experimenter | 论文 Table 1/2（T1/T2） | T1 24 行参数 + T2 五图统计，全部标 yaml/json 来源键；3 条代码常量与 1 条协议层数值已披露；tests 11/11 | `experimenter-2026-12-05-paper-tables.md` |
 | 2026-12-05 | writer | LaTeX 工程转版（paper/draft 00–11 → paper/latex） | 19 个源文件（main/preamble/mdpi shim/9 sections+2 appendices/4 tables/bib）；9 张 PDF 图按 draft 编号；T1/T2 Source 入表注、T3 转置数值未改；latexmk 零错误 23 页 0 警告；BUILD.md 记录官方 mdpi.cls/bst 缺失等未决项 | writer-2026-12-05-latex.md |
+| 2026-12-05 | writer | R3 预审 P0 修订（4 条） | 04_protocol.tex:39 删未实现的 log-rank 声称、改实际统计量；04_protocol.tex:55 加 per-map 限定与 pooled 指向 §8.1；01_intro.tex:13 改 M4 三 seed 口径 0.739→0.506 并引 Fig. 6；新增 Data and Code Availability（仓库/分支/results/判据台账/复现命令）。重建 24 页、0 错误、0 警告、0 overfull；14 log R15 | writer-2026-12-05-r3-p0.md |

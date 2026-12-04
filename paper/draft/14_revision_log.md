@@ -1,4 +1,4 @@
-﻿# 14 Revision log — owner ruling on `13_consistency.md`
+# 14 Revision log — owner ruling on `13_consistency.md`
 
 **Baseline.** `13_consistency.md` was produced at main `b4091a3`; this revision was applied on main `0140154`. Files: the 12 manuscript files `00_frontmatter.md`–`11_appendix_b_ledger.md`, plus `paper/outline.md` (owned by owner; synced because the ruling requires it). `12_cover_letter.md` is submission correspondence and was not touched. No result value was changed and no new number was introduced; the manuscript diff is prose only (12 drafts plus `paper/outline.md` = 13 files, 99 insertions, 115 deletions; with the record index row the working tree is 14 files, 100 insertions, 115 deletions), plus the untracked `13a_provenance.md` and this file.
 
@@ -71,3 +71,15 @@
 - **Citation/placement:** `Fig. 4` appears in 05, `Fig. 7` in 04, `Fig. 1`/`Fig. 6` in 07, `Fig. A2` in 06; no `Table 5`/`Table 6` reference remains anywhere; `Table 3`/`Table 4` are cited in 05.
 - **Style:** banned-word scan zero (delve, furthermore, moreover, novel, state-of-the-art, SOTA, significant); no em dash in prose; each claim check still exactly five lines.
 - **Diff:** `git diff --stat` = 14 files changed, 100 insertions, 115 deletions (13 manuscript files, 99 insertions + `协作/记录/README.md` index row); no deletion of a result sentence, no new number; `git status` shows `M paper/draft/00-11`, `M paper/outline.md`, `M 协作/记录/README.md`, and the three untracked notes/records.
+
+## 4. R3 P0 rows (2026-12-05)
+
+Baseline: R3 review `协作/评审/review-2026-12-05-full-draft.md` on `paper/latex/` at main `6275d68`. Only the four P0 items were changed (the Data section is new for P0-4); no result value, K label, citation, or other wording was touched. Line numbers refer to the LaTeX files after the change.
+
+| # | 问题 | file:line | 原文 | 新文 | 依据 |
+|---|---|---|---|---|---|
+| R15.1 | P0-1 | sections/04_protocol.tex:39 | "We report the Kaplan--Meier median TTF, the censoring rate, and a log-rank test." | "We report the Kaplan--Meier median TTF, the censoring rate, and paired sign and Wilcoxon tests on the common-random-number differences with stratified bootstrap confidence intervals."; the following sentence now says conditional mean TTF "is not used as a primary statistic" | R3 P0-1: log-rank appears in no analyzer, summary field, or Table 4 column; conditional mean has no reported row |
+| R15.2 | P0-2 | sections/01_intro.tex:13 | "reducing the DQN success rate on the hardest map from 0.80 to 0.483" | "on M4 it reduces the DQN success rate from 0.739 to 0.506 over the three matched training seeds (Fig.~\ref{fig:f1}), and on M5 the learned arms remain in the low-success, high-censoring regime" | R3 P0-2; `paper/figures/manifest.json` fig6 3-seed M4 DQN 0.7389→0.5056; 07_f1.tex:17; Abstract/§7 already say "on M4" |
+| R15.3 | P0-3 | sections/04_protocol.tex:55 | "no threshold was changed after data collection" | "for the six per-map comparisons no threshold was changed after data collection; the pooled threshold is derived at analysis time (Section 8.1)" | R3 P0-3; Table 4 note and §8.1 state the pooled threshold is not part of the frozen pre-registration |
+| R15.4 | P0-4 | main.tex:65; new sections/10_data_availability.tex | no Data Availability section; main.tex:79-81 back-matter TODO only | new "Data and Code Availability" section: repository URL, `main` commit and `feat/gate1-protocol` branch, map factory + `maps_meta.json`, frozen plan + `gate2_prereg.json`, criteria ledger, `results/gate2_20261203/` 80 runs, seeds 1000–1299, coverage-arm dirs, regeneration commands (`run_gate2.py`, `paper_tables.py`) | R3 P0-4 (JMSE mandates the statement; executable paths instead of "upon request") |
+| R15.5 | retained | sections/02_related.tex:23 | "survival analysis provides Kaplan--Meier medians and log-rank tests for this case" | retained | generic method citation, not a claim that this paper reports log-rank; all other log-rank occurrences checked; Table 4 note has no log-rank mention |

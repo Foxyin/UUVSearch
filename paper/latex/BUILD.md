@@ -23,15 +23,24 @@ latexmk -pdf -interaction=nonstopmode main.tex
 | Item | Value |
 |---|---|
 | Build status | success, `latexmk` exit 0 |
-| Output | `main.pdf`, 673 KB |
-| Pages | 23 |
+| Output | `main.pdf`, 679 KB |
+| Pages | 24 |
 | LaTeX errors (`^! `) | 0 |
 | LaTeX warnings | 0 |
 | Undefined references/citations | 0 |
 | Overfull boxes | 0 |
-| Underfull boxes | 48 (cosmetic; narrow `p{}` columns in Tables 1, A1, A2) |
+| Underfull boxes | 51 (cosmetic; narrow `p{}` columns in Tables 1, A1, A2, plus the Data Availability paths) |
 | Bibliography entries | 14 (`references.bib`) |
-| Approximate body words | 9,900 (sections 01–09 + appendices) |
+| Approximate body words | 10,050 (sections 01–10 + appendices) |
+
+Revision note (2026-12-05, R3 P0 corrections): the four P0 items from
+`协作/评审/review-2026-12-05-full-draft.md` were applied to the text only
+(Section 4.4 statistics sentence, Section 4.4 per-map threshold sentence,
+Introduction M4 three-seed numbers with Fig. 6, and the new Data and Code
+Availability section). No result value, claim label, or citation changed.
+The rebuild after these edits reports 24 pages, 0 errors, 0 warnings, and
+0 overfull boxes; the underfull count is now 51. Line numbers for the
+change log are in `paper/draft/14_revision_log.md` §4.
 
 ## Layout
 
