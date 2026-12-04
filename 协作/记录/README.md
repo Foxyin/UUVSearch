@@ -36,6 +36,8 @@
 | 2026-12-05 | owner | 论文骨架与图件口径（§34/§35） | outline v2 按结构预审去因果化、补 C0、拆 C3；fig4/Fig A1 口径定稿 | `owner-20261205-paper-skeleton.md` |
 | 2026-12-05 | experimenter | 附录 Fig A2（E1 训练进度曲线） | 现有网格仅 4 检查点×M1/M4（E1）；M1 收敛 25–28 步、M4 DQN 100k 回弹 108→133；缺失网格已在图/manifest/记录标注 | `experimenter-2026-12-05-figA2.md` |
 | 2026-12-05 | writer | §3/§4 五处修订 + §5.1–5.3 初稿 | §36.2 五处已改；§5 数字由 Gate 2/3 CSV 重算（M1 打平、M4/M5 超阈值、M5 14.95× 含 74.1% 删失） | `writer-2026-12-05-method-protocol-results.md` |
+| 2026-12-05 | writer | §5.1 两处小改 + §6/§7 初稿 | §5.1 加 pooled 阈值鲁棒性；§6 E1/E2、§7 F1 各 500–700 词（613/699），各 5 行 claim check | `writer-2026-12-05-exploratory-f1.md` |
+| 2026-12-05 | writer | §7.2 四处修订 + §8/§9 初稿 | §7.2 对齐 F1b/SAC C3 口径与 M5 范围；§8 九小节覆盖十条披露（1498 词）、§9 回收 C0–C3b（297 词）；未新增表 | `writer-2026-12-05-discussion-conclusion.md` |
 
 ## 记录缺口（2026-12-03 审计）
 
