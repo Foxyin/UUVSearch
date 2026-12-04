@@ -24,6 +24,16 @@
 | 2026-12-03 | owner | Gate 1 v3.12 定稿 | 撤销 T-G1-25；2b 改方向性核查 | `owner-20261203-gate1-v312.md` |
 | 2026-12-03 | owner | v38 复核 | 四项 5/5，独立复算一致，Gate 1 关闭 | `owner-20261203-gate1-v38.md` |
 | 2026-12-03 | reviewer | R1c 构念效度 | 构念有效、披露不足；3 必改（冻结/尺度/limitation） | `reviewer-2026-12-03-r1c.md` |
+| 2026-12-03 | experimenter | Gate 1 v3.12 重算（6b 轮） | v38 四项全过（1a′ 5/5、2a 5/5、2b-i 5/5、2b-ii 5/5），未重跑 | `experimenter-2026-12-03-gate1-v312.md` |
+| 2026-12-03 | experimenter | Gate 2 前置：判据文档化 + verdict 溯源 | v3.12 判据进 docstring；verdict 增 criteria_commit/data_commit | `experimenter-2026-12-03-gate2-prep.md` |
+| 2026-12-03 | experimenter | Gate 2 训练入口（T-G2-01） | 80-run 配置 + train_gate2.py + C0/C3c 冒烟全过；未跑正式训练 | `experimenter-2026-12-03-gate2-runner.md` |
+| 2026-12-03 | experimenter | Gate 2 批量驱动（T-G2-03） | run_gate2.py：80 run 8 并发、resume、failures.json、dry-run；未跑训练 | `experimenter-2026-12-03-gate2-driver.md` |
+| 2026-12-03 | experimenter | Gate 2 正式批量 + 覆盖基线 + 预注册分析（T-G2-05/06） | 80/80 完成（8.63 h、0 失败）；P1/P2 显著更慢（+28.5/+15.0 步），P3–P6 不可区分；P5/M5 −69 为删失伪影 | `experimenter-20261203-gate2.md` |
+| 2026-12-04 | experimenter | Gate 2b 多图训练 + 训练进度诊断（T-G2b-01…05） | E2 vs C0 中位 Δ 多在 ±7 步内、M4 差距未消失（描述性）；E1 曲线随步数下降 | `experimenter-2026-12-04-gate2b.md` |
+| 2026-12-04 | experimenter | Gate 3 失败边界与案例（T-G3-01…04） | 边界表：P1/P2 的 Δ 随图增大（M5 139/146 步）；失败模式仅 A_energy 与 C_slow_success（B/D 恒 0）；7 案例（6 个 A_energy 全为 C4_4.0、重复格约 89%） | `experimenter-2026-12-04-gate3.md` |
+| 2026-12-04 | experimenter | Gate 3 案例重选 + F1 前沿势（T-G3-05、T-F1-01…04） | 12/12 run（1 h 49 m）：F1-C1/C2 大幅 FAIL（M4 gap 47→289.5/204）、F1-C3 点估计过但 Holm 不显著；F1b 改善 M2/M3；总判定 FAIL | `experimenter-2026-12-04-f1.md` |
+| 2026-12-05 | experimenter | 论文图 T-FIG-02/03（fig4 阈值线 + Fig A1） | fig4 三条阈值线加图例（20% 与 actual 五图重合）；Fig A1：P5 Δ 仅 M5 −69 且删失 75.7% vs 71.3%；其余六图 SHA256 未变 | `experimenter-2026-12-05-paper-figures.md` |
+| 2026-12-05 | owner | 论文骨架与图件口径（§34/§35） | outline v2 按结构预审去因果化、补 C0、拆 C3；fig4/Fig A1 口径定稿 | `owner-20261205-paper-skeleton.md` |
 
 ## 记录缺口（2026-12-03 审计）
 

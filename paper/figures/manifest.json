@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:53:12",
+  "generated_at": "2026-12-05T00:37:18",
   "command": "python scripts/paper_figures.py",
   "figures": [
     {
@@ -195,6 +195,33 @@
               150.0
             ],
             "threshold": 9.3
+          }
+        },
+        "thresholds": {
+          "M1": {
+            "mde": 5.2,
+            "ref20": 7.0,
+            "actual": 7.0
+          },
+          "M2": {
+            "mde": 5.06,
+            "ref20": 7.6000000000000005,
+            "actual": 7.6000000000000005
+          },
+          "M3": {
+            "mde": 4.8,
+            "ref20": 7.4,
+            "actual": 7.4
+          },
+          "M4": {
+            "mde": 9.57,
+            "ref20": 14.8,
+            "actual": 14.8
+          },
+          "M5": {
+            "mde": 8.61,
+            "ref20": 9.3,
+            "actual": 9.3
           }
         }
       },
@@ -536,6 +563,77 @@
           "oracle_median": 46.5,
           "sd": 53.24,
           "n_pairs": 100
+        }
+      },
+      "command": "python scripts/paper_figures.py"
+    },
+    {
+      "id": "figA1",
+      "title": "Appendix: P5 energy-budget contrast (C4_1.5 vs C0) and censoring",
+      "file": "paper/figures/figA1_p5_energy.pdf",
+      "sources": [
+        "results/gate2_20261203/gate2_summary.json",
+        "results/gate2_20261203/C0__dqn__s0/episodes.csv",
+        "results/gate2_20261203/C4_1.5__dqn__s0/episodes.csv"
+      ],
+      "rows_used": {
+        "n_per_map_arm": 3000
+      },
+      "numbers": {
+        "M1": {
+          "median_delta": 1.0,
+          "ci95": [
+            1.0,
+            2.0
+          ],
+          "censoring_c0": 0.124,
+          "censoring_c4_1_5": 0.23566666666666666,
+          "n_c0": 3000,
+          "n_c4_1_5": 3000
+        },
+        "M2": {
+          "median_delta": 0.0,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "censoring_c0": 0.16266666666666665,
+          "censoring_c4_1_5": 0.278,
+          "n_c0": 3000,
+          "n_c4_1_5": 3000
+        },
+        "M3": {
+          "median_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "censoring_c0": 0.27566666666666667,
+          "censoring_c4_1_5": 0.3616666666666667,
+          "n_c0": 3000,
+          "n_c4_1_5": 3000
+        },
+        "M4": {
+          "median_delta": 0.0,
+          "ci95": [
+            -1.0,
+            0.0
+          ],
+          "censoring_c0": 0.278,
+          "censoring_c4_1_5": 0.4073333333333333,
+          "n_c0": 3000,
+          "n_c4_1_5": 3000
+        },
+        "M5": {
+          "median_delta": -69.0,
+          "ci95": [
+            -70.0,
+            -68.0
+          ],
+          "censoring_c0": 0.7133333333333334,
+          "censoring_c4_1_5": 0.7566666666666667,
+          "n_c0": 3000,
+          "n_c4_1_5": 3000
         }
       },
       "command": "python scripts/paper_figures.py"

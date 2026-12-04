@@ -375,7 +375,7 @@ def fig3_trajectories(maps):
 def fig4_forest(summary):
     p1 = summary["primary"]["P1"]["by_map"]
     p2 = summary["primary"]["P2"]["by_map"]
-    fig, ax = plt.subplots(figsize=(4.6, 3.1))
+    fig, ax = plt.subplots(figsize=(4.9, 3.2))
     ys = np.arange(len(MAPS))
     off = 0.16
     for k, (key, data, marker, ls) in enumerate([
@@ -390,18 +390,33 @@ def fig4_forest(summary):
         for m, v in zip(MAPS, med):
             ax.plot([v], [ys[MAPS.index(m)] + (k - 0.5) * off], marker, color=INK if k == 0 else GRAY,
                     markerfacecolor="white" if k == 1 else INK, markersize=4)
+    thr_rows = {}
     for i, m in enumerate(MAPS):
-        th = p1[m]["threshold_steps"]
-        ax.plot([th, th], [i - 0.34, i + 0.34], ":", color=GRAY, linewidth=0.8)
+        ref20 = 0.20 * p1[m]["reference_median_ttf"]
+        mde = p1[m]["mde_steps"]
+        actual = max(ref20, mde)
+        thr = p1[m]["threshold_steps"]
+        if abs(actual - thr) > 1e-6:
+            raise SystemExit("阈值定义不一致: %s actual=%.3f threshold_steps=%.3f" % (m, actual, thr))
+        thr_rows[m] = {"mde": mde, "ref20": ref20, "actual": actual}
+        ax.plot([mde, mde], [i - 0.36, i + 0.36], ":", color=INK, linewidth=0.8)
+        ax.plot([ref20, ref20], [i - 0.36, i + 0.36], "--", color=GRAY, linewidth=0.7)
+        ax.plot([actual, actual], [i - 0.28, i + 0.28], "-.", color="0.25", linewidth=1.0)
     ax.axvline(0, color=INK, linewidth=0.6)
     ax.set_yticks(ys)
     ax.set_yticklabels(MAPS)
     ax.set_xlabel("median $\\Delta$TTF (steps), positive = RL slower")
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2,
-              fontsize=6.4, handlelength=1.4)
+    from matplotlib.lines import Line2D
+    handles = [Line2D([0], [0], marker="o", color=INK, linestyle="none", markersize=4, label="P1 DQN - greedy"),
+               Line2D([0], [0], marker="s", color="none", markerfacecolor="white", markeredgecolor=GRAY,
+                      markersize=4, label="P2 SAC - greedy"),
+               Line2D([0], [0], color=INK, linestyle=":", linewidth=0.8, label="MDE (80% power)"),
+               Line2D([0], [0], color=GRAY, linestyle="--", linewidth=0.7, label="20% x reference median"),
+               Line2D([0], [0], color="0.25", linestyle="-.", linewidth=1.0, label="actual = max(MDE, 20%)")]
+    ax.legend(handles=handles, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.30),
+              ncol=3, fontsize=6.2, handlelength=1.6, columnspacing=1.0)
     ax.set_xlim(-5, 165)
-    # M5 删失注记（数字由 CSV 计算，见下）
-    return fig, ax
+    return fig, ax, thr_rows
 
 
 def _censoring_counts(tag, cond, algo, map_id, ckpt_suffix=FINAL):
@@ -415,7 +430,7 @@ def _censoring_counts(tag, cond, algo, map_id, ckpt_suffix=FINAL):
 
 
 def fig4_forest_with_note(summary):
-    fig, ax = fig4_forest(summary)
+    fig, ax, thr_rows = fig4_forest(summary)
     cnt = _censoring_counts(GATE2, "C0", "dqn", "M5")
     total_c = sum(c for c, _ in cnt)
     total_n = sum(n for _, n in cnt)
@@ -433,7 +448,8 @@ def fig4_forest_with_note(summary):
                           "P2": summary["primary"]["P2"]["by_map"][m]["median_delta"],
                           "P2_ci95": summary["primary"]["P2"]["by_map"][m]["ci95"],
                           "threshold": summary["primary"]["P1"]["by_map"][m]["threshold_steps"]}
-                      for m in MAPS}}
+                      for m in MAPS},
+            "thresholds": thr_rows}
     _add_manifest("fig4", "Main forest: CRN-paired Delta TTF by map (final checkpoint)", path,
                   [GATE2_SUMMARY,
                    os.path.join(GATE2, "C0__dqn__s0", "episodes.csv")],
@@ -579,11 +595,93 @@ def fig7_mde(verdict, prereg):
     return path
 
 
+# ---------------------------------------------------------------- fig A1
+def _pooled_censoring(tag, cond, map_id, algos=ALGOS, seeds=TRAIN_SEEDS):
+    n = c = 0
+    for algo in algos:
+        for sd in seeds:
+            path = os.path.join(tag, "%s__%s__s%d" % (cond, algo, sd), "episodes.csv")
+            method = "%s:%s:%s" % (cond, algo, FINAL)
+            for r in _read_csv(path):
+                if r["method"] == method and r["map"] == map_id:
+                    n += 1
+                    c += int(r["censored"])
+    return c, n
+
+
+def figA1_p5_energy(summary):
+    p5 = summary["primary"]["P5"]["by_map"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7),
+                             gridspec_kw={"width_ratios": [1.25, 1.0]})
+    ax = axes[0]
+    ys = np.arange(len(MAPS))
+    med = [p5[m]["median_delta"] for m in MAPS]
+    lo = [p5[m]["median_delta"] - p5[m]["ci95"][0] for m in MAPS]
+    hi = [p5[m]["ci95"][1] - p5[m]["median_delta"] for m in MAPS]
+    ax.axvline(0, color=GRAY, linewidth=0.6)
+    ax.errorbar(med, ys, xerr=[lo, hi], fmt="o", color=INK, markersize=4, capsize=2,
+                linewidth=0.8, linestyle="none")
+    ax.set_yticks(ys)
+    ax.set_yticklabels(MAPS)
+    ax.set_xlabel("median $\\Delta$TTF (steps), $C4_{1.5}$ - C0")
+    ax.set_xlim(-80, 12)
+    c0 = [_pooled_censoring(GATE2, "C0", m) for m in MAPS]
+    c4 = [_pooled_censoring(GATE2, "C4_1.5", m) for m in MAPS]
+    r0 = [c / float(n) for c, n in c0]
+    r4 = [c / float(n) for c, n in c4]
+    ax.annotate("M5 = %.0f:\ncensoring %.1f%% vs %.1f%%"
+                % (p5["M5"]["median_delta"], 100.0 * r4[-1], 100.0 * r0[-1]),
+                xy=(p5["M5"]["median_delta"], ys[-1]), xytext=(-58, ys[-1] - 0.75),
+                fontsize=5.6, color=GRAY,
+                arrowprops=dict(arrowstyle="-", color=GRAY, linewidth=0.5))
+
+    ax = axes[1]
+    w = 0.36
+    xs = np.arange(len(MAPS))
+    ax.bar(xs - w / 2, r0, width=w, color="white", edgecolor=INK, hatch="///", linewidth=0.5,
+           label="C0 (2.5x)")
+    ax.bar(xs + w / 2, r4, width=w, color=INK, edgecolor=INK, linewidth=0.5,
+           label="$C4_{1.5}$ (1.5x)")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(MAPS)
+    ax.set_ylim(0, 1.0)
+    ax.set_ylabel("censoring rate")
+    ax.legend(frameon=False, fontsize=6.0, loc="upper left", handlelength=1.2)
+    fig.subplots_adjust(wspace=0.30)
+    path, _ = _save(fig, "figA1_p5_energy.pdf")
+    nums = {}
+    for i, m in enumerate(MAPS):
+        nums[m] = {"median_delta": p5[m]["median_delta"], "ci95": p5[m]["ci95"],
+                   "censoring_c0": r0[i], "censoring_c4_1_5": r4[i],
+                   "n_c0": c0[i][1], "n_c4_1_5": c4[i][1]}
+    _add_manifest("figA1", "Appendix: P5 energy-budget contrast (C4_1.5 vs C0) and censoring", path,
+                  [GATE2_SUMMARY,
+                   os.path.join(GATE2, "C0__dqn__s0", "episodes.csv"),
+                   os.path.join(GATE2, "C4_1.5__dqn__s0", "episodes.csv")],
+                  {"n_per_map_arm": c0[0][1]}, nums)
+    return path
+
+
 # ---------------------------------------------------------------- main
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--figs", default="", help="逗号分隔的子集，如 fig4,figA1；缺省为全部")
+    args = ap.parse_args()
+    wanted = [x.strip() for x in args.figs.split(",") if x.strip()]
+    order = ["fig1", "fig2", "fig3", "fig4", "fig5", "fig6", "fig7", "figA1"]
+    for w in wanted:
+        if w not in order:
+            raise SystemExit("未知图 id: %s（可选 %s）" % (w, ",".join(order)))
+    rebuild = set(wanted) if wanted else set(order)
+
     os.makedirs(OUT_DIR, exist_ok=True)
     plt.rcParams.update(STYLE)
     rows = _check_rows()
+    manifest_path = os.path.join(OUT_DIR, "manifest.json")
+    if os.path.exists(manifest_path):
+        old = _json(manifest_path)
+        MANIFEST["figures"] = [f for f in old.get("figures", []) if f["id"] not in rebuild]
     env_cfg = load_config(os.path.join(REPO, "config", "env", "continuous_square.yaml"))
     obs_cfg = env_cfg.get("obs", {})
     gate2_cfg = load_config(os.path.join(REPO, "config", "suites", "gate2.yaml"))
@@ -594,19 +692,27 @@ def main():
     verdict = _json(GATE1_VERDICT)
     prereg = _json(PREREG)
 
-    a = fig1_protocol(env_cfg, obs_cfg, gate2_cfg, maps_cfg)
-    b = fig2_maps(maps, maps_meta)
-    c = fig3_trajectories(maps)
-    d = fig4_forest_with_note(summary)
-    e = fig5_failure_modes()
-    f = fig6_f1_vs_c0()
-    g = fig7_mde(verdict, prereg)
+    builders = {
+        "fig1": lambda: fig1_protocol(env_cfg, obs_cfg, gate2_cfg, maps_cfg),
+        "fig2": lambda: fig2_maps(maps, maps_meta),
+        "fig3": lambda: fig3_trajectories(maps),
+        "fig4": lambda: fig4_forest_with_note(summary),
+        "fig5": lambda: fig5_failure_modes(),
+        "fig6": lambda: fig6_f1_vs_c0(),
+        "fig7": lambda: fig7_mde(verdict, prereg),
+        "figA1": lambda: figA1_p5_energy(summary),
+    }
+    made = []
+    for fid in order:
+        if fid in rebuild:
+            made.append(builders[fid]())
+    MANIFEST["figures"].sort(key=lambda f: order.index(f["id"]))
     MANIFEST["data_checks"] = rows
     MANIFEST["style"] = {"pdf_fonttype": 42, "dpi_equiv": 300,
                          "grayscale_safe": "line style + marker + hatch"}
-    with open(os.path.join(OUT_DIR, "manifest.json"), "w", encoding="utf-8") as fh:
+    with open(manifest_path, "w", encoding="utf-8") as fh:
         json.dump(MANIFEST, fh, ensure_ascii=False, indent=2)
-    for p in [a, b, c, d, e, f, g]:
+    for p in made:
         print("[fig] %s" % os.path.relpath(p, REPO))
     print("[manifest] paper/figures/manifest.json")
 
