@@ -660,3 +660,19 @@ experimenter 在 Gate 2 收尾前报三个阻挡项，我逐项核实：
 **30.6 E2 规则。** 新预注册 `docs/02-plan/gate2b-multimap-prereg.md`，冻结后才开跑；分析只做描述统计 + per-(map, eval_seed) 配对差值 95% CI；**不做 Holm、不写"显著"、不与 P1–P6 混表**；无论方向如实报告；不得据此修改 Gate 2 结论。
 
 **30.7 R2 审计义务。** R2 须同时审：Gate 2 本身、§28 的 17.5 h 提前开跑、§29 的预注册产物缺口、覆盖口径 `ttf` 语义（§29.6）、E1/E2 的 exploratory 标注是否守规。
+
+
+## §31 Gate 2b（E1/E2）裁决（2026-12-04）
+
+**31.1 复核通过。** 我按 (train_seed, map, eval_seed) 逐 run 配对、final checkpoint、删失用 steps 重算：DQN 每图中位 Δ = 0.0/0.0/**−2.0**/−1.0/0.0，SAC = 0.0/0.0/0.0/0.0/**−7.0**，与 `gate2b_summary.json` 逐位一致（每图 n=1500 = 5 训练 seed × 300 评估 seed）。注意：**跨训练 seed 先平均再差**会得到完全不同的量（DQN M3 −28.2），论文只能报预注册的那种（逐 run 配对池化），并注明估计量。
+
+**31.2 E2 假设不成立，但结论要写准。** 多图训练**改善分布内**（DQN M3 中位 47.5→27.0、成功率 .630→.791；M2 45→42），**但不消除分布外差距**（M4 113→97，仍比 greedy 慢约 40 步；SAC M4 83→88 反向）。因此不能写"多图训练无效"，只能写"训练分布覆盖修复的是分布内性能，不是几何泛化"。
+
+**31.3 三条处置**
+1. `prereg_commit` 字段：**不回填、不改 schema**。E2 的真实预注册 `755b86c` 已记在 `gate2b_summary.json` 的 `meta.prereg_commit` 与 suite config 里；per-run meta 的 `6e79c07` 是 Gate 2 硬编码值，论文引用 summary、不引用 per-run meta。
+2. dirty=true 的 8 个 run：**接受，不重跑**。证据：脏文件只有 `scripts/run_gate2.py`（driver）与未跟踪的 `scripts/gate2b_analyze.py`（分析器），训练路径 `envs/ algorithms/ trainers/ utils/` 全部干净；driver 改动只影响"如何启动"，不影响"训练什么"。**但**报出的路径 `cripts/run_gate2.py` 少了首字母，是 provenance 记录器的解析 bug（T-G2b-06），必须修——溯源数据不能带错的路径。
+3. E2 进论文 §9 描述性附录，措辞上限："在本设计下，多图训练未消除 M4 的 TTF 差距"；不得写"多图训练无效"，不得进 P1–P6 表。
+
+**31.4 论文主张定型。** 三轮实验（Gate 2 负结果 + E1 训练曲线 + E2 多图）共同支持一句：**在局部观测、单/少图训练下，学习型搜索策略只能在其训练过的地图上追平拿全图的覆盖规划器；换几何就退化，且退化不是"训练不够"（E1 到 200k 仍在改善但斜率趋平）也不是"地图太少"（E2）**。这是 benchmark + negative result，按 TAOLUN §4 的预案写。
+
+**31.5 下一步。** R2 审查（Gate 2 + §28/§29 + E1/E2 标注）→ Gate 3 边界与失败案例 → 写作。

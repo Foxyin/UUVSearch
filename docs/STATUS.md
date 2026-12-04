@@ -89,3 +89,5 @@
 - **Gate 1**：post-hoc protocol validation，已关闭。
 - **下一步**：第七轮（brief §20）= 预注册产物补入 → E1 训练进度诊断 → E2 多图训练（10 run，exploratory）→ R2 审查 → Gate 3 → 写作。
 - **禁止**：把 E1/E2 写进 confirmatory 判据；用 E2 结果修改 Gate 2 结论；P5/M5 的 −69 步读作效率提升。
+
+- **2026-12-04（晚）**：Gate 2b 完成（E1/E2，exploratory）。E2 未消除 OOD 差距（M4 113→97，仍慢于 greedy 约 40 步），分布内改善（M3 47.5→27.0）。见 decisions §31。下一步 = R2 → Gate 3。
