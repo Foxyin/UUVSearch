@@ -1,0 +1,554 @@
+{
+  "generated_at": "2026-12-04T23:53:12",
+  "command": "python scripts/paper_figures.py",
+  "figures": [
+    {
+      "id": "fig1",
+      "title": "Protocol overview",
+      "file": "paper/figures/fig1_protocol.pdf",
+      "sources": [
+        "config/maps.yaml",
+        "config/env/continuous_square.yaml",
+        "config/suites/gate2.yaml"
+      ],
+      "rows_used": {
+        "maps": 5
+      },
+      "numbers": {
+        "obs_dim_v1": 488,
+        "obs_dim_frontier": 465,
+        "actions": 5,
+        "sonar_range": 3,
+        "budget_mult": 2.5
+      },
+      "command": "python scripts/paper_figures.py"
+    },
+    {
+      "id": "fig2",
+      "title": "Evaluation maps M1-M5",
+      "file": "paper/figures/fig2_maps.pdf",
+      "sources": [
+        "docs/04-maps/maps_meta.json"
+      ],
+      "rows_used": {
+        "maps": 5
+      },
+      "numbers": {
+        "free_cells": {
+          "M1": 178,
+          "M2": 169,
+          "M3": 170,
+          "M4": 360,
+          "M5": 148
+        },
+        "L_cov": {
+          "M1": 35.6667,
+          "M2": 34.1667,
+          "M3": 34.3333,
+          "M4": 68.0,
+          "M5": 30.6667
+        }
+      },
+      "command": "python scripts/paper_figures.py"
+    },
+    {
+      "id": "fig3",
+      "title": "Trajectory comparison on M1 and M4 (eval seed 1000)",
+      "file": "paper/figures/fig3_trajectories.pdf",
+      "sources": [
+        "results/gate2_20261203/C0__dqn__s0/episodes.csv",
+        "results/gate2_cov_eval_c0/episodes.csv"
+      ],
+      "rows_used": {
+        "csv_rows": 15000
+      },
+      "numbers": {
+        "M1_greedy": {
+          "steps": 35,
+          "outcome": "success",
+          "cells": 30
+        },
+        "M1_dqn": {
+          "steps": 20,
+          "outcome": "success",
+          "cells": 18
+        },
+        "M4_greedy": {
+          "steps": 88,
+          "outcome": "success",
+          "cells": 80
+        },
+        "M4_dqn": {
+          "steps": 469,
+          "outcome": "censored",
+          "cells": 46
+        }
+      },
+      "command": "python scripts/paper_figures.py"
+    },
+    {
+      "id": "fig4",
+      "title": "Main forest: CRN-paired Delta TTF by map (final checkpoint)",
+      "file": "paper/figures/fig4_forest.pdf",
+      "sources": [
+        "results/gate2_20261203/gate2_summary.json",
+        "results/gate2_20261203/C0__dqn__s0/episodes.csv"
+      ],
+      "rows_used": {
+        "summary_rows": 10,
+        "P1_n_per_map": 1500
+      },
+      "numbers": {
+        "M5_censored_dqn": {
+          "count": 1111,
+          "n": 1500,
+          "per_run": [
+            {
+              "seed": 0,
+              "censored": 209,
+              "n": 300
+            },
+            {
+              "seed": 1,
+              "censored": 218,
+              "n": 300
+            },
+            {
+              "seed": 2,
+              "censored": 235,
+              "n": 300
+            },
+            {
+              "seed": 3,
+              "censored": 216,
+              "n": 300
+            },
+            {
+              "seed": 4,
+              "censored": 233,
+              "n": 300
+            }
+          ]
+        },
+        "delta": {
+          "M1": {
+            "P1": 0.0,
+            "P1_ci95": [
+              0.0,
+              1.0
+            ],
+            "P2": 0.0,
+            "P2_ci95": [
+              0.0,
+              0.0
+            ],
+            "threshold": 7.0
+          },
+          "M2": {
+            "P1": 11.5,
+            "P1_ci95": [
+              9.0,
+              15.0
+            ],
+            "P2": 5.0,
+            "P2_ci95": [
+              3.0,
+              7.0
+            ],
+            "threshold": 7.6
+          },
+          "M3": {
+            "P1": 20.0,
+            "P1_ci95": [
+              14.0,
+              28.5
+            ],
+            "P2": 8.0,
+            "P2_ci95": [
+              6.0,
+              12.0
+            ],
+            "threshold": 7.4
+          },
+          "M4": {
+            "P1": 56.0,
+            "P1_ci95": [
+              41.0,
+              70.0
+            ],
+            "P2": 26.5,
+            "P2_ci95": [
+              19.0,
+              33.0
+            ],
+            "threshold": 14.8
+          },
+          "M5": {
+            "P1": 139.0,
+            "P1_ci95": [
+              136.0,
+              142.0
+            ],
+            "P2": 146.0,
+            "P2_ci95": [
+              143.0,
+              150.0
+            ],
+            "threshold": 9.3
+          }
+        }
+      },
+      "command": "python scripts/paper_figures.py"
+    },
+    {
+      "id": "fig5",
+      "title": "Failure-mode composition (C0, final, 1500 episodes per map/algorithm)",
+      "file": "paper/figures/fig5_failure_modes.pdf",
+      "sources": [
+        "results/gate3_20261204/failure_modes.csv"
+      ],
+      "rows_used": {
+        "rows": 85
+      },
+      "numbers": {
+        "dqn": {
+          "M1": {
+            "A_energy": 0.154,
+            "C_slow_success": 0.182,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          },
+          "M2": {
+            "A_energy": 0.212,
+            "C_slow_success": 0.176,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          },
+          "M3": {
+            "A_energy": 0.37,
+            "C_slow_success": 0.18,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          },
+          "M4": {
+            "A_energy": 0.3487,
+            "C_slow_success": 0.1647,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          },
+          "M5": {
+            "A_energy": 0.7407,
+            "C_slow_success": 0.0967,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          }
+        },
+        "sac": {
+          "M1": {
+            "A_energy": 0.094,
+            "C_slow_success": 0.2093,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          },
+          "M2": {
+            "A_energy": 0.1133,
+            "C_slow_success": 0.2073,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          },
+          "M3": {
+            "A_energy": 0.1813,
+            "C_slow_success": 0.2133,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          },
+          "M4": {
+            "A_energy": 0.2073,
+            "C_slow_success": 0.1587,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          },
+          "M5": {
+            "A_energy": 0.686,
+            "C_slow_success": 0.126,
+            "B_steps": 0.0,
+            "D_other": 0.0
+          }
+        }
+      },
+      "command": "python scripts/paper_figures.py"
+    },
+    {
+      "id": "fig6",
+      "title": "Absolute success and censoring rates: C0 vs F1 on M4/M5",
+      "file": "paper/figures/fig6_f1_vs_c0.pdf",
+      "sources": [
+        "results/gate2_20261203/C0__dqn__s0/episodes.csv",
+        "results/f1_frontier_20261204/F1a__dqn__s0/episodes.csv",
+        "results/f1_frontier_20261204/F1b__dqn__s0/episodes.csv"
+      ],
+      "rows_used": {
+        "note": "C0 matched to train seeds 0-2; n=900 per bar (3 x 300 eval seeds)"
+      },
+      "numbers": {
+        "dqn": {
+          "C0": {
+            "M4": {
+              "success": 0.7388888888888889,
+              "censored": 0.2611111111111111,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.8,
+                0.2,
+                300
+              ]
+            },
+            "M5": {
+              "success": 0.2644444444444444,
+              "censored": 0.7355555555555555,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.30333333333333334,
+                0.6966666666666667,
+                300
+              ]
+            }
+          },
+          "F1a": {
+            "M4": {
+              "success": 0.5055555555555555,
+              "censored": 0.49444444444444446,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.48333333333333334,
+                0.5166666666666667,
+                300
+              ]
+            },
+            "M5": {
+              "success": 0.23222222222222222,
+              "censored": 0.7677777777777778,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.24333333333333335,
+                0.7566666666666667,
+                300
+              ]
+            }
+          },
+          "F1b": {
+            "M4": {
+              "success": 0.5044444444444445,
+              "censored": 0.4955555555555556,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.52,
+                0.48,
+                300
+              ]
+            },
+            "M5": {
+              "success": 0.2688888888888889,
+              "censored": 0.7311111111111112,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.19666666666666666,
+                0.8033333333333333,
+                300
+              ]
+            }
+          }
+        },
+        "sac": {
+          "C0": {
+            "M4": {
+              "success": 0.7911111111111111,
+              "censored": 0.2088888888888889,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.84,
+                0.16,
+                300
+              ]
+            },
+            "M5": {
+              "success": 0.3288888888888889,
+              "censored": 0.6711111111111111,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.2833333333333333,
+                0.7166666666666667,
+                300
+              ]
+            }
+          },
+          "F1a": {
+            "M4": {
+              "success": 0.7244444444444444,
+              "censored": 0.27555555555555555,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.5833333333333334,
+                0.4166666666666667,
+                300
+              ]
+            },
+            "M5": {
+              "success": 0.22111111111111112,
+              "censored": 0.7788888888888889,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.2,
+                0.8,
+                300
+              ]
+            }
+          },
+          "F1b": {
+            "M4": {
+              "success": 0.6211111111111111,
+              "censored": 0.3788888888888889,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.5033333333333333,
+                0.49666666666666665,
+                300
+              ]
+            },
+            "M5": {
+              "success": 0.24,
+              "censored": 0.76,
+              "n": 900,
+              "train_seeds": [
+                0,
+                1,
+                2
+              ],
+              "seed0": [
+                0.21,
+                0.79,
+                300
+              ]
+            }
+          }
+        }
+      },
+      "command": "python scripts/paper_figures.py"
+    },
+    {
+      "id": "fig7",
+      "title": "Gate 1 power: per-map MDE vs 20% x reference median",
+      "file": "paper/figures/fig7_mde.pdf",
+      "sources": [
+        "results/gate1_r1fix_20261203/gate1_verdict_v38.json",
+        "docs/02-plan/gate2_prereg.json"
+      ],
+      "rows_used": {
+        "maps": 5
+      },
+      "numbers": {
+        "M1": {
+          "mde_300": 5.2,
+          "threshold_20pct": 7.0,
+          "oracle_median": 35.0,
+          "sd": 32.15,
+          "n_pairs": 100
+        },
+        "M2": {
+          "mde_300": 5.06,
+          "threshold_20pct": 7.6,
+          "oracle_median": 38.0,
+          "sd": 31.29,
+          "n_pairs": 100
+        },
+        "M3": {
+          "mde_300": 4.8,
+          "threshold_20pct": 7.4,
+          "oracle_median": 37.0,
+          "sd": 29.65,
+          "n_pairs": 100
+        },
+        "M4": {
+          "mde_300": 9.57,
+          "threshold_20pct": 14.8,
+          "oracle_median": 74.0,
+          "sd": 59.18,
+          "n_pairs": 100
+        },
+        "M5": {
+          "mde_300": 8.61,
+          "threshold_20pct": 9.3,
+          "oracle_median": 46.5,
+          "sd": 53.24,
+          "n_pairs": 100
+        }
+      },
+      "command": "python scripts/paper_figures.py"
+    }
+  ],
+  "data_checks": {
+    "gate1_episodes": 3500,
+    "gate1_coverage": 1500,
+    "gate2_cov_eval": 4500
+  },
+  "style": {
+    "pdf_fonttype": 42,
+    "dpi_equiv": 300,
+    "grayscale_safe": "line style + marker + hatch"
+  }
+}
