@@ -818,3 +818,24 @@ experimenter 因沙箱限制无法用独立窗口，最终用 DSH 后台 job 完
 
 ### 36.4 入库与分支
 - 两份草稿提交到 `main`（作者 writer，owner 代提交），后续 writer 在 `main` 续写；实验角色继续在 `feat/gate1-protocol`，两者文件集不重叠（`paper/**` vs `envs/algorithms/scripts/config`）。
+
+## 37. 论文 §5 与表 3/4 的核验、生成器入库与 pooled 阈值口径（2026-12-05，owner）
+
+### 37.1 §5 初稿核验（逐项对 CSV/表）
+- T3：M1 P1 0.0 [0.0,1.0] / P2 0.0 [0.0,0.0]，阈值 7.0；M2–M5 P1 11.5/20.0/56.0/139.0，P2 5.0/8.0/26.5/146.0；删失 DQN 15.4/21.2/37.0/34.9/74.1%，SAC 9.4/11.3/18.1/20.7/68.6%，greedy 全 0。与 CSV 复算一致。
+- boundary：P1 倍数 0.00/1.51/2.70/3.78/14.95，P2 0.00/0.66/1.08/1.79/15.70；M5 的 139/9.3 = 14.95 与 74.1%（1111/1500）已核。
+- cases_v2：8 条学习体 185–187 步、浪费 97.9–99.5%、覆盖 6.1–14.2%、重访 180–183；greedy 对照 122 步/96.6%/33 次——与 §5.3 一致；选择规则为 normalized wasted、非随机抽样，稿中已声明。
+- failure_modes：85 行中 B、D 恒 0，A 在 80 行非零（5 行 greedy 为 0），M5 C0/DQN 0.741，与 §5.3 一致。
+
+### 37.2 生成器入库（可复现性）
+- 新增 `scripts/paper_tables.py`（由 writer 的 `.tmp/gen_paper_tables.py` 整理），输入 `results/gate2_20261203/gate2_summary.json`，输出 T3/T4；带 6 组比较与样本量断言（7500/7500/7500/7500/15000/7500），不重算统计量，只格式化。
+- 重生成后**仅 provenance 与阈值说明变化，全部数值逐位不变**（T3 改 2 行、T4 改 2 行）。
+- `scripts/gate2_analyze.py` 仍在 `feat/gate1-protocol`；表头 provenance 已写明分支，避免“仓库里找不到生成器”的审计断点。
+
+### 37.3 pooled 阈值口径（预注册缺项）
+- `gate2_prereg.json` 只冻结逐图阈值（7.0/7.6/7.4/14.8/9.3），**没有定义 pooled 阈值**；analyzer 的实现是 `ref_pooled = median(参照) = 38.0`、`mde_pooled = median(MDE) = 5.2`、阈值 `max(0.2×38.0, 5.2) = 7.6`。
+- 处置：不修改预注册（冻结不可改），在 T4 表头写明该口径属“定义于 decisions 37、非预注册”，并在 §5.1 增加一句鲁棒性说明。
+- 鲁棒性：若改用最保守的逐图最大阈值 14.8，P1（28.5）仍超，**P2（15.0）仅超 0.2 步**；故 P2 的 pooled 结论不稳健，逐图行（M3–M5 均超）才承担该主张。
+
+### 37.4 角色记录
+- writer 已写 `协作/记录/writer-2026-12-05-method-protocol-results.md` 并在 `协作/记录/README.md` 第 38 行加索引——首轮“记录缺失”已闭环；experimenter 的 figA2 记录同轮已写。
