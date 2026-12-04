@@ -79,3 +79,13 @@
 1. 读本页 + `docs/02-plan/plan-2026-11-28.md`（v3.12）+ `docs/03-decisions/` §20–§24。
 2. `git log --oneline -5` 看 `main`；`feat/gate1-protocol` 看代码进度。
 3. 下一步：确认前置准备 → 检查 gate2-launch-checklist.md → 2026-12-04 01:08 后开训（§19）。
+
+
+---
+
+## 2026-12-04 更新（Gate 2 判定后）
+
+- **Gate 2 已完成**（80/80，`results/gate2_20261203`）。结论：分布内打平（M1 Δ=0.0）、分布外崩塌（M4 +56/+26.5，M5 +139/+146）。详见 decisions §30。
+- **Gate 1**：post-hoc protocol validation，已关闭。
+- **下一步**：第七轮（brief §20）= 预注册产物补入 → E1 训练进度诊断 → E2 多图训练（10 run，exploratory）→ R2 审查 → Gate 3 → 写作。
+- **禁止**：把 E1/E2 写进 confirmatory 判据；用 E2 结果修改 Gate 2 结论；P5/M5 的 −69 步读作效率提升。
