@@ -114,3 +114,12 @@
 - **待修**：fig4 三条虚线缺图例（T-FIG-02）；P5 附录图 Fig A1 待补。
 - **下一步**：reviewer 结构预审 outline（只审叙事与 claim 强度）→ writer 写 Method/Protocol/Results → 修图 → R3 投稿预审。
 - **禁止**：在正文写「F1 证明前沿势有害」（只是本设计下无效）；把 fig6 的 3-seed 数字当全 5 seed 结论；把课程材料写成实船验证。
+
+
+## 2026-12-05 晚：结构预审完成、outline v2、图件补齐
+
+- **reviewer 结构预审**：主线成立、证据基本匹配；必改 3（去因果化、补 C0 / 拆 C3、Fig.3 降 illustrative）已全部改入 `paper/outline.md` v2；两条建议（E1/E2 独立成节、判据台账进附录 T.A2）已采纳。
+- **图件补齐**：`fig4` 三条阈值线加图例（MDE / 20% / actual，后两者五图重合，caption 说明不偏移）；新增 `figA1_p5_energy`（P5 Δ 与删失率并列）；其余 6 图字节未变；tests 11/11。
+- **记录**：experimenter 已补图件轮记录；owner 记录 `owner-20261205-paper-skeleton.md`。
+- **下一步**：writer 写 Method（§3）+ Protocol（§4）→ Results（§5.1–5.3）→ F1/Exploratory → Related/Intro/Discussion；写作前补 Fig.A2（E1 训练曲线）。
+- **禁止**：在正文写因果归因句；把 Fig.3 当证据；把 P5 的 −69 读作效率。
