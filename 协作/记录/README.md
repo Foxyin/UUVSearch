@@ -41,6 +41,7 @@
 | 2026-12-05 | writer | §2 Related Work + §1 Introduction/Abstract 初稿 | §2 四小节各 5 句（880 词，12 个白名单引用）；§1 含 Abstract 215 词、Intro 776 词；04/08 修订数统一为十版（八次改判据） | `writer-2026-12-05-related-intro.md` |
 | 2026-12-05 | writer | 五处修正 + 附录 A/B + 标题元数据 | 修订数统一为九版（八次改判据）；恢复 stone2016/christodoulou2019 并留两个 CIT-TODO；附录 A 平台表全标 estimate、附录 B T.A2 九行含 ⚠、frontmatter 3 标题/6 关键词 | `writer-2026-12-05-appendix.md` |
 | 2026-12-05 | writer | 附录 A 末段修订 + changelog 清理 + cover letter | 末段换 owner 给定 90 m vs 2 m 句并在表注补同口径；04/08 changelog 删 earlier ten 行；cover letter 257 词含 a/b/c 三要素 | `writer-2026-12-05-cover-letter.md` |
+| 2026-12-05 | writer | 全文一致性核对（只读） | 14 条问题（P0 4/P1 7/P2 3）：held-out 过度概括、7,500 vs 15,000、claim/condition 标签撞名、F1 held-out 过度概括；附录 B 新旧数字并存 | `writer-2026-12-05-consistency.md` |
 
 ## 记录缺口（2026-12-03 审计）
 

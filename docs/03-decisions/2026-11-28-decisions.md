@@ -927,3 +927,28 @@ experimenter 因沙箱限制无法用独立窗口，最终用 DSH 后台 job 完
 1. writer：全文一致性自检（数字/术语/图表引用/claim check/禁写词），出一份 `paper/draft/13_consistency.md` 报告，不改数字。
 2. owner：建 `paper/refs.bib`（已核实条目优先，两条待作者）。
 3. 待老师定刊 → 填占位 → LaTeX → R3 全文审 → 投稿。
+
+## 40. 一致性问题裁（2026-12-05）
+
+### 40.1 P0 四条
+1. **claims 改名 K0–K3b**。原 C0–C3b 与实验条件 C0–C4/C0c/C3c 撞名，审稿人无法区分。改法：全文把"主张/claim"标签改为 `K0`（协议与基准）、`K1`（M1 打平）、`K2`（M2–M5 扩大）、`K3a`（观察）、`K3b`（解释），并在 §1 首次出现处写一句 "findings are K0–K3b; experimental conditions are C0–C4 and are cited with their tier suffix"。条件标签**不动**。
+2. **"held-out 全面更慢"过宽**。M2/SAC 在冻结口径下不可区分。§1 与 §9 各限定一次：对 DQN 为 M2–M5，对 SAC 为 M3–M5（M2 例外单独一句）。
+3. **§5.1 的 n 写法错**。改 "7,500 paired episodes unless noted (P5 uses 15,000)"。
+4. **F1 "在 held-out 上变差"过宽**。F1b 在 M2/M3 描述性改善、M5 接近 C0。限定为 M4 与在 M5 上退化的臂；保留"最直接的修复没有帮助"这一句（它有 F1-C3 3/4 与 M4 证据）。
+
+### 40.2 P1/P2 处置
+- `coverage_reference` 三名一物 → §4.2 定义，首次给别名，其后统一用 `coverage_reference`。
+- `C4_1.5/C4_4.0` 首次出现处补 "tight / loose budget" 定义。
+- 附录 B：表下加两行 glossary（1a/1b/2a/2b/1a-prime/RMST/oracle_TTF/L_plan/L_ach）；v3.11 note 改为 "analysis plan documented before recomputation; data already collected (⚠)"；数字统一为观测值 **9.09–32.37%** 与 **14.18%**，17% 明确标为 "criterion, not observation"。
+- 交叉引用：Fig. 4 进 §5.1、Fig. 7 进 §4.3；**删掉 Table 5/6 的引用**（T5/T6 已决定不做），outline 同步删。
+- 正文里的 `decisions 31/32/33`、`manifest figA2`、CSV 文件名、`paper/tables/` 路径 → 改成 Table/Figure/Appendix 引用；溯源信息集中移到 `paper/draft/13a_provenance.md`（不进论文）。
+- Intro 的 C1–C3 虚警句改为"在 C1–C3 中声呐会漏检；在 C3 中还会产生虚警接触"。
+- 数字格式统一（139 steps / 74.1% / 200,000 / 7,500 / coverage_greedy / Table A2）；outline 里 "eight revisions" 同步为 nine（八次改判据、九行台账）。
+
+### 40.3 缺表
+Table 1（仿真参数）与 Table 2（地图统计）由 experimenter 用 `config/` 与 `docs/04-maps/maps_meta.json` 生成，进 `paper/tables/T1_simulator.md`、`T2_maps.md`，并在 `scripts/paper_tables.py` 增加 `--tables T1,T2`；writer 只引用不生成。
+
+### 40.4 不改的
+- 已核一致的项（14.95×、74.1%、1,111/1,500、M1 tie、claim check 五行、禁写词 0）不动。
+- `[[CIT-TODO]]` 两条继续留占位，等定刊前补作者。
+
