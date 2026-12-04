@@ -952,3 +952,10 @@ Table 1（仿真参数）与 Table 2（地图统计）由 experimenter 用 `conf
 - 已核一致的项（14.95×、74.1%、1,111/1,500、M1 tie、claim check 五行、禁写词 0）不动。
 - `[[CIT-TODO]]` 两条继续留占位，等定刊前补作者。
 
+### 40.5 T1/T2 的再生分支（2026-12-05）
+
+- T1/T2 已随 `9300d71` 进 main，内容与 feat 分支生成的一致（M4 360 free / L_cov 68.00、M5 148 free / L_cov 30.67、M5 障碍率 0.422 标 `n/a` 因 maze 生成器不取该键）。
+- 但 `scripts/paper_tables.py --tables T1,T2` 在 **main 上跑不了**：`config/maps.yaml` 只存在于 `feat/gate1-protocol`（Phase 0 产物）。处置：不把 Phase 0 配置合并到 main；在 T1/T2 的再生说明与 `docs/STATUS.md` 写明"T1/T2 在 `feat/gate1-protocol` 上再生"，表内容本身已入 main 并随稿冻结。
+- T1 的 "code constant" 标注**接受**（五档动作集、遮挡规则、488 维观测在 yaml 中无键），但标签改为 "code constant (no config key)"，避免读者误以为配置缺失是疏漏。
+- T2 的 11 列在排版时裁到 9 列（Source 列移表注），数据不变。
+
