@@ -743,3 +743,29 @@ F1 结果不得回写 Gate 2 的 P1–P6；F1 失败即失败，不允许追加 
 
 ### 33.5 偏离记录
 experimenter 因沙箱限制无法用独立窗口，最终用 DSH 后台 job 完成（brief 写的是不要用）。结果完整性不受影响（12/12 + provenance 齐），记一处流程偏离。
+
+
+---
+
+## 34. 论文骨架、图件口径与一次 git 事故（2026-12-05）
+
+### 34.1 三项口径（owner 定，已写入 outline 与图注要求）
+1. **fig6 主口径 = 匹配 3 个训练 seed（CRN）**：C0 与 F1 用同一批 train seeds 0–2，n=900/柱；seed 0 的 `0.80 vs 0.483` 只作图内一行示例，避免把“全 5 seed 的 C0”与“3 seed 的 F1”混比。全 5 seed 的 C0 数字留在 Table 2。
+2. **fig4 的 M5 删失注记**：图内保留一行（`M5 censored: DQN 233/300`），完整说明（合并 1111/1500）进 caption；不改成单列文字——那会让人以为 M5 被特殊处理。
+3. **P5（能量 1.5×）**：正文只写“不可区分 + 删失伪影”，图放附录 **Fig A1**，纵轴或注释必须同时给删失率；正文不得出现“更快（−69 步）”。
+
+### 34.2 图件核验
+- `paper/figures/manifest.json` 有 7 图、每图记来源 CSV/JSON、行数、数值、生成命令与断言；`scripts/paper_figures.py` 开头断言各 run 行数，不符即退出。抽查 fig4 的 Δ 与引擎复算一致（0/11.5/20/56/139）。
+- **必修**：fig4 的三条竖直虚线没有图例/标注（读者无法判断是 MDE、阈值还是 20% 参照线）→ T-FIG-02。
+- 可接受：fig1 用 matplotlib（数据驱动；topconf-figure 依赖 scene.json，不适合本图）；fig5/fig6 是比例量、无 CI，需在图注说明。
+
+### 34.3 git 事故（owner 责任）
+- 现象：`.tmp/owner-wt` 的 worktree 注册失效（`git worktree list` 标 `prunable`，但仍占着 `main`）。在该目录执行的提交被解析到主仓库工作区与 `feat/gate1-protocol` 分支，docs commit 落到 feature 分支；`paper/outline.md` 因位于被忽略的 `.tmp/` 下未进任何提交。
+- 修复：`git cherry-pick --abort` → `git worktree prune` → `git switch main` → `cherry-pick` 材料提交 → 从 `.tmp/owner-wt/paper/outline.md` 复制回 `paper/` 后单独提交 → `git branch -f feat/gate1-protocol 4e69572`（把误落的 docs 提交从 feature 分支摘除）→ push main。
+- 纪律：**文档提交前必须 `git rev-parse --show-toplevel` 等于仓库根**；不在 `.tmp/` 下建 worktree 做提交；共享工作区里 owner 只做文档、不碰 feature 分支。
+
+### 34.4 论文材料
+- `paper/materials/` 收 12 份 + INDEX：平台动力学脚本、池试大纲、硬件/传感器规格、4 张自有照片、5 篇文献笔记。他人论文图 0 张、教材翻拍 12 张、课程仿真图 7 张、无关文献 14 篇均未复制。
+- 附录 A 压到半页：平台参数表 + 至多 1 张照片；尺寸是估算值，正文只写“约 1 m 级”，不得写成实测。
+- 课程讲义 docx（925 KB + 1.2 MB）**不入库**（版权）：本地保留，`.gitignore` 已加 `paper/materials/**/*.docx`。
+- 待用户补：长/径/质量/单推推力四项实测、高分辨率原图、课程材料引用许可。

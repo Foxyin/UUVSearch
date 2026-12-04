@@ -102,3 +102,15 @@
 - **F1 已获批**（用户 2026-12-04）：`docs/02-plan/f1-frontier-prereg.md`（全局访问图 7×7 + 前沿势 PBRS，465 维，12 run）。
 - 论文定位：现包够 OCEANS/JMSE；F1 成功则冲 OE（"diagnosis + fix"）。
 - 下一步：F1 实现与跑数（T-F1-01…03）。
+
+
+## 2026-12-05：F1 关闭、论文骨架与图件就位
+
+- **F1 判 FAIL 并关闭**（decisions §33）：`C0 dqn M4` 成功率 0.80 → `F1a` 0.483（SAC 0.84 → 0.583），M1 几乎不动；不追加 run、不再改观测。论文主张收敛为「本协议下学习型搜索没有超过覆盖规划器，问题不在奖励形状」。
+- **Gate 3 已完成**（`results/gate3_20261204/`）：边界热图、失败模式表（`B_steps`/`D_other` 恒 0，只有 `A_energy` 与 `C_slow_success`）、9 个重选案例。
+- **论文骨架**：`paper/outline.md` v1（6.8 KB）——一句话主张 + C1–C3、8 章字数预算、claim→evidence 映射、7 图 6 表、十条披露。
+- **图件**：`paper/figures/fig1–fig7`（PDF+PNG）+ `manifest.json` + `scripts/paper_figures.py`，已并入 main。
+- **材料**：`paper/materials/`（INDEX + 12 份），课程 docx 不入库。
+- **待修**：fig4 三条虚线缺图例（T-FIG-02）；P5 附录图 Fig A1 待补。
+- **下一步**：reviewer 结构预审 outline（只审叙事与 claim 强度）→ writer 写 Method/Protocol/Results → 修图 → R3 投稿预审。
+- **禁止**：在正文写「F1 证明前沿势有害」（只是本设计下无效）；把 fig6 的 3-seed 数字当全 5 seed 结论；把课程材料写成实船验证。
