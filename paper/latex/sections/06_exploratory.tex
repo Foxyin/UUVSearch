@@ -4,7 +4,7 @@ Gate 2 and Gate 3 leave two alternative explanations for the held-out gap that t
 
 \subsection{Training progress (E1)}
 
-E1 evaluates DQN and SAC checkpoints at four training steps, 20,000, 60,000, 100,000, and 200,000, on M1 and M4, with 300 evaluation episodes per checkpoint (Fig.~\ref{fig:e1}). Only these four checkpoints were evaluated. The intermediate checkpoints at 40,000 through 180,000, and maps M2, M3, and M5, were not evaluated, so the curves are a sparse sample of training progress rather than a full trajectory.
+E1 evaluates DQN and SAC checkpoints at four training steps, 20,000, 60,000, 100,000, and 200,000, on M1 and M4, with 300 evaluation episodes per checkpoint (Fig.~\ref{fig:e1}). The checkpoints come from training seed 0; because a single training run underlies them, their medians are not directly comparable to the five-seed pooled medians in the main tables. Only these four checkpoints were evaluated. The intermediate checkpoints at 40,000 through 180,000, and maps M2, M3, and M5, were not evaluated, so the curves are a sparse sample of training progress rather than a full trajectory.
 
 On M1 the KM median time to find falls from 35.0 to 28.0 steps for DQN and from 55.0 to 25.0 steps for SAC between 20,000 and 200,000 (Fig.~\ref{fig:e1}). On M4, DQN moves from 120.0 to 108.0, then to 133.0, and finally to 95.0 steps; the curve is non-monotonic, with the 100k checkpoint worse than both its predecessor and its successor (Fig.~\ref{fig:e1}). SAC on M4 falls from 163.0 to 145.0, 101.0, and 87.0 steps (Fig.~\ref{fig:e1}). Censoring on M4 is also non-monotonic for DQN, moving through 26.3, 27.7, 38.7, and 20.0 percent across the four checkpoints (Fig.~\ref{fig:e1}).
 
@@ -16,7 +16,7 @@ E2 trains the same agents on a rotating set of M1--M3 for 200,000 steps and eval
 
 The estimand must be stated because it changes the apparent result. The paired estimator above is the pre-registered one. If one first averages the per-seed medians and then differences, DQN on M3 yields $-28.2$ steps, a different quantity that describes between-seed variation rather than a paired change. The two estimates must not be mixed, and only the paired one is reported here.
 
-Under the paired estimator, the changes are at most one to two steps on M1 to M4 and seven steps on M5 for SAC. The held-out M4 difference is not reduced. In this design, multi-map training did not eliminate the M4 TTF gap. The M5 SAC value is a single-map point estimate under high censoring and does not reverse the M4 result. We do not read E2 as evidence that map diversity solves the generalization problem, nor as evidence that it cannot; with ten exploratory runs and no threshold, the block only bounds what this amount of map diversity changes.
+Under the paired estimator, the changes are at most one to two steps on M1 to M4 and seven steps on M5 for SAC. The held-out M4 difference shrinks by at most one step, far short of closing the gap. In this design, multi-map training does not remove the out-of-distribution gap on M4. The M5 SAC value is a single-map point estimate under high censoring and does not reverse the M4 result. We do not read E2 as evidence that map diversity solves the generalization problem, nor as evidence that it cannot; with ten exploratory runs and no threshold, the block only bounds what this amount of map diversity changes.
 
 % Claim check (Section 6), kept from the draft:
 %   1. Supports the bound on the training-budget explanation: on M1 and for SAC

@@ -13,10 +13,11 @@ Coverage path planning requires a path that visits every reachable cell, or a sp
 \subsection{Underwater target search and deep reinforcement learning}
 
 Deep reinforcement learning supplies the learned agents: value-based methods learn action values from high-dimensional observations \cite{mnih2015}, and maximum-entropy actor-critic methods optimize a stochastic policy with an entropy bonus \cite{haarnoja2018}; discrete-action variants keep that objective with a categorical policy, which is the form used here for the five-heading action set \cite{christodoulou2019}. For underwater vehicles these methods inherit motion and control constraints that the standard marine-craft framework models explicitly \cite{fossen2011}, and learned controllers in this line often receive image-like observations and an end-to-end reward, which makes the policy sensitive to the sensing model. Studies of learned underwater search vary widely in sensing modality, target model, action space, and evaluation budget, so their results are difficult to compare across papers, as reviews of underwater target search and multi-vehicle coverage planning also note. The present study narrows the setting deliberately to one vehicle, a static target, a range-limited sonar, a fixed grid action set, and a search-only objective, and it holds the budget and evaluation seeds fixed across methods. The result is therefore a statement about this configuration, not about learned search in general, and the benchmark reports it against a full-information coverage planner whose information advantage is stated explicitly.
-% TODO: add citations for the underwater target-search review and the
-% multi-vehicle coverage-planning review.  The manuscript draft holds
-% placeholders for both (underwater-search-review, multi-uuv-ccpp); no
-% reference was invented here.
+% TODO: citations pending the literature project; keys reserved here:
+% [[CIT:uw-drl-search]] and [[CIT:uw-coverage]].  The draft holds the same
+% two keys at this sentence; no reference was invented for this build.
+% Insert \cite{uw-drl-search} and \cite{uw-coverage} when metadata arrive.
+% Draft placeholder keys now also live in paper/draft/02_related.md.
 
 \subsection{Evaluation rigor and preregistration}
 

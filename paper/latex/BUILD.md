@@ -23,7 +23,7 @@ latexmk -pdf -interaction=nonstopmode main.tex
 | Item | Value |
 |---|---|
 | Build status | success, `latexmk` exit 0 |
-| Output | `main.pdf`, 679 KB |
+| Output | `main.pdf`, 681 KB |
 | Pages | 24 |
 | LaTeX errors (`^! `) | 0 |
 | LaTeX warnings | 0 |
@@ -42,6 +42,21 @@ The rebuild after these edits reports 24 pages, 0 errors, 0 warnings, and
 0 overfull boxes; the underfull count is now 51. Line numbers for the
 change log are in `paper/draft/14_revision_log.md` §4.
 
+Revision note (2026-12-05, P0-5 + R3 P1/P2 pass): the Data and Code
+Availability section now references the submission tag (`v1.0-submission`),
+states that the untracked run directories are regenerated from
+`config/suites/gate2.yaml` by `scripts/run_gate2.py`, states the
+private-during-review / public-on-acceptance status, and carries a
+`[[DATA-DOI]]` placeholder for the CSV deposit. Appendix B gains Table A3
+with the best-checkpoint pooled comparisons (values taken only from
+`gate2_summary.json`'s `appendix_best` field); the v3.4 ledger row's 1a
+summary is corrected to the split-half criterion; Section 2 carries the
+two reserved citation keys in comments; Section 6 separates the E1 seed-0
+caveat from the E2 precision fix; Table 4's note no longer calls 38.0 a
+"steady-state coverage time". Rebuild: same 24 pages, 0 errors, 0
+warnings, 0 overfull, 51 underfull. Details in
+`paper/draft/15_p1p2_log.md`.
+
 ## Layout
 
 ```
@@ -57,8 +72,9 @@ sections/06_exploratory.tex  §6 Exploratory studies
 sections/07_f1.tex           §7 F1 failed repair
 sections/08_discussion.tex   §8 Discussion and limitations
 sections/09_conclusion.tex   §9 Conclusion
+sections/10_data_availability.tex  Data and Code Availability (unnumbered back matter)
 appendix_a.tex               Appendix A platform and test facilities (Table A1)
-appendix_b.tex               Appendix B Gate 1 criteria ledger (Table A2, Fig. A1, Fig. A2)
+appendix_b.tex               Appendix B Gate 1 criteria ledger (Table A2, Table A3, Fig. A1, Fig. A2)
 tables/T1_simulator.tex      Table 1 (longtable)
 tables/T2_maps.tex           Table 2
 tables/T3_main_results.tex   Table 3 (transposed; values unchanged)
@@ -72,9 +88,9 @@ Figures are read from `../figures/` via `\graphicspath`: `fig1_protocol.pdf`,
 `figA1_p5_energy.pdf`, `figA2_training_progress.pdf`.
 
 Section, figure, and table numbers match the drafts: figures 1–7 and A1–A2;
-tables 1–4 and A1–A2. Every `\ref`/`\cite` resolves; the two draft
-`[[CIT-TODO]]` items are kept as `% TODO` comments in
-`sections/02_related.tex` (no bare placeholders in the body).
+tables 1–4 and A1–A3. Every `\ref`/`\cite` resolves; the two reserved
+citation keys (`uw-drl-search`, `uw-coverage`) are held as `% TODO` comments
+in `sections/02_related.tex` (no bare placeholders in the rendered body).
 
 ## Deviations from the draft (typography layer only)
 
@@ -99,7 +115,15 @@ tables 1–4 and A1–A2. Every `\ref`/`\cite` resolves; the two draft
   unchanged; the note keeps the M1-tie explanation.
 - **Table 4**: column widths were adjusted to fit; the draft's internal pointer
   ("decisions 37") is rewritten as the reader-facing sentence already present
-  in the draft note. Values unchanged.
+  in the draft note. Values unchanged. The note's "38.0 steps" is now described
+  as the median of the per-map frozen reference medians (P2-1).
+- **Table A3** is added to Appendix B for the best-checkpoint pooled results
+  (R3 P1-1). Both rows are copied from `gate2_summary.json`'s
+  `appendix_best` field (P1 35.0 [30.0, 40.0], P2 19.0 [17.0, 22.0], n=7,500,
+  threshold 7.6); the final checkpoint remains primary.
+- **Section 10 (Data and Code Availability)** is a LaTeX-only back-matter
+  section; the drafts are 00–11 and have no corresponding section. It carries
+  the `[[DATA-DOI]]` placeholder for the CSV deposit (owner to fill).
 - **References**: `references.bib` is a copy of `paper/refs.bib` with `%`
   comments stripped because BibTeX cannot parse them (`You're missing a field
   name`). Only comments were affected; every field and key is unchanged, and
@@ -117,10 +141,17 @@ tables 1–4 and A1–A2. Every `\ref`/`\cite` resolves; the two draft
 2. Fill metadata placeholders: authors, affiliations, corresponding author,
    journal, received/accepted/published dates, funding, author contributions,
    conflicts of interest, sample availability (`% TODO` in `main.tex`).
-3. Two related-work citations are genuinely missing in the draft
-   (`underwater-search-review`, `multi-uuv-ccpp`); `% TODO` comments mark them.
-4. Review the newly written captions and the table layout (`\resizebox` in
-   Tables 2 and 3) against the journal's production rules.
-5. Page count (23) and layout are for the shim class only.
-6. 48 underfull boxes come from narrow numbered/version columns in
+3. Two related-work citations remain missing (`uw-drl-search`,
+   `uw-coverage`); reserved as `% TODO` comments in `sections/02_related.tex`
+   and as `[[CIT:...]]` keys in `paper/draft/02_related.md`, pending the
+   literature project.
+4. The `[[DATA-DOI]]` placeholder in the Data and Code Availability section
+   must be replaced with the deposit DOI before submission.
+5. Review the newly written captions and the table layout (`\resizebox` in
+   Tables 2 and 3, Table A3) against the journal's production rules.
+6. Page count (24) and layout are for the shim class only.
+7. 51 underfull boxes come from narrow numbered/version columns in
    Tables 1, A1, A2; harmless, but they will change with the official class.
+8. Owner decisions still open (see `paper/draft/15_p1p2_log.md`): the title's
+   emphasis (P2-3), submission metadata (P2-4), and the STATUS.md update
+   (P2-6).

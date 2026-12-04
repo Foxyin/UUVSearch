@@ -1,0 +1,56 @@
+# 15 — P0-5 + R3 P1/P2 处置日志
+
+日期：2026-12-05；分支 main（基线 `8943ea1`）；执行：writer。
+依据：owner 本轮指令 + `协作/评审/review-2026-12-05-full-draft.md` 的 R3 清单 + `docs/03-decisions/2026-11-28-decisions.md` §31.3 + `docs/02-plan/gates.md`。
+范围：Data and Code Availability 节、附录 B、§2、§4、§6、Table 4 表注；同步对应 draft 文本（`paper/draft/02`、`04`、`06`）。未改 K 标签、未改任何结果数值、未新增文献。
+
+## A. P0-5 Data and Code Availability（全改）
+
+| # | 文件:行 | 原文 | 新文 | 依据 |
+|---|---|---|---|---|
+| A1 | `paper/latex/sections/10_data_availability.tex:6` | `at commit \texttt{6275d68}`（同段末只有 fork 说明） | `at the version tagged \texttt{v1.0-submission}`；段末加 `The repository is private during review and will be made public upon acceptance.` | owner P0-5-1/3；tag 由 owner 打，正文只写引用 |
+| A2 | `.../10_data_availability.tex:8` | `The 80 Gate 2 runs are stored under \code{results/gate2\_20261203/}, one directory per run, alongside the pooled \code{gate2\_summary.json}` | `were produced under \code{results/gate2\_20261203/} ... ; that directory is not tracked by git, and the runs are regenerated from \code{config/suites/gate2.yaml} by \code{scripts/run\_gate2.py}`（目标句保留 5-config×5-seed 描述与评估种子区间） | owner P0-5-2（run 目录不进 git） |
+| A3 | `.../10_data_availability.tex:6`（同段末） | 无公开性说明 | 补 `The repository is private during review and will be made public upon acceptance.` | owner P0-5-3（若后续决定公开，只需改这一句） |
+| A4 | `.../10_data_availability.tex:10-11` | `A public deposit of the CSV tree will accompany the published version.`（无 DOI） | `... at DOI \texttt{[[DATA-DOI]]}.`；其后加 `% TODO: replace [[DATA-DOI]] with the deposit DOI before submission.` | owner P0-5-4；DOI 占位，不编造 |
+
+## B. R3 P1（4 条）
+
+| # | 文件:行 | 原文 | 新文 | 依据 |
+|---|---|---|---|---|
+| B1a | `paper/latex/sections/04_protocol.tex:31` | `the training-selected best is in the appendix` | `the training-selected best is reported in Appendix B (Table~\ref{tab:best})` | R3 P1-1；兑现原承诺 |
+| B1b | `paper/latex/appendix_b.tex:35-50` | 无 best-checkpoint 表 | 新增说明段 + **Table A3**（`tab:best`）：caption 说明 final 为主、best 仅附录；两行数值仅取自 `results/gate2_20261203/gate2_summary.json:appendix_best`：P1 n=7,500，median 35.0 [30.0, 40.0]，threshold 7.6，slower；P2 n=7,500，19.0 [17.0, 22.0]，7.6，slower | R3 P1-1；与 JSON 逐字段核对一致（未手工推算） |
+| B2a | `paper/latex/sections/02_related.tex:16-19` | `% TODO` 注释只含旧键名 underwater-search-review / multi-uuv-ccpp | 改为保留键 `[[CIT:uw-drl-search]]`、`[[CIT:uw-coverage]]`，注明"待文献项目回件后插入 `\cite{uw-drl-search}` / `\cite{uw-coverage}`"；正文不出现裸占位符（仍为注释） | R3 P1-2；文献项目未回件，不新增未核实文献 |
+| B2b | `paper/draft/02_related.md:15` | `[[CIT-TODO: underwater-search-review]] [[CIT-TODO: multi-uuv-ccpp]]` | `[[CIT:uw-drl-search]] [[CIT:uw-coverage]]` | 与 LaTeX 注释键统一 |
+| B3 | `paper/latex/appendix_b.tex:20` | v3.4 行 1a 摘要 `1a sign test at least 4 of 5` | `1a split-half Kendall $\tau$ at least 0.7 with two-half ratio in [0.8, 1.25]; 1b literal sign test with censored episodes as infinite` | R3 P1-3；gates.md v3.4 行 + `git show feat/gate1-protocol:scripts/check_gate1.py` v34（`_split_half_kendall`、`tau_twohalf_ratio`）；"sign test 4/5" 实为 v3.3 判据，故补正 |
+| B4a | `paper/latex/sections/06_exploratory.tex:19` | `The held-out M4 difference is not reduced. In this design, multi-map training did not eliminate the M4 TTF gap.` | `The held-out M4 difference shrinks by at most one step, far short of closing the gap. In this design, multi-map training does not remove the out-of-distribution gap on M4.` | R3 P1-4；decisions §31.3 口径（未消除 OOD gap），数值为 E2 相对 C0 的 63→47 |
+| B4b | `paper/draft/06_exploratory.md:19` | 同上旧句 | 同上新句 | 与 LaTeX 同步 |
+
+## C. R3 P2（6 条）
+
+| # | 文件:行 | 处置 | 依据/备注 |
+|---|---|---|---|
+| C1 | `paper/latex/tables/T4_comparisons.tex`（表注）；`paper/tables/T4_gate2_comparisons.md:3` | 已改：`(38.0 steps steady-state coverage time)` → `The pooled reference is the median of the five per-map frozen reference medians (38.0 steps)` | P2-1；38.0 是 M2 的 per-map 中位，不是稳态覆盖时间 |
+| C2 | `paper/latex/sections/06_exploratory.tex:7`；draft 06:7 | 已改：在 300-episode 说明后加 `The checkpoints come from training seed 0; because a single training run underlies them, their medians are not directly comparable to the five-seed pooled medians in the main tables.` | P2-2；E1 检查点来自 DQN/SAC seed 0 |
+| C3 | 标题（`main.tex` `\Title`） | 未改；列入 owner 裁 | P2-3：现标题 "When Learned Search Does Not Beat Coverage: A Controlled Study of Detection and Energy" 与"分布内打平、分布外更慢"重心偏移；需 owner 决定是否改题（候选见 00 frontmatter） |
+| C4 | 投稿模板 | 未改；BUILD 未决项保留 | P2-4：正式投稿需换官方 mdpi.cls/mdpi.bst，本轮不联网、无官方类，坚守 shim 并披露 |
+| C5 | `paper/latex/sections/04_protocol.tex:47`；draft 04:29 | 已改：P1–P6 句末加 `Of the seven scripted controllers, only the two full-information coverage controllers enter the confirmatory comparisons; the other five anchor the information tiers in Gate 1 (Section 4.2 and Appendix B).` | P2-5；解释其他基线去向，不改比较集合 |
+| C6 | `docs/STATUS.md:93` | 未改（非 writer 文件） | P2-6：STATUS 中旧数/旧口径需 owner 处理；writer 只报不改 |
+
+## D. 未改项汇总（owner 待裁）
+
+1. **P2-3 标题**：需要 owner 从 00 的候选里定稿（涉及 claim 重心与检索词）。
+2. **P2-4 投稿模板**：官方 mdpi.cls/mdpi.bst 离线不可得；当前 `Definitions/mdpi.cls` 是兼容 shim，BUILD.md 已披露。
+3. **P2-6 STATUS.md**：owner 文件，writer 不写。
+4. **两个保留文献键** `uw-drl-search`、`uw-coverage`：待文献项目回件后插入 `\cite` 并补 refs.bib（当前只在注释中）。
+5. **`[[DATA-DOI]]`**：待 owner 生成 deposit DOI 后替换。
+
+## E. 验证
+
+- 编译：`latexmk -g -pdf -interaction=nonstopmode main.tex`（PATH 前置 TeX Live tlperl）→ exit 0；`main.pdf` 24 页，680,741 B；`^! `=0、`LaTeX Warning:`=0、Overfull=0、Underfull=51；`\ref`/`\cite` 全解析；Table A3 编号页 23。
+- 数值：Table A3 两行与 `gate2_summary.json:appendix_best` 逐字段核对一致；本轮未改动任何既有结果值；E2 的 "one step" 来自 E2 表（63→47 的配对中位差缩小），未新增数值。
+- 文本：`v1.0-submission`、`private during review`、`not tracked by git`、`DATA-DOI`、`does not remove the out-of-distribution` 均在 PDF 中可见（`pdftotext` 各 1 处；Table A3 引用 3 处）；正文无 `[[...]]` 裸占位符。
+- 同步：`paper/draft/02_related.md`、`04_protocol.md`、`06_exploratory.md` 与本轮 LaTeX 改动对应；其余 draft 未动。
+
+## F. 改后差异
+
+`git diff --stat`（基线 8943ea1）：13 files changed, 83 insertions(+), 32 deletions(-)：`paper/draft/{02_related,04_protocol,06_exploratory}.md`、`paper/latex/{BUILD.md,appendix_b.tex,main.pdf,sections/02_related.tex,sections/04_protocol.tex,sections/06_exploratory.tex,sections/10_data_availability.tex,tables/T4_comparisons.tex}`、`paper/tables/T4_gate2_comparisons.md`、`协作/记录/README.md`；另新增 `paper/draft/15_p1p2_log.md` 与 `协作/记录/writer-2026-12-05-p1p2.md`。未 commit（留 owner 审）。

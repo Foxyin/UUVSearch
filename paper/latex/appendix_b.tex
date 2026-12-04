@@ -17,7 +17,7 @@ Version & Freeze date & Criterion (summary) & Data tag & Outcome & Note \\
 \bottomrule
 \endfoot
 v3.3 & 2026-11-28 22:xx & 2b: \code{coverage\_oracle} TTF at most 1.3 times \code{oracle\_TTF} & --- & not run & shown to be unattainable (coverage cost scales with area, oracle cost with path length) \\
-v3.4 & 2026-11-30 23:44 & 1a sign test at least 4 of 5; 1b censored episodes as infinite; 2b path at most 1.15 times $L_{\mathrm{plan}}$ & gate1\_\allowbreak 100\_\allowbreak 20261130 & 1a PASS / 1b FAIL / 2a PASS / 2b FAIL & ties unhandled in 1b; 2b denominator was the planner's own output \\
+v3.4 & 2026-11-30 23:44 & 1a sign test at least 4 of 5 across the 15 method pairs; 1b literal sign test with censored episodes as infinite; 2b path at most 1.15 times $L_{\mathrm{plan}}$ & gate1\_\allowbreak 100\_\allowbreak 20261130 & 1a PASS / 1b FAIL / 2a PASS / 2b FAIL & ties unhandled in 1b; 2b denominator was the planner's own output \\
 v3.5 & 2026-12-01 00:51 & 1b McNemar after dropping ties; 2b analytic $L_{\mathrm{ach}}$; \code{coverage\_greedy} added & gate1\_\allowbreak 100b\_\allowbreak 20261201 & 1a PASS / 1b PASS / 2a PASS / 2b FAIL & $L_{\mathrm{ach}}$ assumed seven cells per step; measured 0.9 to 2.3 \\
 v3.6 & 2026-12-02 20:54 & 2b: three controllers mutually within 1.15 times on path at 95 percent & gate1\_\allowbreak cov\_\allowbreak 20261202 & 1a PASS / 1b 6 of 6 / 2a PASS / 2b 5 of 5 & R1 judged the rule partly justified; 2b denominator always greedy; the old ruler still failed on the new data \\
 v3.7 & 2026-12-02 21:0x & wording only; no criterion change & same as v3.6 & --- & 2b may only claim relative consistency within 15 percent \\
@@ -31,6 +31,23 @@ v3.12 \textwarning & 2026-12-03 00:0x & 1a-prime (300 seeds, 5 of 5) plus 2a plu
 \noindent Glossary of the ledger's abbreviations. 1a: split-half rank correlation over Kaplan--Meier medians together with the median ratio; 1b: head-to-head success-rate comparison against a 0.60 criterion; 2a: full coverage within budget; 2b: path at the 95 percent coverage milestone, a consistency check among coverage controllers; 1a-prime: minimum detectable effect at most 20 percent of the reference median with 300 seeds per map; RMST: restricted mean survival time; \code{oracle\_TTF}: known-target shortest-path lower bound; $L_{\mathrm{plan}}$ and $L_{\mathrm{ach}}$: planned and achieved coverage path length. The budget-tier suffixes C4\_1.5 and C4\_4.0 denote the tight and loose budget runs of C4 used by P5.
 
 All nine rows are retained, including the criteria that failed or were superseded, because the revision path is itself reported evidence: each row fixes what was believed at freeze time and what the same or newly generated data showed under that ruler. The warning mark flags v3.10 to v3.12, whose criteria were frozen after the validation data had been produced; those rows are recomputations over an already examined dataset, not preregistered passes, which is why Gate 1 is described as post-hoc protocol validation. Section~\ref{sec:posthoc} summarizes the same history, identifies the two substantive revisions in detail, and states that the final criteria certify measurement resolvability and controller consistency rather than baseline near-optimality.
+
+Table~\ref{tab:best} reports the best-checkpoint pooled comparisons promised in Section 4.2. The final checkpoint remains primary; the best checkpoints are listed because they were selected by training success, and their pooled differences are larger than those of the final checkpoints in both comparisons.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{Best-checkpoint pooled comparisons P1 and P2. The final checkpoint remains primary (Section 4.2); these are the training-selected best checkpoints (values from the frozen summary's appendix field).}\label{tab:best}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l r r l r l@{}}
+    \toprule
+    Comparison & $n$ & Median delta & 95\% CI & Threshold & Outcome \\
+    \midrule
+    P1 DQN(C0) vs.\ \code{coverage\_greedy}(C0) & 7,500 & 35.0 & [30.0, 40.0] & 7.6 & slower \\
+    P2 SAC(C0) vs.\ \code{coverage\_greedy}(C0) & 7,500 & 19.0 & [17.0, 22.0] & 7.6 & slower \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \begin{figure}[t]
   \centering
