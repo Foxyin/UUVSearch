@@ -62,3 +62,6 @@ paper/latex/*.bbl
 paper/latex/*.blg
 paper/latex/*.synctex.gz
 paper/latex/*.toc
+
+# 文献 PDF（本地保留，不入库）
+paper/literature/*.pdf
