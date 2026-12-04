@@ -887,3 +887,43 @@ experimenter 因沙箱限制无法用独立窗口，最终用 DSH 后台 job 完
 ### 39.5 下一步
 - 下一轮 writer：(a) 上述 5 处修正；(b) 附录 A（平台参数，未实测项一律标 “estimate”，不得写成 measured）；(c) T.A2（按 `gates.md` 9 行转英文表格，含日期、判据原文摘要、数据 tag、结果、⚠ 标记）；(d) 标题候选 3 个 + 关键词 6 个。
 - 之后：定刊物模板（候选 OCEANS 会议 4–6 页 / JMSE；OE 已排除）→ `latex-academic-publisher` 转 LaTeX → R3 全文审 → 投稿。
+
+
+## §40 写作第六轮收口与稿件阶段盘点（2026-12-05）
+
+### 40.1 核验（全部通过）
+- 附录 A 末段已换成 owner 逐字句；表注补 "simulator sonar 90 m vs platform 2 m"；正文无 measured 类表述。
+- `04_protocol.md`、`08_discussion.md` 的 changelog 已无 "ten" 历史行（`ten documented|ten revisions|earlier ten` 全文 0 命中）。
+- `12_cover_letter.md` 257 词、5 行 claim check、禁写词 0、non-ASCII 0；三段结构（对照研究/可复用/可操作）与 §8 一致。
+- 记录 `writer-2026-12-05-appendix.md`、`-cover-letter.md` 已写，README 索引第 43 行。
+
+### 40.2 两处小修（下一轮）
+1. `04/08` 的 changelog 应保留一条**不含 "ten" 的干净行**：`Sections 4.5/8.1: unified to nine recorded revisions (v3.3-v3.12), eight substantive criterion changes (v3.7 wording only) (decisions 39.2).` 否则本轮改动在正文层无痕。
+2. Cover letter 的 "available from the authors on request" 必须在定刊后按该刊数据政策改写；若 JMSE，直接给仓库 URL。
+
+### 40.3 稿件盘点（main `3b35390`）
+| 文件 | 词数 |
+|---|---|
+| 00 frontmatter | 标题 3 选 1、6 关键词 |
+| 01 abstract+intro | 215 + 781 |
+| 02 related | 918 |
+| 03 method | 927 |
+| 04 protocol | 1177 |
+| 05 results | 1197 |
+| 06 exploratory | 613 |
+| 07 f1 | 696 |
+| 08 discussion | 1495 |
+| 09 conclusion | 297 |
+| 10/11 附录 | 表 A1、T.A2 |
+合计正文约 8,100 词；图 9（fig1–7 + A1 + A2）、表 2（T3/T4）+ 附录 2 表。
+
+### 40.4 `.bib` 计划（owner）
+- 13 个 `[[CIT:key]]` 已分配到文；已核实 4 条元数据（galceran2013 = RAS 61(12):1258-1276；kaplan1958 = JASA 53(282):457-481；vose1999 = MIT Press 1999, ISBN 0-262-22058-X；deng = IEEE T-RO 26(6):1018-1031, 2010, DOI 10.1109/TRO.2010.2072271）。
+- **注意**：`deng2005` 这个键名与真实年份（2010）不符，建 bib 时改键为 `deng2010` 并同步正文。
+- 两条水下文献（Front. Mar. Sci. 2026、AIP Advances 2025）**缺作者名单**，需用户从文献筛查结果补；未补齐前不生成条目。
+- 规则：不得凭记忆生成 BibTeX；每条须附核实来源或标 `% unverified`。
+
+### 40.5 下一步
+1. writer：全文一致性自检（数字/术语/图表引用/claim check/禁写词），出一份 `paper/draft/13_consistency.md` 报告，不改数字。
+2. owner：建 `paper/refs.bib`（已核实条目优先，两条待作者）。
+3. 待老师定刊 → 填占位 → LaTeX → R3 全文审 → 投稿。
