@@ -128,3 +128,8 @@
 | T-G1-31 | 把 v3.12 四项判据写进 `check_gate1.py` 顶部 docstring（判据只有一处定义） | experimenter | 代码注释 | 四项公式/阈值/数据 tag 齐全 | T-G1-30 |
 | T-G1-32 | verdict 补 `criteria_commit` 字段（判据代码 commit，区别于数据 commit） | experimenter | `gate1_verdict_v38.json` 重生成 | 含 `criteria_commit`、`data_commit` 两个字段 | T-G1-30 |
 | T-G2-00 ✅ | `gate2-analysis-plan.md` 冻结（2026-12-03 01:20；80 run/5 seeds/300 评估 seeds） | owner | 冻结版文档 | 冻结点早于训练 ≥24 h | T-R1c-01 |
+
+| T-G3-05 | 案例重选：`wasted_steps/steps` 排序 + 每条件分层（C0/C1/C2/C3 各 1 DQN + 1 SAC）+ greedy 对照；旧图保留 | experimenter | `results/gate3_<date>/cases_v2/` | 规则先写 docstring；新图 ≥9 张 | T-G3-04 |
+| T-F1-01 | F1 观测（`obs.mode: frontier_v1`，465 维）+ 前沿势 PBRS（β=1.0）；默认关闭，旧路径不变 | experimenter | 代码 + 冒烟 | obs 465、Gate 2 默认路径行为不变 | T-G2b-06 |
+| T-F1-02 | F1 正式跑：F1a/F1b × DQN/SAC × seeds 0–2 = 12 run | experimenter | `results/f1_frontier_<date>/` | 12/12、3000 行、dirty=false | T-F1-01 |
+| T-F1-03 | `f1_analyze.py`：gap_F1 vs gap_C0、配对 bootstrap、F1-C1/C2/C3（Holm） | experimenter | `f1_summary.json` | 三判据逐条判定 | T-F1-02 |

@@ -91,3 +91,14 @@
 - **禁止**：把 E1/E2 写进 confirmatory 判据；用 E2 结果修改 Gate 2 结论；P5/M5 的 −69 步读作效率提升。
 
 - **2026-12-04（晚）**：Gate 2b 完成（E1/E2，exploratory）。E2 未消除 OOD 差距（M4 113→97，仍慢于 greedy 约 40 步），分布内改善（M3 47.5→27.0）。见 decisions §31。下一步 = R2 → Gate 3。
+
+
+## 2026-12-04 晚：Gate 3 完成，F1 启动
+
+- Gate 3 ✅（`results/gate3_20261204/`，commit `bac6441`）：边界热图（P1 M5 = 14.95× 阈值）、失败模式表、7 个案例轨迹。
+- 失败模式：`B_steps` / `D_other_fail` 在 80 组里**恒为 0**；只有 `A_energy`（M5 0.65–0.81）与 `C_slow_success`（0.07–0.21）。
+- 机制：案例 373 步只过 43 格、重复 88.5%、窄带锯齿 → 局部即时覆盖奖励导致**条带锁死**。
+- 案例选择口径已改：归一化 `wasted_steps/steps` + 每条件分层（T-G3-05，重选后旧图保留）。
+- **F1 已获批**（用户 2026-12-04）：`docs/02-plan/f1-frontier-prereg.md`（全局访问图 7×7 + 前沿势 PBRS，465 维，12 run）。
+- 论文定位：现包够 OCEANS/JMSE；F1 成功则冲 OE（"diagnosis + fix"）。
+- 下一步：F1 实现与跑数（T-F1-01…03）。
