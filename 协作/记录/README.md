@@ -43,9 +43,7 @@
 | 2026-12-05 | writer | 附录 A 末段修订 + changelog 清理 + cover letter | 末段换 owner 给定 90 m vs 2 m 句并在表注补同口径；04/08 changelog 删 earlier ten 行；cover letter 257 词含 a/b/c 三要素 | `writer-2026-12-05-cover-letter.md` |
 | 2026-12-05 | writer | 全文一致性核对（只读） | 14 条问题（P0 4/P1 7/P2 3）：held-out 过度概括、7,500 vs 15,000、claim/condition 标签撞名、F1 held-out 过度概括；附录 B 新旧数字并存 | `writer-2026-12-05-consistency.md` |
 | 2026-12-05 | writer | 全文修订（owner 裁决 §40，承接 13_consistency 14 行） | claim 标签 C→K（条件标签未动）、held-out/F1 限定、n 写法、coverage_reference/C4 定义、附录 B glossary 与观测值、Fig.4/7 入正文、Table 5/6 删、内部溯源标签迁 13a_provenance、Intro 虚警句、数字格式与 outline 同步；14_revision_log 逐条留痕 | `writer-2026-12-05-revision.md` |
-
 ## 记录缺口（2026-12-03 审计）
-
 | 项目 | 应有记录 | 现状 | 证据就近位置 |
 |---|---|---|---|
 | Phase 0 验收（11-30） | owner | ❌ 缺 | decisions §16、git 历史 |
@@ -55,5 +53,5 @@
 | 第 2–3 轮（12-01） | experimenter | ❌ 缺 | `results/<tag>/meta.json` 有 commit |
 | 第 4–6b 轮（12-02～12-03） | experimenter | ✅ 有（feat 分支） | `experimenter-2026120{2,3}-gate1-v3{5,6,7,12}.md` |
 | R0/R1/R1b（12-02～12-03） | reviewer | ⚠️ 部分 | 机制反馈附在 `协作/评审/review-*.md` 末尾 |
-
 **处置**：不补写历史（违反规则 2/3）；缺口记表。从 R1c 起，reviewer 也必须落独立记录（不再只附在评审文件末尾）。
+| 2026-12-05 | experimenter | 论文 Table 1/2（T1/T2） | T1 24 行参数 + T2 五图统计，全部标 yaml/json 来源键；3 条代码常量与 1 条协议层数值已披露；tests 11/11 | `experimenter-2026-12-05-paper-tables.md` |
