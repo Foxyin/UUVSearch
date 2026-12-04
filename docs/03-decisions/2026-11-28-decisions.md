@@ -959,3 +959,24 @@ Table 1（仿真参数）与 Table 2（地图统计）由 experimenter 用 `conf
 - T1 的 "code constant" 标注**接受**（五档动作集、遮挡规则、488 维观测在 yaml 中无键），但标签改为 "code constant (no config key)"，避免读者误以为配置缺失是疏漏。
 - T2 的 11 列在排版时裁到 9 列（Source 列移表注），数据不变。
 
+## §41 投稿形态定稿与四类外部阻塞（2026-12-05 03:40）
+
+### 41.1 本轮完成了什么
+- **R16（水下文献接入）**：20 条经 Crossref 逐条核实的文献并入 `references.bib`（14→34），按映射插入 §2.1/§2.2/§2.3/§3.2；Li et al. (2024) 非复现声明在 §2.3 与 §8.2 各一处。commit `7f69b04`。
+- **R17（引文归类修正）**：owner 用文献摘要反查发现 §2.3 把三篇非学习型工作归到 "learned controllers" 名下 —— `liu2020`（ACOSLA，概率图启发式分配）与 `li2021map`（概率/不确定度/信息素图启发式）移入 §2.1，`cai2023`（Morse 分解 + 角度优化做任务分配）移入 §2.2；§2.2 新增 `cai2022prior`（先验信息 + 非均匀检测的开环覆盖规划）作关键对照。bib 35 条全部被引、孤儿 0。commit `b43e563`。
+- **R18（投稿形态）**：§2.2 去掉 `cai2022`/`cai2023` 的先后依赖（cai2022 自身也做区域划分，两者是独立工作）；新增 `sections/11_back_matter.tex`（CRediT 模板 + Funding + Conflicts + 8 项 Abbreviations）；`10_data_availability.tex` 按定稿三段重写；新建 `paper/submission/`（README 差异清单、cover_letter_jmse、title_page、highlights×5 ≤85 字符）。commit `2670d68`。
+
+### 41.2 复核数字
+26 页、692,390 B、0 error / 0 warning / 0 overfull / 48 underfull / 0 undefined；bib 35 / 被引 35 / 孤儿 0；占位符 26 处全为 `[[...]]` 形式；禁写词 novel 0 / state-of-the-art 0 / significantly 0。
+
+### 41.3 四类外部阻塞（都不在 writer 手上）
+1. **刊物未定**（老师处）：JMSE 版与 OCEANS 版差异巨大（页数上限、栏数、back matter 是否保留），`paper/submission/README.md` 已列差异清单。
+2. **作者/单位/通讯/基金**：`[[AUTHORS]]`、`[[AFFILIATIONS]]`、`[[CORRESPONDING-AUTHOR]]`、`[[FUNDING]]` 全为占位。
+3. **官方 `mdpi.cls` / `mdpi.bst`**：本沙箱访问 mdpi.com 失败（TLS 握手被断），无法自动获取官方模板包；现 `Definitions/mdpi.cls` 是离线 shim，**投稿前必须替换**。
+4. **数据 DOI**：`[[DATA-DOI]]` 待仓库公开后申请。
+
+### 41.4 `v1.0-submission` tag 的处理
+Data Availability 承诺"仓库将以 tag v1.0-submission 归档"。该 tag **不在当前打**：作者/基金/刊物字段仍是占位，现在打 tag 会让"归档版本 = 投稿版本"这句承诺失真。定为投稿元数据填齐后、正式提交前，在最终 commit 上打 annotated tag 并推送（`git tag -a v1.0-submission -m "..."`），届时再核一次 `[[` 占位清零。
+
+### 41.5 状态
+`main` = `2670d68`。论文层已具备"可直接投 JMSE 的形态"（除元数据与官方模板）。答辩/修改意见回来后，只需按 §41.3 四项填空 + 重编译。
