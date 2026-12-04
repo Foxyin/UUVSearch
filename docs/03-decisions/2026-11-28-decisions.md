@@ -864,3 +864,26 @@ experimenter 因沙箱限制无法用独立窗口，最终用 DSH 后台 job 完
 ### 38.5 记录与下一步
 - writer 三、四轮记录齐（`writer-2026-12-05-exploratory-f1.md`、`writer-2026-12-05-discussion-conclusion.md`），README 索引同步。
 - 下一轮：§2 Related Work（只许用 owner 给的可引清单键，禁止自造条目）+ §1 Introduction/Abstract + 附录 A（平台参数）与 T.A2（判据台账）；之后定刊物模板转 LaTeX，再 R3 审。
+
+## 39. §1/§2 核验、修订数口径与引用键澄清（2026-12-05，owner）
+
+### 39.1 核验：内容成立
+- `01_intro.md`：Abstract 215 词（含 M1 打平、held-out 更慢、F1 失败、post-hoc 四事实），Intro 776 词七段（问题—压力—现有做法—三个脆弱实践—本文—C0/C1+C2/C3—负结果边界），claim check 5 行；未见禁写词。
+- `02_related.md`：880 词，四小节各 5 句，只做分类与关系，不作优先权断言；gap 段落点明本文补的是“同一协议下分档信息访问 + 冻结分析计划 + 负结果”。
+- 引用键 12 个、`[[CIT:key]]` 18 处，全部落在白名单内；无 BibTeX、无遗留 `[[TODO]]`。
+
+### 39.2 三处更正
+1. **修订数：nine，不是 ten**。`gates.md` 的 Gate 1 台账实为 **9 行**（v3.3/3.4/3.5/3.6/3.7/3.8/3.10/3.11/3.12），其中 v3.7 只改措辞 ⇒ **9 次记录、8 次实质改判据**。我在上一轮提示词里写“ten”是错的（把计划版本号 v3.3–v3.12 的连续性当成了台账行数，v3.9 没有独立判据行）。`04_protocol.md` §4.5 与 `08_discussion.md` §8.1 统一改为 “nine recorded revisions … eight changed a criterion (v3.7 was wording only)”。
+2. **“待核”指的不是 stone2016/christodoulou2019**。我给的是 14 个可引键，全部可用；“待核”指表里两行**没有分配键**的水下搜索条目（Frontiers 2026 综述、AIP Advances 2025 多 UUV CCPP）。writer 按最保守推断把 stone2016 与 christodoulou2019 排除了，属误读——这两个键应恢复（2.1 用 `stone2016`，2.3/§4 用 `christodoulou2019`）。
+3. **§2.3 缺水下搜索文献**：该段现在没有任何水下搜索的引用，是这一节唯一的真空。两条待核文献在核到作者与卷期前不引；本轮先在 §2.3 留 `[[CIT-TODO: underwater-search-review]]` 与 `[[CIT-TODO: multi-uuv-ccpp]]` 两个显式占位，等 .bib 阶段补。核实进度：Frontiers 条目已确认 `Front. Mar. Sci., 13, 2026, doi:10.3389/fmars.2026.2018441`（Review article, 2026-11-26），**作者名单尚未拿到**；AIP 条目仅确认期刊卷期（15(12):125017, 2025）。
+
+### 39.3 两处措辞
+- Intro 第四段把 pooled 28.5 与 M5 的 14.95× 放在同一句易被读成同一统计量：拆为“…a pooled median difference of 28.5 steps; on the hardest map the median difference is 139 steps, 14.95 times the frozen threshold, with 74.1 percent censoring on the learned side”。
+- Intro 首段的 “in the degraded conditions studied here the sonar misses targets and reports false contacts” 会让人以为全部 80 run 都带 Pfa：限定为 “in the sampled-detection configurations (C1–C3)”。
+
+### 39.4 记录
+- writer 记录 `协作/记录/writer-2026-12-05-related-intro.md` 已写，README 第 41 行索引已加；本轮四份 writer 记录齐（method-protocol-results、exploratory-f1、discussion-conclusion、related-intro）。
+
+### 39.5 下一步
+- 下一轮 writer：(a) 上述 5 处修正；(b) 附录 A（平台参数，未实测项一律标 “estimate”，不得写成 measured）；(c) T.A2（按 `gates.md` 9 行转英文表格，含日期、判据原文摘要、数据 tag、结果、⚠ 标记）；(d) 标题候选 3 个 + 关键词 6 个。
+- 之后：定刊物模板（候选 OCEANS 会议 4–6 页 / JMSE；OE 已排除）→ `latex-academic-publisher` 转 LaTeX → R3 全文审 → 投稿。
